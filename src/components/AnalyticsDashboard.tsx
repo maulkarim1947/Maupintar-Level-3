@@ -9,8 +9,10 @@ import {
   ChevronDown,
   ChevronUp,
   FileSpreadsheet,
+  Stamp,
 } from 'lucide-react';
 import { QuizResultRecord, SubjectInfo } from '../types';
+import { downloadCertificateFile } from '../utils/certificateGenerator';
 
 interface AnalyticsDashboardProps {
   records: QuizResultRecord[];
@@ -38,6 +40,18 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
   const [dateRange, setDateRange] = useState<DateRangeFilter>('all');
   const [expandedSessionId, setExpandedSessionId] = useState<string | null>(null);
   const [hoveredPointIdx, setHoveredPointIdx] = useState<number | null>(null);
+  const [downloadingCertSession, setDownloadingCertSession] = useState<string | null>(null);
+
+  const handleDownloadCert = async (r: QuizResultRecord) => {
+    setDownloadingCertSession(r.sessionId);
+    try {
+      await downloadCertificateFile(r, 'png');
+    } catch (err) {
+      console.error('Error downloading certificate:', err);
+    } finally {
+      setDownloadingCertSession(null);
+    }
+  };
 
   React.useEffect(() => {
     setHoveredPointIdx(null);
@@ -639,6 +653,29 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({
                                   ))}
                                 </div>
                               )}
+
+                              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#cfc6b4] bg-white p-3">
+                                <div className="flex items-center gap-2 text-xs text-[#5b5245]">
+                                  <Stamp className="w-4 h-4 text-[#d97706]" />
+                                  <span className="font-semibold text-[#1f1a14]">
+                                    Bukti Nilai Resmi Berstempel MauPintar &amp; Anti-Manipulasi AI
+                                  </span>
+                                </div>
+
+                                <button
+                                  type="button"
+                                  disabled={downloadingCertSession === r.sessionId}
+                                  onClick={() => handleDownloadCert(r)}
+                                  className="mc-btn-emerald px-3.5 py-2 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                                >
+                                  <Download className="w-3.5 h-3.5" />
+                                  <span>
+                                    {downloadingCertSession === r.sessionId
+                                      ? 'Menyiapkan Sertifikat...'
+                                      : 'Unduh Bukti Nilai (PNG)'}
+                                  </span>
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         )}

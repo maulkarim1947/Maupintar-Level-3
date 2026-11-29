@@ -244,9 +244,16 @@ export const QuestionVisualBlock: React.FC<QuestionVisualBlockProps> = ({ visual
   if (visual.type === 'floorplan') {
     return (
       <div className="bg-[#faf8f3] border-2 border-[#3a3126] p-3.5 space-y-2.5">
-        <p className="text-xs font-bold text-[#1f1a14] uppercase tracking-wide">
-          {visual.title}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs font-bold text-[#1f1a14] uppercase tracking-wide">
+            {visual.title}
+          </p>
+          {visual.compassNote && (
+            <p className="text-[11px] font-mono-tabular font-semibold text-[#15803d]">
+              {visual.compassNote}
+            </p>
+          )}
+        </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-[#ece6d8] p-2.5 border-2 border-[#3a3126]">
           {visual.rooms.map((room, idx) => (
             <div

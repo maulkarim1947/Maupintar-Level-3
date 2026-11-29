@@ -44,6 +44,7 @@ export type QuestionVisual =
   | {
       type: 'floorplan';
       title: string;
+      compassNote?: string;
       rooms: Array<{ label: string; highlight?: boolean }>;
     };
 

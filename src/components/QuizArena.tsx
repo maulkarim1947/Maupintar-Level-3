@@ -11,6 +11,14 @@ import {
   ArrowLeft,
   AlertTriangle,
   CloudCheck,
+  Download,
+  Eye,
+  Maximize2,
+  X,
+  Stamp,
+  Award,
+  Sparkles,
+  Lock,
 } from 'lucide-react';
 import {
   IntegrityEvent,
@@ -22,6 +30,11 @@ import {
   SubjectInfo,
 } from '../types';
 import { GUIDE_SCRIPTS, playBlockSound, speakGuide, stopSpeaking } from '../utils/audioGuide';
+import {
+  downloadCertificateFile,
+  generateCertificateCanvas,
+  generateSecurityHash,
+} from '../utils/certificateGenerator';
 import { QuestionVisualBlock } from './QuestionVisualBlock';
 
 interface QuizArenaProps {
@@ -207,8 +220,65 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
   const startedAtRef = useRef<number>(Date.now());
   const submittedRef = useRef<boolean>(false);
   const lastFocusViolationMsRef = useRef<number>(0);
+  const autoDownloadedRef = useRef<boolean>(false);
 
   const activeRecord = savedRecordOverride ?? submittedRecord;
+
+  // Certificate auto-download state
+  const [certDataUrl, setCertDataUrl] = useState<string | null>(null);
+  const [certFilename, setCertFilename] = useState<string | null>(null);
+  const [downloadSuccessMessage, setDownloadSuccessMessage] = useState<string | null>(null);
+  const [isGeneratingCert, setIsGeneratingCert] = useState<boolean>(false);
+  const [previewModalOpen, setPreviewModalOpen] = useState<boolean>(false);
+
+  // Auto-generate & auto-download certificate when activeRecord is available
+  useEffect(() => {
+    if (!activeRecord) return;
+    if (autoDownloadedRef.current) return;
+    autoDownloadedRef.current = true;
+
+    setIsGeneratingCert(true);
+    void (async () => {
+      try {
+        const { dataUrl, filename } = await downloadCertificateFile(activeRecord, 'png');
+        setCertDataUrl(dataUrl);
+        setCertFilename(filename);
+        setDownloadSuccessMessage(
+          `✓ File foto bukti nilai resmi (${filename}) berstempel MauPintar berhasil diunduh otomatis ke perangkat kamu!`
+        );
+      } catch (err) {
+        console.warn('Auto download error fallback:', err);
+        try {
+          const canvas = await generateCertificateCanvas(activeRecord);
+          const dataUrl = canvas.toDataURL('image/png', 0.95);
+          setCertDataUrl(dataUrl);
+          setCertFilename(`Bukti_Nilai_SAS3_${activeRecord.studentName}_${activeRecord.score}.png`);
+        } catch {
+          // ignore
+        }
+      } finally {
+        setIsGeneratingCert(false);
+      }
+    })();
+  }, [activeRecord]);
+
+  const handleManualDownloadFormat = async (format: 'png' | 'jpeg') => {
+    if (!activeRecord) return;
+    setIsGeneratingCert(true);
+    try {
+      const { dataUrl, filename } = await downloadCertificateFile(activeRecord, format);
+      setCertDataUrl(dataUrl);
+      setCertFilename(filename);
+      setDownloadSuccessMessage(
+        `✓ File ${filename} (${format.toUpperCase()}) berhasil diunduh ulang ke HP/perangkat kamu!`
+      );
+      playBlockSound('emerald', soundMuted);
+    } catch (err) {
+      console.error('Failed manual download:', err);
+    } finally {
+      setIsGeneratingCert(false);
+    }
+  };
 
   // Countdown timer
   useEffect(() => {
@@ -602,6 +672,196 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
               </div>
             </div>
           </div>
+
+          {/* Official Certificate & Anti-AI Protected Score Card */}
+          <div className="mt-6 p-5 bg-[#faf8f5] border-2 border-[#d97706] shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#fef3c7] pb-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-sm bg-[#d97706] text-white flex items-center justify-center shrink-0 border border-[#92400e]">
+                  <Stamp className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-pixel text-sm sm:text-base text-[#1f1a14] flex items-center gap-2">
+                    <span>Sertifikat &amp; Bukti Nilai Resmi MauPintar</span>
+                    <span className="text-[10px] font-sans font-bold px-2 py-0.5 bg-[#dcfce7] border border-[#15803d] text-[#14532d] rounded-full">
+                      Anti-AI Protected
+                    </span>
+                  </h3>
+                  <p className="text-xs text-[#5b5245]">
+                    Dilengkapi stempel resmi berlogo MauPintar, watermark mikro anti-manipulasi AI, dan kode hash verifikasi unik.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  disabled={isGeneratingCert}
+                  onClick={() => handleManualDownloadFormat('png')}
+                  className="mc-btn-emerald px-3.5 py-2 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  title="Unduh format PNG berkualitas tinggi"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Unduh PNG</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isGeneratingCert}
+                  onClick={() => handleManualDownloadFormat('jpeg')}
+                  className="mc-btn-oak px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  title="Unduh format JPG lebih ringan"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Unduh JPG</span>
+                </button>
+
+                {certDataUrl && (
+                  <button
+                    type="button"
+                    onClick={() => setPreviewModalOpen(true)}
+                    className="px-3 py-2 bg-white border border-[#3a3126] text-xs font-semibold text-[#1f1a14] hover:bg-[#f4f1ea] flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <Maximize2 className="w-4 h-4 text-[#b45309]" />
+                    <span>Perbesar</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Auto-Download Feedback Alert */}
+            {downloadSuccessMessage && (
+              <div className="p-3 bg-[#f0fdf4] border-2 border-[#15803d] text-[#14532d] text-xs flex items-center gap-2.5">
+                <Sparkles className="w-4 h-4 text-[#15803d] shrink-0" />
+                <span className="font-semibold leading-relaxed">
+                  {downloadSuccessMessage}
+                </span>
+              </div>
+            )}
+
+            {/* Certificate Preview Card */}
+            <div className="flex flex-col lg:flex-row items-center gap-5 bg-white p-4 border border-[#e6dfd1]">
+              <div
+                className="w-full lg:w-3/5 relative group cursor-pointer overflow-hidden border-2 border-[#3a3126] bg-[#f8fafc]"
+                onClick={() => setPreviewModalOpen(true)}
+              >
+                {certDataUrl ? (
+                  <div className="relative">
+                    <img
+                      src={certDataUrl}
+                      alt="Pratinjau Sertifikat Bukti Nilai MauPintar"
+                      className="w-full h-auto object-contain transition-transform duration-200 group-hover:scale-[1.01]"
+                    />
+                    <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold gap-1.5">
+                      <Eye className="w-4 h-4" />
+                      <span>Ketuk untuk Melihat Ukuran Penuh</span>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="py-16 text-center text-xs text-[#786d5e] space-y-2">
+                    <Sparkles className="w-6 h-6 text-[#d97706] animate-spin mx-auto" />
+                    <p className="font-semibold">Mencetak stempel khas MauPintar &amp; kode pengaman...</p>
+                  </div>
+                )}
+              </div>
+
+              {/* Security Details & Mobile Helper */}
+              <div className="w-full lg:w-2/5 space-y-3 text-xs">
+                <div className="p-3 bg-[#fefce8] border border-[#fef08a] text-[#713f12] space-y-2">
+                  <p className="font-bold text-xs flex items-center gap-1.5 text-[#854d0e]">
+                    <Lock className="w-3.5 h-3.5" />
+                    <span>Fitur Pengaman Sertifikat:</span>
+                  </p>
+                  <ul className="space-y-1.5 pl-4 list-disc text-[11px] leading-relaxed">
+                    <li>
+                      <strong>Stempel Khas MauPintar:</strong> Memuat logo resmi Bimbingan Belajar MauPintar dengan segel merah dan teks keabsahan.
+                    </li>
+                    <li>
+                      <strong>Anti-Manipulasi AI:</strong> Dilindungi watermark mikro berulang dan kisi garis gelombang yang akan terdistorsi jika diedit AI (Generative Fill).
+                    </li>
+                    <li>
+                      <strong>QR &amp; Kode Hash:</strong> Kode keaslian unik yang dapat diverifikasi silang dengan database rekap nilai guru.
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="p-3 bg-[#f1f5f9] border border-[#cbd5e1] text-[#334155] space-y-1">
+                  <p className="font-bold text-[#0f172a]">📱 Panduan Pengguna Smartphone / HP:</p>
+                  <p className="text-[11px] leading-relaxed">
+                    Gambar bukti nilai telah otomatis diproses unduh. Jika browser HP meminta konfirmasi unduhan, klik <em>Izinkan / Unduh</em>. Anda juga dapat menekan lama (long-press) gambar sertifikat di atas lalu pilih <em>"Download Gambar"</em> atau <em>"Simpan ke Foto"</em>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Zoom Modal for Full High-Res Certificate */}
+          {previewModalOpen && certDataUrl && (
+            <div
+              className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3 sm:p-6 backdrop-blur-xs"
+              onClick={() => setPreviewModalOpen(false)}
+            >
+              <div
+                className="bg-white max-w-5xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-5 border-4 border-[#3a3126] shadow-2xl space-y-4"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between border-b border-[#e6dfd1] pb-3">
+                  <div className="flex items-center gap-2">
+                    <Award className="w-5 h-5 text-[#d97706]" />
+                    <h3 className="font-pixel text-base text-[#1f1a14]">
+                      Pratinjau Sertifikat Bukti Nilai Asli
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewModalOpen(false)}
+                    className="p-1.5 hover:bg-[#f4f1ea] border border-[#cfc6b4] text-[#1f1a14] cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <div className="border-2 border-[#3a3126] overflow-hidden bg-[#faf8f5]">
+                  <img
+                    src={certDataUrl}
+                    alt="Sertifikat Bukti Nilai MauPintar Lengkap"
+                    className="w-full h-auto block"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <p className="text-xs text-[#5b5245] font-mono-tabular">
+                    Resolusi: 1200 x 840 px · Format: PNG High Definition
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleManualDownloadFormat('png')}
+                      className="mc-btn-emerald px-4 py-2 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>Simpan PNG</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleManualDownloadFormat('jpeg')}
+                      className="mc-btn-oak px-4 py-2 text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Download className="w-4 h-4" />
+                      <span>Simpan JPG</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewModalOpen(false)}
+                      className="px-3 py-2 bg-[#e2e8f0] text-xs font-semibold text-[#1e293b] hover:bg-[#cbd5e1] cursor-pointer"
+                    >
+                      Tutup
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Question-by-Question Review */}
           <div className="mt-6 space-y-3">
