@@ -22,6 +22,7 @@ import {
   SubjectInfo,
 } from '../types';
 import { GUIDE_SCRIPTS, playBlockSound, speakGuide, stopSpeaking } from '../utils/audioGuide';
+import { QuestionVisualBlock } from './QuestionVisualBlock';
 
 interface QuizArenaProps {
   subject: SubjectInfo;
@@ -48,25 +49,83 @@ interface PreparedQuestion {
 
 const OPTION_KEYS: OptionKey[] = ['A', 'B', 'C', 'D'];
 
+function secureRandomInt(maxExclusive: number): number {
+  if (maxExclusive <= 1) return 0;
+  if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
+    const buf = new Uint32Array(1);
+    window.crypto.getRandomValues(buf);
+    return buf[0] % maxExclusive;
+  }
+  return Math.floor(Math.random() * maxExclusive);
+}
+
 function shuffleArray<T>(arr: T[]): T[] {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = secureRandomInt(i + 1);
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
 }
 
 function buildPreparedQuestions(subject: SubjectInfo, mode: QuizMode): PreparedQuestion[] {
-  let pool = [...subject.questions];
+  const passageQuestions = shuffleArray(subject.questions.filter((q) => Boolean(q.passage)));
+  const standaloneQuestions = shuffleArray(subject.questions.filter((q) => !q.passage));
+
+  let selectedStandalone = standaloneQuestions;
+  let selectedPassage = passageQuestions;
+
   if (mode === 'quick-10') {
-    const passagePart = pool.slice(0, 4);
-    const restPart = shuffleArray(pool.slice(4)).slice(0, 6);
-    pool = [...passagePart, ...restPart];
+    const passageTake = Math.min(4, selectedPassage.length);
+    selectedPassage = selectedPassage.slice(0, passageTake);
+    selectedStandalone = standaloneQuestions.slice(0, Math.max(0, 10 - passageTake));
   }
 
+  // Insert the shared-passage block at a randomized anchor (start, middle, or end)
+  // so adjacent students cannot copy by question number while keeping the passage grouped.
+  let pool: Question[] = [];
+  if (selectedPassage.length === 0) {
+    pool = selectedStandalone;
+  } else {
+    const mid = Math.floor(selectedStandalone.length / 2);
+    const anchorChoices = [0, mid, selectedStandalone.length];
+    const insertAt = anchorChoices[secureRandomInt(anchorChoices.length)];
+    pool = [
+      ...selectedStandalone.slice(0, insertAt),
+      ...selectedPassage,
+      ...selectedStandalone.slice(insertAt),
+    ];
+  }
+
+  let prevCorrect1: OptionKey | null = null;
+  let prevCorrect2: OptionKey | null = null;
+
   return pool.map((q, idx) => {
-    const shuffledKeys = shuffleArray(OPTION_KEYS);
+    let shuffledKeys = shuffleArray(OPTION_KEYS);
+
+    const findCorrectDisplayKey = (keys: OptionKey[]): OptionKey => {
+      const pos = keys.indexOf(q.correctAnswer);
+      return OPTION_KEYS[pos >= 0 ? pos : 0];
+    };
+
+    let currentCorrectKey = findCorrectDisplayKey(shuffledKeys);
+    // Avoid 3 identical correct letters in a row while keeping uniform randomness
+    let guardTries = 0;
+    while (
+      prevCorrect1 &&
+      prevCorrect2 &&
+      currentCorrectKey === prevCorrect1 &&
+      currentCorrectKey === prevCorrect2 &&
+      guardTries < 8
+    ) {
+      shuffledKeys = shuffleArray(OPTION_KEYS);
+      currentCorrectKey = findCorrectDisplayKey(shuffledKeys);
+      guardTries += 1;
+    }
+
+    prevCorrect2 = prevCorrect1;
+    prevCorrect1 = currentCorrectKey;
+
     const shuffledOptions = shuffledKeys.map((origKey, optIdx) => ({
       displayKey: OPTION_KEYS[optIdx],
       originalKey: origKey,
@@ -88,8 +147,10 @@ function buildStudentAnalysis(
   details: QuestionAttemptDetail[],
   totalViolations: number
 ): string {
-  const wrongNumbers = details.filter((d) => !d.isCorrect).map((d) => d.questionNumber);
-  const readingDetails = details.slice(0, Math.min(4, details.length));
+  const wrongNumbers = details
+    .filter((d) => !d.isCorrect)
+    .map((d) => d.originalNumber ?? d.questionNumber);
+  const readingDetails = details.filter((d) => (d.originalNumber ?? d.questionNumber) <= 4);
   const readingCorrect = readingDetails.filter((d) => d.isCorrect).length;
 
   const kkmStatus =
@@ -99,7 +160,10 @@ function buildStudentAnalysis(
       ? `Tuntas KKM (${score}/100)`
       : `Perlu Bimbingan / Belum Tuntas KKM (${score}/100)`;
 
-  const readingNote = `Pemahaman bacaan: ${readingCorrect}/${readingDetails.length} benar.`;
+  const readingNote =
+    readingDetails.length > 0
+      ? `Pemahaman bacaan: ${readingCorrect}/${readingDetails.length} benar.`
+      : '';
   const wrongNote =
     wrongNumbers.length === 0
       ? 'Semua soal dijawab benar tanpa kesalahan.'
@@ -293,12 +357,13 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
     const prefix = isEnglish
       ? `Question number ${currentQ.displayNumber}.`
       : `Soal nomor ${currentQ.displayNumber}.`;
-    const passageHint =
-      currentIdx === 0 && currentQ.original.passage
-        ? isEnglish
-          ? 'Read the passage first. '
-          : 'Bacalah teks bacaan terlebih dahulu. '
-        : '';
+    const prevQ = currentIdx > 0 ? preparedQuestions[currentIdx - 1] : null;
+    const isFirstPassageItem = Boolean(currentQ.original.passage && !prevQ?.original.passage);
+    const passageHint = isFirstPassageItem
+      ? isEnglish
+        ? 'Read the passage first. '
+        : 'Bacalah teks bacaan terlebih dahulu. '
+      : '';
     const textToRead = `${passageHint}${prefix} ${currentQ.original.prompt}`;
     speakGuide(textToRead, {
       lang: isEnglish ? 'en-US' : 'id-ID',
@@ -372,6 +437,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
 
       return {
         questionNumber: pq.displayNumber,
+        originalNumber: pq.original.number,
         prompt: pq.original.prompt,
         selectedText: chosenOption ? `${chosenOption.originalKey}. ${chosenOption.text}` : '',
         correctText: `${pq.original.correctAnswer}. ${correctOptionText}`,
@@ -383,7 +449,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
       .map((pq, idx) => {
         const selectedDisplayKey = answers[idx];
         const chosenOption = pq.shuffledOptions.find((o) => o.displayKey === selectedDisplayKey);
-        return `${pq.displayNumber}:${chosenOption ? chosenOption.originalKey : '-'}`;
+        return `S${pq.original.number}:${chosenOption ? chosenOption.originalKey : '-'}`;
       })
       .join(', ');
 
@@ -543,35 +609,45 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
               Pembahasan &amp; Koreksi Jawaban
             </h3>
             <div className="divide-y divide-[#e6dfd1] border-2 border-[#cfc6b4] bg-white">
-              {activeRecord.details.map((item) => (
-                <div key={item.questionNumber} className="p-4 flex items-start gap-3">
-                  {item.isCorrect ? (
-                    <CheckCircle2 className="w-5 h-5 text-[#15803d] shrink-0 mt-0.5" />
-                  ) : (
-                    <XCircle className="w-5 h-5 text-[#dc2626] shrink-0 mt-0.5" />
-                  )}
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <p className="text-sm font-semibold text-[#1f1a14]">
-                      {item.questionNumber}. {item.prompt}
-                    </p>
-                    <p className="text-xs text-[#5b5245]">
-                      Jawabanmu:{' '}
-                      <span
-                        className={
-                          item.isCorrect ? 'font-bold text-[#15803d]' : 'font-bold text-[#dc2626]'
-                        }
-                      >
-                        {item.selectedText || 'Tidak dijawab'}
-                      </span>
-                    </p>
-                    {!item.isCorrect && (
-                      <p className="text-xs text-[#15803d] font-semibold">
-                        Jawaban Benar: {item.correctText}
-                      </p>
+              {activeRecord.details.map((item) => {
+                const matchedOriginal = subject.questions.find(
+                  (q) => q.number === (item.originalNumber ?? item.questionNumber)
+                );
+                return (
+                  <div key={item.questionNumber} className="p-4 flex items-start gap-3">
+                    {item.isCorrect ? (
+                      <CheckCircle2 className="w-5 h-5 text-[#15803d] shrink-0 mt-0.5" />
+                    ) : (
+                      <XCircle className="w-5 h-5 text-[#dc2626] shrink-0 mt-0.5" />
                     )}
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <p className="text-sm font-semibold text-[#1f1a14]">
+                        {item.questionNumber}. {item.prompt}
+                      </p>
+                      <p className="text-xs text-[#5b5245]">
+                        Jawabanmu:{' '}
+                        <span
+                          className={
+                            item.isCorrect ? 'font-bold text-[#15803d]' : 'font-bold text-[#dc2626]'
+                          }
+                        >
+                          {item.selectedText || 'Tidak dijawab'}
+                        </span>
+                      </p>
+                      {!item.isCorrect && (
+                        <p className="text-xs text-[#15803d] font-semibold">
+                          Jawaban Benar: {item.correctText}
+                        </p>
+                      )}
+                      {matchedOriginal?.explanation && (
+                        <p className="text-xs text-[#4b4237] bg-[#f4f1ea] border border-[#cfc6b4] px-2.5 py-1.5 leading-relaxed">
+                          <strong>Pembahasan:</strong> {matchedOriginal.explanation}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
@@ -664,19 +740,26 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
             </div>
           )}
 
-          <div className="flex items-start justify-between gap-3">
-            <p className="text-base sm:text-lg font-bold text-[#1f1a14] leading-relaxed">
-              {currentQuestion.displayNumber}. {currentQuestion.original.prompt}
+          <QuestionVisualBlock visual={currentQuestion.original.visual} />
+
+          <div className="space-y-1.5">
+            <p className="text-xs font-semibold text-[#5b5245]">
+              {currentQuestion.original.chapterTitle} · Urutan Soal &amp; Pilihan A–D Diacak
             </p>
-            <button
-              type="button"
-              onClick={handleReadQuestion}
-              className="mc-btn-oak px-3 py-2 text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer"
-              title="Bacakan soal dan pilihan jawaban"
-            >
-              <Volume2 className="w-4 h-4 text-[#15803d]" />
-              <span className="hidden sm:inline">Bacakan</span>
-            </button>
+            <div className="flex items-start justify-between gap-3">
+              <p className="text-base sm:text-lg font-bold text-[#1f1a14] leading-relaxed">
+                {currentQuestion.displayNumber}. {currentQuestion.original.prompt}
+              </p>
+              <button
+                type="button"
+                onClick={handleReadQuestion}
+                className="mc-btn-oak px-3 py-2 text-xs font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer"
+                title="Bacakan soal dan pilihan jawaban"
+              >
+                <Volume2 className="w-4 h-4 text-[#15803d]" />
+                <span className="hidden sm:inline">Bacakan</span>
+              </button>
+            </div>
           </div>
 
           <div className="space-y-2.5">

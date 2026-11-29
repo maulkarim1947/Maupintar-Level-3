@@ -1,4 +1,6 @@
 import { OptionKey, Question } from '../types';
+import { QuestionEnrichment } from './chaptersPart1';
+import { META_MATEMATIKA, META_PAI, META_PKN, META_SENI_RUPA } from './chaptersPart2';
 
 interface RawQuestion {
   n: number;
@@ -11,21 +13,33 @@ interface RawQuestion {
   d: string;
 }
 
-function buildQuestions(prefix: string, items: RawQuestion[], keys: OptionKey[]): Question[] {
-  return items.map((item, idx) => ({
-    id: `${prefix}-${item.n}`,
-    number: item.n,
-    passage: item.passage,
-    passageTitle: item.passageTitle,
-    prompt: item.q,
-    options: {
-      A: item.a,
-      B: item.b,
-      C: item.c,
-      D: item.d,
-    },
-    correctAnswer: keys[idx],
-  }));
+function buildQuestions(
+  prefix: string,
+  items: RawQuestion[],
+  keys: OptionKey[],
+  metaMap: Record<number, QuestionEnrichment>
+): Question[] {
+  return items.map((item, idx) => {
+    const meta = metaMap[item.n];
+    return {
+      id: `${prefix}-${item.n}`,
+      number: item.n,
+      chapterId: meta?.chapterId || `${prefix}-bab-1`,
+      chapterTitle: meta?.chapterTitle || 'Bab 1',
+      passage: item.passage,
+      passageTitle: item.passageTitle,
+      prompt: item.q,
+      options: {
+        A: item.a,
+        B: item.b,
+        C: item.c,
+        D: item.d,
+      },
+      correctAnswer: keys[idx],
+      explanation: meta?.explanation || '',
+      visual: meta?.visual,
+    };
+  });
 }
 
 const PASSAGE_MTK =
@@ -71,7 +85,8 @@ export const QUESTIONS_MATEMATIKA: Question[] = buildQuestions(
     { n: 29, q: '5 kg + 2.000 g sama dengan ... kg.', a: '7 kg', b: '3 kg', c: '5.002 kg', d: '2.005 kg' },
     { n: 30, q: '400 cm sama dengan ... m.', a: '4 m', b: '40 m', c: '400 m', d: '14 m' },
   ],
-  KEYS_MTK
+  KEYS_MTK,
+  META_MATEMATIKA
 );
 
 const PASSAGE_PAI =
@@ -117,7 +132,8 @@ export const QUESTIONS_PAI: Question[] = buildQuestions(
     { n: 29, q: 'Ketika mendapat nikmat dari Allah Swt., sikap husnuzan yang tepat adalah ....', a: 'bersyukur dan memanfaatkannya untuk kebaikan', b: 'mengeluh dan merasa kurang', c: 'menyembunyikan nikmat dengan sombong', d: 'melupakan pemberi nikmat' },
     { n: 30, q: 'Membaca Surah Al-Alaq mengingatkan kita tentang pentingnya ....', a: 'menuntut ilmu pengetahuan dan belajar', b: 'bermalas-malasan di kelas', c: 'mengejek teman yang belum bisa', d: 'melupakan pelajaran' },
   ],
-  KEYS_PAI
+  KEYS_PAI,
+  META_PAI
 );
 
 const PASSAGE_PKN =
@@ -163,7 +179,8 @@ export const QUESTIONS_PKN: Question[] = buildQuestions(
     { n: 29, q: 'Perbedaan adalah anugerah yang seharusnya menjadi ....', a: 'alasan untuk saling melengkapi dan menghormati', b: 'penyebab perpecahan', c: 'alasan untuk bersikap sombong', d: 'penghalang pertemanan' },
     { n: 30, q: 'Anak yang patuh aturan akan menjadi pribadi yang ....', a: 'berakhlak baik dan dihormati orang lain', b: 'sering mendapat teguran', c: 'dijauhi teman-teman', d: 'sulit bekerja sama' },
   ],
-  KEYS_PKN
+  KEYS_PKN,
+  META_PKN
 );
 
 const PASSAGE_SENI =
@@ -209,5 +226,6 @@ export const QUESTIONS_SENI_RUPA: Question[] = buildQuestions(
     { n: 29, q: 'Contoh tekstur semu adalah ....', a: 'gambar permukaan batu bata pada kertas gambar yang halus', b: 'amplas sungguhan', c: 'kulit durian asli', d: 'kain karung goni' },
     { n: 30, q: 'Dalam mengolah kesan ruang, objek yang berada jauh digambar dengan ukuran ....', a: 'lebih kecil dan warna lebih samar', b: 'lebih besar dari objek di depan', c: 'menutupi seluruh gambar depan', d: 'paling tebal garisnya' },
   ],
-  KEYS_SENI
+  KEYS_SENI,
+  META_SENI_RUPA
 );

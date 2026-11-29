@@ -1,4 +1,11 @@
 import { OptionKey, Question } from '../types';
+import {
+  META_BAHASA_INDONESIA,
+  META_BAHASA_INGGRIS,
+  META_BASA_JAWA,
+  META_IPAS,
+  QuestionEnrichment,
+} from './chaptersPart1';
 
 interface RawQuestion {
   n: number;
@@ -11,21 +18,33 @@ interface RawQuestion {
   d: string;
 }
 
-function buildQuestions(prefix: string, items: RawQuestion[], keys: OptionKey[]): Question[] {
-  return items.map((item, idx) => ({
-    id: `${prefix}-${item.n}`,
-    number: item.n,
-    passage: item.passage,
-    passageTitle: item.passageTitle,
-    prompt: item.q,
-    options: {
-      A: item.a,
-      B: item.b,
-      C: item.c,
-      D: item.d,
-    },
-    correctAnswer: keys[idx],
-  }));
+function buildQuestions(
+  prefix: string,
+  items: RawQuestion[],
+  keys: OptionKey[],
+  metaMap: Record<number, QuestionEnrichment>
+): Question[] {
+  return items.map((item, idx) => {
+    const meta = metaMap[item.n];
+    return {
+      id: `${prefix}-${item.n}`,
+      number: item.n,
+      chapterId: meta?.chapterId || `${prefix}-bab-1`,
+      chapterTitle: meta?.chapterTitle || 'Bab 1',
+      passage: item.passage,
+      passageTitle: item.passageTitle,
+      prompt: item.q,
+      options: {
+        A: item.a,
+        B: item.b,
+        C: item.c,
+        D: item.d,
+      },
+      correctAnswer: keys[idx],
+      explanation: meta?.explanation || '',
+      visual: meta?.visual,
+    };
+  });
 }
 
 const PASSAGE_BI =
@@ -71,7 +90,8 @@ export const QUESTIONS_BAHASA_INDONESIA: Question[] = buildQuestions(
     { n: 29, q: 'Kalimat berikut yang merupakan kalimat pasif adalah ....', a: 'Dina membaca buku cerita.', b: 'Buku cerita dibaca oleh Dina.', c: 'Rudi menyiram bunga mawar.', d: 'Sinta menggambar pemandangan.' },
     { n: 30, q: 'Gambar yang berisi ide utama beserta cabang-cabangnya untuk merencanakan tulisan disebut ....', a: 'peta pikiran', b: 'tabel harga', c: 'daftar hadir', d: 'denah lokasi' },
   ],
-  KEYS_BI
+  KEYS_BI,
+  META_BAHASA_INDONESIA
 );
 
 const PASSAGE_ENG =
@@ -117,7 +137,8 @@ export const QUESTIONS_BAHASA_INGGRIS: Question[] = buildQuestions(
     { n: 29, q: '"Nice to meet you." The best response is ....', a: 'I am 9 years old', b: 'Nice to meet you, too', c: "I'm in the kitchen", d: 'Good afternoon' },
     { n: 30, q: 'Which one is a part of the house?', a: 'Living room', b: 'Play football', c: 'Good evening', d: 'Nine years old' },
   ],
-  KEYS_ENG
+  KEYS_ENG,
+  META_BAHASA_INGGRIS
 );
 
 const PASSAGE_JAWA =
@@ -163,7 +184,8 @@ export const QUESTIONS_BASA_JAWA: Question[] = buildQuestions(
     { n: 29, q: 'Ing ukara "Adhik nyapu latar", tembung "latar" dadi ....', a: 'jejer', b: 'wasesa', c: 'lesan', d: 'katrangan' },
     { n: 30, q: 'Nalika magakake pacelathon ing ngarep kelas, kita kudu nggatekake ....', a: 'pocapan, polatan, solah bawa, lan ekspresi kang becik', b: 'mlayu-mlayu ing sakjeroning kelas', c: 'ngomong lirih banget nganti ora keprungu', d: 'nunduk wae tanpa ndelok kanca' },
   ],
-  KEYS_JAWA
+  KEYS_JAWA,
+  META_BASA_JAWA
 );
 
 const PASSAGE_IPAS =
@@ -209,5 +231,6 @@ export const QUESTIONS_IPAS: Question[] = buildQuestions(
     { n: 29, q: 'Sikap yang tepat terhadap perubahan zaman adalah ....', a: 'menghargai masa lalu sambil beradaptasi dengan masa kini dan masa depan', b: 'melupakan semua pelajaran masa lalu', c: 'menolak semua hal baru tanpa berpikir', d: 'menganggap diri paling benar' },
     { n: 30, q: 'Contoh tumbuhan yang memiliki siklus hidup mulai dari biji adalah ....', a: 'kacang hijau dan jagung', b: 'kucing dan anjing', c: 'katak dan nyamuk', d: 'ikan dan burung' },
   ],
-  KEYS_IPAS
+  KEYS_IPAS,
+  META_IPAS
 );

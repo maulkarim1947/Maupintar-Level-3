@@ -211,4 +211,6 @@ export const GUIDE_SCRIPTS = {
     `Hebat, ${studentName}! Kamu telah menyelesaikan latihan ${subjectName} dengan nilai ${score}. Hasil nilai, jawaban, analisis belajar, dan catatan kejujuranmu sudah tersimpan otomatis untuk guru.`,
   analytics:
     'Selamat datang di papan Analitik Perkembangan Nilai! Di sini siswa, orang tua, dan guru bisa melihat grafik kenaikan nilai secara berkala, ringkasan jawaban, analisis materi, dan catatan kejujuran setiap sesi.',
+  materials:
+    'Selamat datang di Buku Pendamping Materi Per Bab! Pilih mata pelajaran di atas, pelajari ringkasan dan tabel materinya bab demi bab, lalu klik tombol Latihan jika sudah siap menguji kemampuanmu.',
 };

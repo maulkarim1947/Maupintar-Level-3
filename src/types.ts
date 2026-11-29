@@ -10,14 +10,71 @@ export type SubjectId =
   | 'pkn'
   | 'seni-rupa';
 
+export type QuestionVisual =
+  | {
+      type: 'table';
+      title: string;
+      headers: string[];
+      rows: string[][];
+      highlightCell?: { row: number; col: number };
+    }
+  | {
+      type: 'color-mix';
+      title: string;
+      leftLabel: string;
+      leftHex: string;
+      rightLabel: string;
+      rightHex: string;
+      resultLabel: string;
+      resultHex?: string;
+    }
+  | {
+      type: 'flow';
+      title: string;
+      steps: Array<{ label: string; isUnknown?: boolean }>;
+    }
+  | {
+      type: 'lines';
+      title: string;
+    }
+  | {
+      type: 'shapes';
+      title: string;
+    }
+  | {
+      type: 'floorplan';
+      title: string;
+      rooms: Array<{ label: string; highlight?: boolean }>;
+    };
+
+export interface ChapterTable {
+  title: string;
+  headers: string[];
+  rows: string[][];
+}
+
+export interface SubjectChapter {
+  id: string;
+  number: number;
+  title: string;
+  summary: string;
+  keyPoints: string[];
+  tables?: ChapterTable[];
+  questionNumbers: number[];
+}
+
 export interface Question {
   id: string;
   number: number;
+  chapterId: string;
+  chapterTitle: string;
   passage?: string;
   passageTitle?: string;
   prompt: string;
   options: Record<OptionKey, string>;
   correctAnswer: OptionKey;
+  explanation: string;
+  visual?: QuestionVisual;
 }
 
 export interface SubjectInfo {
@@ -28,6 +85,7 @@ export interface SubjectInfo {
   accentHex: string;
   blockIcon: 'book' | 'globe' | 'scroll' | 'leaf' | 'calculator' | 'moon' | 'shield' | 'palette';
   description: string;
+  chapters: SubjectChapter[];
   questions: Question[];
 }
 
@@ -39,6 +97,7 @@ export interface IntegrityEvent {
 
 export interface QuestionAttemptDetail {
   questionNumber: number;
+  originalNumber?: number;
   prompt: string;
   selectedText: string;
   correctText: string;

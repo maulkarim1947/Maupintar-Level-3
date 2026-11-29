@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { CloudCheck, Settings } from 'lucide-react';
 
-export type ActiveTab = 'beranda' | 'mapel' | 'analitik' | 'kejujuran' | 'guru';
+export type ActiveTab = 'beranda' | 'materi' | 'mapel' | 'analitik' | 'kejujuran' | 'guru';
 
 interface HeaderBarProps {
   activeTab: ActiveTab;
@@ -20,6 +20,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
 
   const navItems: Array<{ id: ActiveTab; label: string }> = [
     { id: 'beranda', label: 'Beranda' },
+    { id: 'materi', label: 'Materi Bab' },
     { id: 'mapel', label: 'Pilih Mapel' },
     { id: 'analitik', label: 'Analitik Nilai' },
     { id: 'kejujuran', label: 'Kejujuran' },

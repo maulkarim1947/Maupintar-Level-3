@@ -50,6 +50,7 @@ import { QuizArena } from './components/QuizArena';
 import { ConfirmSheetWriteModal } from './components/ConfirmSheetWriteModal';
 import { AnalyticsDashboard } from './components/AnalyticsDashboard';
 import { WelcomeGate } from './components/WelcomeGate';
+import { StudyMaterialsView } from './components/StudyMaterialsView';
 
 type PendingConfirmAction =
   | { kind: 'create-spreadsheet' }
@@ -622,6 +623,9 @@ export default function App() {
     } else if (tab === 'kejujuran') {
       if (autoDubbing) triggerGuideSpeech(GUIDE_SCRIPTS.pledge);
       else setGuideMessage(GUIDE_SCRIPTS.pledge);
+    } else if (tab === 'materi') {
+      if (autoDubbing) triggerGuideSpeech(GUIDE_SCRIPTS.materials);
+      else setGuideMessage(GUIDE_SCRIPTS.materials);
     } else {
       setGuideMessage(GUIDE_SCRIPTS.welcome);
     }
@@ -803,6 +807,15 @@ export default function App() {
                         <Volume2 className="w-4 h-4 text-[#15803d]" />
                         <span>Putar Panduan Awal</span>
                       </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleNavigate('materi')}
+                        className="mc-btn-oak px-4 py-2.5 text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer"
+                      >
+                        <BookOpen className="w-4 h-4 text-[#b45309]" />
+                        <span>Baca Materi Per Bab</span>
+                      </button>
                     </div>
                   </div>
 
@@ -904,6 +917,20 @@ export default function App() {
               </div>
             )}
 
+            {activeTab === 'materi' && (
+              <StudyMaterialsView
+                subjects={SUBJECTS}
+                onSpeakChapter={(subj, chap) => {
+                  unlockAudioEngine();
+                  const speech = `${subj.name}, Bab ${chap.number}: ${chap.title}. ${chap.summary} Poin pentingnya adalah: ${chap.keyPoints.join('. ')}`;
+                  triggerGuideSpeech(speech);
+                }}
+                onStartSubjectPractice={(subj) => {
+                  handleSelectSubject(subj);
+                }}
+              />
+            )}
+
             {activeTab === 'analitik' && (
               <AnalyticsDashboard
                 records={combinedHistory}
@@ -973,11 +1000,11 @@ export default function App() {
                     <div className="flex items-center gap-2.5 text-[#0369a1]">
                       <Shuffle className="w-5 h-5" />
                       <h3 className="font-bold text-base text-[#1f1a14]">
-                        4. Acak Urutan Pilihan Jawaban
+                        4. Acak Urutan Soal &amp; Pilihan Jawaban
                       </h3>
                     </div>
                     <p className="text-xs sm:text-sm text-[#5b5245] leading-relaxed">
-                      Pilihan A, B, C, dan D diacak otomatis di setiap sesi agar siswa benar-benar membaca dan memahami soal sebelum menjawab.
+                      Urutan nomor soal serta posisi pilihan A, B, C, dan D diacak otomatis untuk setiap siswa sehingga teman sebelah tidak bisa saling menyontek.
                     </p>
                   </div>
                 </div>
@@ -1017,6 +1044,8 @@ export default function App() {
                 onSaveAppsScriptUrl={handleSaveAppsScriptUrl}
                 onTestAppsScriptUrl={handleTestAppsScriptUrl}
                 onSyncWebhookPending={handleSyncWebhookPending}
+                subjects={SUBJECTS}
+                records={combinedHistory}
               />
             )}
           </>

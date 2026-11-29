@@ -1,5 +1,17 @@
 import { SubjectInfo } from '../types';
 import {
+  CHAPTERS_BAHASA_INDONESIA,
+  CHAPTERS_BAHASA_INGGRIS,
+  CHAPTERS_BASA_JAWA,
+  CHAPTERS_IPAS,
+} from './chaptersPart1';
+import {
+  CHAPTERS_MATEMATIKA,
+  CHAPTERS_PAI,
+  CHAPTERS_PKN,
+  CHAPTERS_SENI_RUPA,
+} from './chaptersPart2';
+import {
   QUESTIONS_BAHASA_INDONESIA,
   QUESTIONS_BAHASA_INGGRIS,
   QUESTIONS_BASA_JAWA,
@@ -20,7 +32,8 @@ export const SUBJECTS: SubjectInfo[] = [
     biomeName: 'Perpustakaan Desa Oak',
     accentHex: '#15803d',
     blockIcon: 'book',
-    description: 'Ide pokok, kalimat efektif, huruf kapital, teks prosedur, fiksi dan fakta.',
+    description: 'Kata ajaib, ide pokok, puisi, teks naratif & prosedur, fakta-fiksi, dan peta pikiran.',
+    chapters: CHAPTERS_BAHASA_INDONESIA,
     questions: QUESTIONS_BAHASA_INDONESIA,
   },
   {
@@ -30,7 +43,8 @@ export const SUBJECTS: SubjectInfo[] = [
     biomeName: 'Menara Bahasa Pelabuhan',
     accentHex: '#0369a1',
     blockIcon: 'globe',
-    description: 'Greeting, family members, rooms in the house, and daily activities.',
+    description: 'Greetings, family members, rooms in the house, and daily activities.',
+    chapters: CHAPTERS_BAHASA_INGGRIS,
     questions: QUESTIONS_BAHASA_INGGRIS,
   },
   {
@@ -40,7 +54,8 @@ export const SUBJECTS: SubjectInfo[] = [
     biomeName: 'Pendopo Kayu Jati',
     accentHex: '#b45309',
     blockIcon: 'scroll',
-    description: 'Dongeng fabel lan legenda, jinise tembung, ukara jejer-wasesa, lan gemi energi.',
+    description: 'Dongeng fabel-legenda, jinise tembung, ukara J-W-L-K, teks eksposisi-prosedur, lan gemi energi.',
+    chapters: CHAPTERS_BASA_JAWA,
     questions: QUESTIONS_BASA_JAWA,
   },
   {
@@ -50,7 +65,8 @@ export const SUBJECTS: SubjectInfo[] = [
     biomeName: 'Kebun Penelitian Zamrud',
     accentHex: '#047857',
     blockIcon: 'leaf',
-    description: 'Pancaindra, siklus hidup hewan dan tumbuhan, serta perubahan sosial keluarga.',
+    description: 'Pancaindra, peran & sejarah keluarga, siklus hidup makhluk hidup, dan perubahan sosial.',
+    chapters: CHAPTERS_IPAS,
     questions: QUESTIONS_IPAS,
   },
   {
@@ -60,7 +76,8 @@ export const SUBJECTS: SubjectInfo[] = [
     biomeName: 'Tambang Hitung Batu Merah',
     accentHex: '#b91c1c',
     blockIcon: 'calculator',
-    description: 'Bilangan ratusan, penjumlahan, pengurangan, perkalian, pembagian, dan satuan ukur.',
+    description: 'Bilangan ratusan, operasi hitung, kalimat matematika rumpang, dan pengukuran panjang-berat.',
+    chapters: CHAPTERS_MATEMATIKA,
     questions: QUESTIONS_MATEMATIKA,
   },
   {
@@ -70,7 +87,8 @@ export const SUBJECTS: SubjectInfo[] = [
     biomeName: 'Masjid Lentera Emas',
     accentHex: '#0f766e',
     blockIcon: 'moon',
-    description: 'Surah Al-Alaq, Asmaul Husna, husnuzan, ibadah puasa, dan kisah Nabi Muhammad saw.',
+    description: 'Surah Al-Alaq, sifat Allah & Asmaul Husna, ibadah puasa, dan kisah Nabi Muhammad saw.',
+    chapters: CHAPTERS_PAI,
     questions: QUESTIONS_PAI,
   },
   {
@@ -80,7 +98,8 @@ export const SUBJECTS: SubjectInfo[] = [
     biomeName: 'Balai Musyawarah Warga',
     accentHex: '#1d4ed8',
     blockIcon: 'shield',
-    description: 'Keragaman identitas, aturan sekolah, kesepakatan kelas, serta hak dan kewajiban.',
+    description: 'Identitas & keragaman, aturan sekolah, lingkungan NKRI, serta hak dan kewajiban.',
+    chapters: CHAPTERS_PKN,
     questions: QUESTIONS_PKN,
   },
   {
@@ -90,7 +109,8 @@ export const SUBJECTS: SubjectInfo[] = [
     biomeName: 'Sanggar Lukis Krayon',
     accentHex: '#7c3aed',
     blockIcon: 'palette',
-    description: 'Garis, bentuk geometris dan organik, warna primer-sekunder, komposisi, dan tekstur.',
+    description: 'Garis, bentuk geometris-organik, warna primer-sekunder, gambar cerita, komposisi, dan tekstur.',
+    chapters: CHAPTERS_SENI_RUPA,
     questions: QUESTIONS_SENI_RUPA,
   },
 ];

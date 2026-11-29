@@ -14,8 +14,11 @@ import {
   LogOut,
   Zap,
   CloudUpload,
+  BookOpen,
 } from 'lucide-react';
+import { QuizResultRecord, SubjectInfo } from '../types';
 import { SheetPreference } from '../utils/storage';
+import { TeacherQuestionMap } from './TeacherQuestionMap';
 
 interface DriveSheetsCardProps {
   user: User | null;
@@ -43,6 +46,8 @@ interface DriveSheetsCardProps {
   onSaveAppsScriptUrl: (url: string) => Promise<void>;
   onTestAppsScriptUrl: (url: string) => Promise<void>;
   onSyncWebhookPending?: () => Promise<void>;
+  subjects: SubjectInfo[];
+  records: QuizResultRecord[];
 }
 
 const APPS_SCRIPT_TEMPLATE = `function doPost(e) {
@@ -107,7 +112,9 @@ const APPS_SCRIPT_TEMPLATE = `function doPost(e) {
           data.studentName || '',
           data.studentClass || '',
           data.subjectName || '',
-          item.questionNumber,
+          item.originalNumber && item.originalNumber !== item.questionNumber
+            ? item.questionNumber + ' (Asli #' + item.originalNumber + ')'
+            : item.questionNumber,
           item.prompt,
           item.selectedText || '(Tidak Dijawab)',
           (item.isCorrect ? 'BENAR' : 'SALAH') + ' (Kunci: ' + item.correctText + ')'
@@ -196,6 +203,8 @@ export const DriveSheetsCard: React.FC<DriveSheetsCardProps> = ({
   onSaveAppsScriptUrl,
   onTestAppsScriptUrl,
   onSyncWebhookPending,
+  subjects,
+  records,
 }) => {
   const [customInput, setCustomInput] = useState('');
   const [linking, setLinking] = useState(false);
@@ -205,6 +214,7 @@ export const DriveSheetsCard: React.FC<DriveSheetsCardProps> = ({
   const [savingTeacher, setSavingTeacher] = useState(false);
   const [teacherMsg, setTeacherMsg] = useState<string | null>(null);
   const [teacherIsError, setTeacherIsError] = useState(false);
+  const [teacherSubTab, setTeacherSubTab] = useState<'drive' | 'pembahasan'>('drive');
 
   React.useEffect(() => {
     setScriptUrlInput(appsScriptUrlValue);
@@ -303,8 +313,52 @@ export const DriveSheetsCard: React.FC<DriveSheetsCardProps> = ({
     }
   };
 
+  const totalAllQuestions = subjects.reduce((acc, s) => acc + s.questions.length, 0);
+
   return (
     <div className="space-y-6">
+      {teacherToken && (
+        <div className="mc-block-card p-3 bg-[#f4f1ea] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Menu Panel Guru">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={teacherSubTab === 'drive'}
+              onClick={() => setTeacherSubTab('drive')}
+              className={`px-3.5 py-2 text-xs font-bold border-2 flex items-center gap-2 cursor-pointer ${
+                teacherSubTab === 'drive'
+                  ? 'bg-[#15803d] border-[#0d4f24] text-white'
+                  : 'bg-white border-[#3a3126] text-[#1f1a14]'
+              }`}
+            >
+              <Zap className="w-4 h-4" />
+              <span>Pengaturan Drive &amp; Auto-Write</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={teacherSubTab === 'pembahasan'}
+              onClick={() => setTeacherSubTab('pembahasan')}
+              className={`px-3.5 py-2 text-xs font-bold border-2 flex items-center gap-2 cursor-pointer ${
+                teacherSubTab === 'pembahasan'
+                  ? 'bg-[#15803d] border-[#0d4f24] text-white'
+                  : 'bg-white border-[#3a3126] text-[#1f1a14]'
+              }`}
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>Peta &amp; Pembahasan Soal ({totalAllQuestions} Soal)</span>
+            </button>
+          </div>
+          <span className="text-xs font-semibold text-[#15803d]">
+            Panel Guru Terbuka
+          </span>
+        </div>
+      )}
+
+      {teacherToken && teacherSubTab === 'pembahasan' ? (
+        <TeacherQuestionMap subjects={subjects} records={records} />
+      ) : (
+        <>
       {/* Section 1: 24/7 Offline Auto-Writer (Google Forms style) */}
       <section className="mc-block-card p-5 sm:p-6 bg-white space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e6dfd1] pb-4">
@@ -686,6 +740,8 @@ export const DriveSheetsCard: React.FC<DriveSheetsCardProps> = ({
           </div>
         )}
       </section>
+        </>
+      )}
     </div>
   );
 };
