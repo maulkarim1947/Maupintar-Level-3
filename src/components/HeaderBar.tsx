@@ -20,7 +20,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
 
   const navItems: Array<{ id: ActiveTab; label: string }> = [
     { id: 'beranda', label: 'Beranda' },
-    { id: 'materi', label: 'Materi Bab' },
+    { id: 'materi', label: 'Materi & Cetak' },
     { id: 'mapel', label: 'Pilih Mapel' },
     { id: 'analitik', label: 'Analitik Nilai' },
     { id: 'kejujuran', label: 'Kejujuran' },

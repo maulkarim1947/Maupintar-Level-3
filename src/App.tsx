@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   BookOpen,
   CloudCheck,
+  Printer,
 } from 'lucide-react';
 import { SUBJECTS } from './data/subjects';
 import { QuizMode, QuizResultRecord, SubjectInfo } from './types';
@@ -813,8 +814,8 @@ export default function App() {
                         onClick={() => handleNavigate('materi')}
                         className="mc-btn-oak px-4 py-2.5 text-xs sm:text-sm font-semibold flex items-center gap-2 cursor-pointer"
                       >
-                        <BookOpen className="w-4 h-4 text-[#b45309]" />
-                        <span>Baca Materi Per Bab</span>
+                        <Printer className="w-4 h-4 text-[#d97706]" />
+                        <span>Cetak &amp; Pelajari Materi (1 File)</span>
                       </button>
                     </div>
                   </div>

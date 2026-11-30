@@ -86,6 +86,7 @@ export interface SubjectInfo {
   accentHex: string;
   blockIcon: 'book' | 'globe' | 'scroll' | 'leaf' | 'calculator' | 'moon' | 'shield' | 'palette';
   description: string;
+  officialSources?: string[];
   chapters: SubjectChapter[];
   questions: Question[];
 }

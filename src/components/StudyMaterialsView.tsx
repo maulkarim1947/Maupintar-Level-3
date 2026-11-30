@@ -1,6 +1,19 @@
 import React, { useState } from 'react';
-import { BookOpen, Volume2, ArrowRight } from 'lucide-react';
+import {
+  BookOpen,
+  Volume2,
+  ArrowRight,
+  Printer,
+  Download,
+  FileText,
+  Sparkles,
+  CheckCircle2,
+} from 'lucide-react';
 import { SubjectChapter, SubjectInfo } from '../types';
+import {
+  downloadStudyMaterialFile,
+  openPrintMaterialDialog,
+} from '../utils/materialPrintGenerator';
 
 interface StudyMaterialsViewProps {
   subjects: SubjectInfo[];
@@ -16,14 +29,121 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(
     subjects[0]?.id || 'bahasa-indonesia'
   );
+  const [downloadNotice, setDownloadNotice] = useState<string | null>(null);
 
   const selectedSubject =
     subjects.find((s) => s.id === selectedSubjectId) || subjects[0];
 
   if (!selectedSubject) return null;
 
+  const handlePrintAndDownloadAll = () => {
+    downloadStudyMaterialFile(subjects);
+    openPrintMaterialDialog(subjects);
+    setDownloadNotice(
+      '✓ 1 File Modul Lengkap (8 Mapel, Maks. 2 Halaman per Mapel) berhasil diunduh! Jendela cetak / simpan sebagai PDF juga telah dibuka.'
+    );
+    setTimeout(() => setDownloadNotice(null), 8000);
+  };
+
+  const handlePrintAndDownloadSingle = () => {
+    downloadStudyMaterialFile(subjects, selectedSubject.id);
+    openPrintMaterialDialog(subjects, selectedSubject.id);
+    setDownloadNotice(
+      `✓ Modul ${selectedSubject.name} (Format Maks. 2 Halaman) berhasil diunduh dan dialog cetak dibuka!`
+    );
+    setTimeout(() => setDownloadNotice(null), 8000);
+  };
+
   return (
     <section className="space-y-6">
+      {/* Print Out Master Menu Card */}
+      <div className="mc-block-card p-5 sm:p-6 bg-[#faf8f3] border-2 border-[#d97706] shadow-sm space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#f3ead7] pb-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <span className="px-2.5 py-0.5 bg-[#dcfce7] border border-[#15803d] text-[#14532d] text-[10px] font-bold rounded-full uppercase tracking-wider">
+                Siap Cetak A4 / PDF
+              </span>
+              <span className="text-xs font-bold text-[#b45309]">
+                Maksimal 2 Halaman per Mapel
+              </span>
+            </div>
+            <h2 className="font-pixel text-lg sm:text-xl text-[#1f1a14] flex items-center gap-2">
+              <Printer className="w-5 h-5 text-[#d97706]" />
+              <span>Menu Print Out Materi SAS Kelas 3 (1 File Terpadu)</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-[#4b4237] max-w-3xl leading-relaxed">
+              Materi disusun berstandar tinggi menggunakan buku resmi Kemendikbudristek Kurikulum Merdeka dan modul materi guru Kabupaten Sidoarjo. 
+              Materi terintegrasi penuh untuk membantu siswa menguasai konsep dan menjawab 30 soal SAS dengan mudah dan terarah.
+            </p>
+          </div>
+
+          {/* Action Buttons: 1 File Master Download + Single Mapel */}
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={handlePrintAndDownloadAll}
+              className="mc-btn-emerald px-4 py-2.5 text-xs font-bold flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-sm"
+              title="Unduh 1 file lengkap seluruh 8 mata pelajaran dan buka dialog cetak"
+            >
+              <Download className="w-4 h-4" />
+              <span>Unduh Modul Lengkap (8 Mapel - 1 File)</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handlePrintAndDownloadSingle}
+              className="mc-btn-oak px-3.5 py-2.5 text-xs font-semibold flex items-center gap-2 whitespace-nowrap cursor-pointer"
+              title="Cetak khusus mata pelajaran yang sedang dipilih (maksimal 2 halaman)"
+            >
+              <Printer className="w-4 h-4 text-[#d97706]" />
+              <span>Cetak {selectedSubject.shortName} (2 Hal)</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Download Feedback Notice */}
+        {downloadNotice && (
+          <div className="p-3 bg-[#f0fdf4] border-2 border-[#15803d] text-[#14532d] text-xs flex items-center gap-2.5">
+            <CheckCircle2 className="w-4 h-4 text-[#15803d] shrink-0" />
+            <span className="font-semibold leading-relaxed">{downloadNotice}</span>
+          </div>
+        )}
+
+        {/* Feature Highlights Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div className="p-3 bg-white border border-[#cfc6b4] space-y-1">
+            <p className="font-bold text-[#15803d] flex items-center gap-1.5">
+              <FileText className="w-3.5 h-3.5" />
+              <span>Format 1 File Otomatis</span>
+            </p>
+            <p className="text-[#5b5245] leading-relaxed">
+              Cukup 1 kali klik, seluruh materi 8 mapel terunduh dalam 1 file dokumen siap cetak yang dapat dibuka offline di HP maupun laptop.
+            </p>
+          </div>
+
+          <div className="p-3 bg-white border border-[#cfc6b4] space-y-1">
+            <p className="font-bold text-[#b45309] flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Maksimal 2 Halaman per Mapel</span>
+            </p>
+            <p className="text-[#5b5245] leading-relaxed">
+              Layout didesain rapi dan padat dengan batasan pas 2 halaman A4 per mata pelajaran (total 16 halaman untuk 8 mapel), hemat kertas dan terstruktur.
+            </p>
+          </div>
+
+          <div className="p-3 bg-white border border-[#cfc6b4] space-y-1">
+            <p className="font-bold text-[#1f1a14] flex items-center gap-1.5">
+              <BookOpen className="w-3.5 h-3.5 text-[#d97706]" />
+              <span>Terintegrasi 30 Soal SAS</span>
+            </p>
+            <p className="text-[#5b5245] leading-relaxed">
+              Memuat rangkuman konsep, rumus baku, tabel panduan, dan strategi pengerjaan yang langsung menjawab materi 30 butir soal di aplikasi.
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Header & Subject Switcher */}
       <div className="mc-block-card p-5 sm:p-6 bg-white space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#e6dfd1] pb-4">
@@ -36,14 +156,25 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onStartSubjectPractice(selectedSubject)}
-            className="mc-btn-emerald px-4 py-2.5 text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <span>Latihan {selectedSubject.shortName}</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handlePrintAndDownloadSingle}
+              className="mc-btn-oak px-3.5 py-2.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Printer className="w-4 h-4 text-[#d97706]" />
+              <span>Cetak Modul Ini</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onStartSubjectPractice(selectedSubject)}
+              className="mc-btn-emerald px-4 py-2.5 text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Latihan {selectedSubject.shortName}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         {/* Interactive Segmented Subject Switcher */}
@@ -69,15 +200,30 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({
           })}
         </div>
 
-        {/* Selected Subject Meta Strip */}
-        <div className="bg-[#faf8f3] border-2 border-[#cfc6b4] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h3 className="font-pixel text-base text-[#1f1a14]">{selectedSubject.name}</h3>
-            <p className="text-xs text-[#5b5245] mt-0.5">{selectedSubject.description}</p>
+        {/* Selected Subject Meta Strip & Official Sources */}
+        <div className="bg-[#faf8f3] border-2 border-[#cfc6b4] p-4 space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e6dfd1] pb-2.5">
+            <div>
+              <h3 className="font-pixel text-base text-[#1f1a14]">{selectedSubject.name}</h3>
+              <p className="text-xs text-[#5b5245] mt-0.5">{selectedSubject.description}</p>
+            </div>
+            <p className="text-xs font-mono-tabular font-bold text-[#15803d] shrink-0">
+              {selectedSubject.chapters.length} Bab Materi · {selectedSubject.questions.length} Soal Latihan
+            </p>
           </div>
-          <p className="text-xs font-mono-tabular font-bold text-[#15803d] shrink-0">
-            {selectedSubject.chapters.length} Bab Materi · {selectedSubject.questions.length} Soal Latihan
-          </p>
+
+          {selectedSubject.officialSources && selectedSubject.officialSources.length > 0 && (
+            <div className="text-xs text-[#5b5245] space-y-1">
+              <span className="font-bold text-[#1f1a14] text-[11px] uppercase tracking-wider">
+                Sumber Resmi Materi &amp; Modul Guru:
+              </span>
+              <ul className="pl-4 list-disc space-y-0.5 text-[11px] text-[#4b4237]">
+                {selectedSubject.officialSources.map((src, sIdx) => (
+                  <li key={sIdx}>{src}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
 
@@ -189,14 +335,25 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({
             Urutan soal dan pilihan A, B, C, D akan diacak otomatis saat ujian dimulai untuk menjaga kejujuran.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => onStartSubjectPractice(selectedSubject)}
-          className="mc-btn-emerald px-5 py-2.5 text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          <span>Mulai Latihan {selectedSubject.shortName}</span>
-          <ArrowRight className="w-4 h-4" />
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={handlePrintAndDownloadSingle}
+            className="mc-btn-oak px-4 py-2.5 text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <Printer className="w-4 h-4 text-[#d97706]" />
+            <span>Cetak Modul {selectedSubject.shortName} (2 Hal)</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onStartSubjectPractice(selectedSubject)}
+            className="mc-btn-emerald px-5 py-2.5 text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <span>Mulai Latihan {selectedSubject.shortName}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </section>
   );
