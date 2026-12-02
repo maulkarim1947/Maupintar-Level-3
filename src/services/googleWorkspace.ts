@@ -473,7 +473,8 @@ function inferSubjectId(subjectName: string): SubjectId {
   if (lower.includes('ipas')) return 'ipas';
   if (lower.includes('matematika')) return 'matematika';
   if (lower.includes('agama') || lower.includes('pai')) return 'pai';
-  if (lower.includes('kewarganegaraan') || lower.includes('pkn')) return 'pkn';
+  if (lower.includes('kewarganegaraan') || lower.includes('pancasila') || lower.includes('pkn')) return 'pkn';
+  if (lower.includes('pjok') || lower.includes('jasmani') || lower.includes('olahraga')) return 'pjok';
   return 'seni-rupa';
 }
 

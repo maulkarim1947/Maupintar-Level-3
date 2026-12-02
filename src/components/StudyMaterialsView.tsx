@@ -40,7 +40,7 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({
     downloadStudyMaterialFile(subjects);
     openPrintMaterialDialog(subjects);
     setDownloadNotice(
-      '✓ 1 File Modul Lengkap (8 Mapel, Maks. 2 Halaman per Mapel) berhasil diunduh! Jendela cetak / simpan sebagai PDF juga telah dibuka.'
+      `✓ 1 File Modul Lengkap (${subjects.length} Mapel, Maks. 2 Halaman per Mapel) berhasil diunduh! Jendela cetak / simpan sebagai PDF juga telah dibuka.`
     );
     setTimeout(() => setDownloadNotice(null), 8000);
   };
@@ -73,8 +73,7 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({
               <span>Menu Print Out Materi SAS Kelas 3 (1 File Terpadu)</span>
             </h2>
             <p className="text-xs sm:text-sm text-[#4b4237] max-w-3xl leading-relaxed">
-              Materi disusun berstandar tinggi menggunakan buku resmi Kemendikbudristek Kurikulum Merdeka dan modul materi guru Kabupaten Sidoarjo. 
-              Materi terintegrasi penuh untuk membantu siswa menguasai konsep dan menjawab 30 soal SAS dengan mudah dan terarah.
+              Materi disusun berstandar resmi buku Kemendikbudristek Kurikulum Merdeka dan modul materi guru Kabupaten Sidoarjo dalam format tabel hafalan 1 tarikan napas. Dicetak dengan huruf 11pt dan spasi 1 agar jelas, ringkas, dan siap membantu menjawab 30 soal SAS.
             </p>
           </div>
 
@@ -84,10 +83,10 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({
               type="button"
               onClick={handlePrintAndDownloadAll}
               className="mc-btn-emerald px-4 py-2.5 text-xs font-bold flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-sm"
-              title="Unduh 1 file lengkap seluruh 8 mata pelajaran dan buka dialog cetak"
+              title={`Unduh 1 file lengkap seluruh ${subjects.length} mata pelajaran dan buka dialog cetak`}
             >
               <Download className="w-4 h-4" />
-              <span>Unduh Modul Lengkap (8 Mapel - 1 File)</span>
+              <span>Unduh Modul Lengkap ({subjects.length} Mapel - 1 File)</span>
             </button>
 
             <button
@@ -118,7 +117,7 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({
               <span>Format 1 File Otomatis</span>
             </p>
             <p className="text-[#5b5245] leading-relaxed">
-              Cukup 1 kali klik, seluruh materi 8 mapel terunduh dalam 1 file dokumen siap cetak yang dapat dibuka offline di HP maupun laptop.
+              Cukup 1 kali klik, seluruh tabel materi {subjects.length} mapel terunduh dalam 1 file dokumen siap cetak ukuran huruf 11pt &amp; spasi 1.
             </p>
           </div>
 
@@ -128,7 +127,7 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({
               <span>Maksimal 2 Halaman per Mapel</span>
             </p>
             <p className="text-[#5b5245] leading-relaxed">
-              Layout didesain rapi dan padat dengan batasan pas 2 halaman A4 per mata pelajaran (total 16 halaman untuk 8 mapel), hemat kertas dan terstruktur.
+              Disusun dalam tabel terstruktur tanpa bertele-tele agar pas 2 halaman A4 per mata pelajaran (total {subjects.length * 2} halaman) dan mudah dihafal.
             </p>
           </div>
 
@@ -138,7 +137,7 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({
               <span>Terintegrasi 30 Soal SAS</span>
             </p>
             <p className="text-[#5b5245] leading-relaxed">
-              Memuat rangkuman konsep, rumus baku, tabel panduan, dan strategi pengerjaan yang langsung menjawab materi 30 butir soal di aplikasi.
+              Hanya memuat pengertian, ciri, rumus, dan contoh wajib paham yang langsung menjawab seluruh 30 butir soal SAS.
             </p>
           </div>
         </div>
@@ -255,40 +254,22 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({
               </button>
             </div>
 
-            <p className="text-sm text-[#1f1a14] leading-relaxed">{chapter.summary}</p>
+            <p className="text-sm font-medium text-[#1f1a14] leading-snug">{chapter.summary}</p>
 
-            {/* Key Learning Points */}
-            <div className="bg-[#f4f1ea] border-2 border-[#cfc6b4] p-4 space-y-2">
-              <p className="text-xs font-bold text-[#1f1a14] flex items-center gap-1.5 uppercase tracking-wide">
-                <BookOpen className="w-3.5 h-3.5 text-[#15803d]" />
-                <span>Poin Penting Belajar</span>
-              </p>
-              <ul className="space-y-1.5">
-                {chapter.keyPoints.map((point, idx) => (
-                  <li key={idx} className="text-xs sm:text-sm text-[#1f1a14] flex items-start gap-2.5">
-                    <span
-                      className="w-2 h-2 bg-[#15803d] shrink-0 mt-1.5"
-                      aria-hidden="true"
-                    />
-                    <span className="leading-relaxed">{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Companion Tables */}
+            {/* Primary Memorization Tables (Promoted First for Immediate Focus) */}
             {chapter.tables && chapter.tables.length > 0 && (
-              <div className="space-y-4 pt-1">
+              <div className="space-y-3">
                 {chapter.tables.map((tbl, tIdx) => (
                   <div
                     key={tIdx}
-                    className="bg-[#faf8f3] border-2 border-[#3a3126] p-3.5 space-y-2"
+                    className="bg-[#faf8f3] border-2 border-[#3a3126] p-3 space-y-2"
                   >
-                    <p className="text-xs font-bold text-[#1f1a14] uppercase tracking-wide">
-                      {tbl.title}
+                    <p className="text-xs font-bold text-[#15803d] uppercase tracking-wide flex items-center gap-1.5">
+                      <BookOpen className="w-3.5 h-3.5 text-[#15803d]" />
+                      <span>{tbl.title}</span>
                     </p>
                     <div className="overflow-x-auto">
-                      <table className="w-full text-xs sm:text-sm border-collapse border-2 border-[#3a3126] bg-white">
+                      <table className="w-full text-xs sm:text-sm border-collapse border-2 border-[#3a3126] bg-white leading-tight">
                         <thead>
                           <tr className="bg-[#ece6d8]">
                             {tbl.headers.map((header, hIdx) => (
@@ -307,7 +288,9 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({
                               {row.map((cell, cIdx) => (
                                 <td
                                   key={cIdx}
-                                  className="border border-[#cfc6b4] px-3 py-2 text-[#1f1a14]"
+                                  className={`border border-[#cfc6b4] px-3 py-2 text-[#1f1a14] align-top ${
+                                    cIdx === 0 ? 'font-bold text-[#14532d] w-1/4' : ''
+                                  }`}
                                 >
                                   {cell}
                                 </td>
@@ -319,6 +302,26 @@ export const StudyMaterialsView: React.FC<StudyMaterialsViewProps> = ({
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {/* Compact 1-Breath Summary Strip */}
+            {chapter.keyPoints.length > 0 && (
+              <div className="bg-[#f4f1ea] border border-[#cfc6b4] px-3.5 py-2.5 space-y-1">
+                <p className="text-[11px] font-bold text-[#92400e] uppercase tracking-wide">
+                  Hafalan Cepat 1 Tarikan Napas:
+                </p>
+                <ul className="space-y-1">
+                  {chapter.keyPoints.map((point, idx) => (
+                    <li key={idx} className="text-xs text-[#1f1a14] flex items-start gap-2">
+                      <span
+                        className="w-1.5 h-1.5 bg-[#15803d] shrink-0 mt-1.5"
+                        aria-hidden="true"
+                      />
+                      <span className="leading-snug">{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
           </article>

@@ -198,7 +198,7 @@ export function speakGuide(
 
 export const GUIDE_SCRIPTS = {
   championWelcome:
-    'Halo petualang Kelas 3! Selamat datang di Mau Pintar Bimbingan Belajar. Suara pemandu Pak Budi sudah aktif penuh! Pertama, tulis nama lengkap dan kelasmu di halaman utama. Kedua, pilih salah satu dari delapan mata pelajaran yang ingin kamu kuasai. Ketiga, kerjakan setiap soal dengan jujur tanpa berpindah layar agar kamu menjadi juara sejati di kelasmu!',
+    'Halo petualang Kelas 3! Selamat datang di Mau Pintar Bimbingan Belajar. Suara pemandu Pak Budi sudah aktif penuh! Pertama, tulis nama lengkap dan kelasmu di halaman utama. Kedua, pilih salah satu dari sembilan mata pelajaran yang ingin kamu kuasai. Ketiga, kerjakan setiap soal dengan jujur tanpa berpindah layar agar kamu menjadi juara sejati di kelasmu!',
   welcome:
     'Halo petualang Kelas 3! Pertama, tuliskan nama lengkap dan kelasmu. Kedua, pilih mata pelajaran yang ingin dikerjakan. Kamu tidak perlu login Google, semua hasilmu otomatis tersimpan untuk guru dan bisa dilihat grafiknya di menu Analitik Nilai!',
   pledge:

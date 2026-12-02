@@ -8,6 +8,7 @@ export type SubjectId =
   | 'matematika'
   | 'pai'
   | 'pkn'
+  | 'pjok'
   | 'seni-rupa';
 
 export type QuestionVisual =
@@ -84,7 +85,7 @@ export interface SubjectInfo {
   shortName: string;
   biomeName: string;
   accentHex: string;
-  blockIcon: 'book' | 'globe' | 'scroll' | 'leaf' | 'calculator' | 'moon' | 'shield' | 'palette';
+  blockIcon: 'book' | 'globe' | 'scroll' | 'leaf' | 'calculator' | 'moon' | 'shield' | 'dumbbell' | 'palette';
   description: string;
   officialSources?: string[];
   chapters: SubjectChapter[];

@@ -82,32 +82,52 @@ function shuffleArray<T>(arr: T[]): T[] {
 }
 
 function buildPreparedQuestions(subject: SubjectInfo, mode: QuizMode): PreparedQuestion[] {
-  const passageQuestions = shuffleArray(subject.questions.filter((q) => Boolean(q.passage)));
   const standaloneQuestions = shuffleArray(subject.questions.filter((q) => !q.passage));
 
+  // Group passage questions by shared passageTitle/passage text so multiple distinct reading blocks stay contiguous
+  const passageGroupsMap = new Map<string, Question[]>();
+  for (const q of subject.questions) {
+    if (!q.passage) continue;
+    const key = q.passageTitle || q.passage;
+    const existing = passageGroupsMap.get(key) || [];
+    existing.push(q);
+    passageGroupsMap.set(key, existing);
+  }
+  const passageGroups = shuffleArray(
+    Array.from(passageGroupsMap.values()).map((grp) =>
+      [...grp].sort((a, b) => a.number - b.number)
+    )
+  );
+
   let selectedStandalone = standaloneQuestions;
-  let selectedPassage = passageQuestions;
+  let selectedGroups = passageGroups;
 
   if (mode === 'quick-10') {
-    const passageTake = Math.min(4, selectedPassage.length);
-    selectedPassage = selectedPassage.slice(0, passageTake);
-    selectedStandalone = standaloneQuestions.slice(0, Math.max(0, 10 - passageTake));
+    const pickedGroup = passageGroups[0] ? passageGroups[0].slice(0, 4) : [];
+    selectedGroups = pickedGroup.length > 0 ? [pickedGroup] : [];
+    selectedStandalone = standaloneQuestions.slice(0, Math.max(0, 10 - pickedGroup.length));
   }
 
-  // Insert the shared-passage block at a randomized anchor (start, middle, or end)
-  // so adjacent students cannot copy by question number while keeping the passage grouped.
-  let pool: Question[] = [];
-  if (selectedPassage.length === 0) {
-    pool = selectedStandalone;
-  } else {
-    const mid = Math.floor(selectedStandalone.length / 2);
-    const anchorChoices = [0, mid, selectedStandalone.length];
-    const insertAt = anchorChoices[secureRandomInt(anchorChoices.length)];
-    pool = [
-      ...selectedStandalone.slice(0, insertAt),
-      ...selectedPassage,
-      ...selectedStandalone.slice(insertAt),
-    ];
+  // Interleave each contiguous passage group at randomized positions among standalone questions
+  // so adjacent students cannot copy by question number while keeping each story's questions together.
+  let pool: Question[] = [...selectedStandalone];
+  if (selectedGroups.length > 0) {
+    const anchors = new Set<number>();
+    for (let i = 0; i < selectedGroups.length; i++) {
+      // Spread insertion points across start, middle, and end
+      const bandStart = Math.floor((i * (pool.length + 1)) / selectedGroups.length);
+      const bandEnd = Math.floor(((i + 1) * (pool.length + 1)) / selectedGroups.length);
+      let pos = bandStart + secureRandomInt(Math.max(1, bandEnd - bandStart + 1));
+      while (anchors.has(pos) && pos < pool.length) pos += 1;
+      anchors.add(pos);
+    }
+    const sortedPositions = Array.from(anchors).sort((a, b) => b - a);
+    sortedPositions.forEach((pos, idx) => {
+      const grp = selectedGroups[selectedGroups.length - 1 - idx];
+      if (grp) {
+        pool = [...pool.slice(0, Math.min(pos, pool.length)), ...grp, ...pool.slice(Math.min(pos, pool.length))];
+      }
+    });
   }
 
   let prevCorrect1: OptionKey | null = null;
@@ -158,12 +178,15 @@ function buildStudentAnalysis(
   correctCount: number,
   totalQuestions: number,
   details: QuestionAttemptDetail[],
-  totalViolations: number
+  totalViolations: number,
+  passageOriginalNumbers: Set<number>
 ): string {
   const wrongNumbers = details
     .filter((d) => !d.isCorrect)
     .map((d) => d.originalNumber ?? d.questionNumber);
-  const readingDetails = details.filter((d) => (d.originalNumber ?? d.questionNumber) <= 4);
+  const readingDetails = details.filter((d) =>
+    passageOriginalNumbers.has(d.originalNumber ?? d.questionNumber)
+  );
   const readingCorrect = readingDetails.filter((d) => d.isCorrect).length;
 
   const kkmStatus =
@@ -534,12 +557,18 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
       integrityStatus = 'Pelanggaran Fokus';
     }
 
+    const passageOriginalNumbers = new Set(
+      preparedQuestions
+        .filter((pq) => Boolean(pq.original.passage))
+        .map((pq) => pq.original.number)
+    );
     const analysisSummary = buildStudentAnalysis(
       score,
       correctCount,
       totalQuestions,
       details,
-      totalViolationsCount
+      totalViolationsCount,
+      passageOriginalNumbers
     );
 
     const now = new Date();

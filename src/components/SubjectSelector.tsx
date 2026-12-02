@@ -7,6 +7,7 @@ import {
   Calculator,
   Moon,
   ShieldCheck,
+  Dumbbell,
   Palette,
   ArrowRight,
 } from 'lucide-react';
@@ -29,6 +30,7 @@ const ICON_MAP: Record<SubjectInfo['blockIcon'], React.ComponentType<{ className
   calculator: Calculator,
   moon: Moon,
   shield: ShieldCheck,
+  dumbbell: Dumbbell,
   palette: Palette,
 };
 
@@ -62,7 +64,7 @@ export const SubjectSelector: React.FC<SubjectSelectorProps> = ({
             Pilih Mata Pelajaran SAS Kelas 3
           </h2>
           <p className="text-sm text-[#5b5245] mt-1">
-            Tersedia 8 mata pelajaran lengkap dengan 30 soal latihan dan pengawasan kejujuran.
+            Tersedia {subjects.length} mata pelajaran lengkap dengan 30 soal latihan terintegrasi materi dan pengawasan kejujuran.
           </p>
         </div>
 
@@ -97,7 +99,7 @@ export const SubjectSelector: React.FC<SubjectSelectorProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {subjects.map((subject) => {
           const IconComponent = ICON_MAP[subject.blockIcon];
           const stats = getSubjectStats(subject.id);

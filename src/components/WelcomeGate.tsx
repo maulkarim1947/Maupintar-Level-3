@@ -86,7 +86,7 @@ export const WelcomeGate: React.FC<WelcomeGateProps> = ({
         </div>
 
         <div className="bg-[#f4f1ea] border-2 border-[#cfc6b4] p-3.5 text-xs text-[#4b4237] flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1">
-          <span>8 Mata Pelajaran SAS (240 Soal)</span>
+          <span>9 Mata Pelajaran SAS (270 Soal)</span>
           <span aria-hidden="true">·</span>
           <span>Langsung Kerja Tanpa Login Google</span>
           <span aria-hidden="true">·</span>

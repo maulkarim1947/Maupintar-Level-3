@@ -83,7 +83,7 @@ export const TeacherQuestionMap: React.FC<TeacherQuestionMapProps> = ({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#e6dfd1] pb-4">
           <div className="space-y-1">
             <h2 className="font-pixel text-base sm:text-lg text-[#1f1a14]">
-              Peta Soal &amp; Pembahasan Lengkap Guru (240 Soal)
+              Peta Soal &amp; Pembahasan Lengkap Guru ({subjects.reduce((acc, s) => acc + s.questions.length, 0)} Soal)
             </h2>
             <p className="text-xs sm:text-sm text-[#5b5245]">
               Kunci jawaban, pembahasan per soal, tabel ilustrasi, dan pemetaan Bab hanya dapat dibuka setelah verifikasi kode sandi guru.

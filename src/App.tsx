@@ -837,10 +837,10 @@ export default function App() {
                     )}
                     <div className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 via-black/40 to-transparent text-white">
                       <p className="font-pixel text-xs sm:text-sm">
-                        8 Mata Pelajaran · 240 Soal Latihan SAS
+                        {SUBJECTS.length} Mata Pelajaran · {SUBJECTS.reduce((acc, s) => acc + s.questions.length, 0)} Soal Latihan SAS
                       </p>
                       <p className="text-xs text-white/90 mt-1">
-                        Bahasa Indonesia · Bahasa Inggris · Basa Jawa · IPAS · Matematika · PAI · PKN · Seni Rupa
+                        {SUBJECTS.map((s) => s.shortName).join(' · ')}
                       </p>
                     </div>
                   </div>
