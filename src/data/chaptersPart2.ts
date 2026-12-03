@@ -20,27 +20,37 @@ function mapChapter(
   return result;
 }
 
-// 5. MATEMATIKA (Buku Paket Matematika SD/MI Kelas 3 Kemendikbudristek 2022 + Modul Sidoarjo)
+// 5. MATEMATIKA (Buku Paket Matematika SD/MI Kelas 3 Susanto dkk. Kemendikbudristek 2022 Bab 1-5 + CP/ATP Fase B Sem 1)
 export const CHAPTERS_MATEMATIKA: SubjectChapter[] = [
   {
     id: 'mtk-bab-1',
     number: 1,
-    title: 'Bilangan Cacah sampai 1.000 (Nilai Tempat & Perbandingan)',
-    summary: 'Menguasai baca-tulis bilangan cacah tiga angka, nilai tempat, bentuk panjang, membandingkan (<, >, =), dan mengurutkan.',
+    title: 'Bilangan Cacah sampai 1.000 (Nilai Tempat, Bentuk Panjang & Perbandingan)',
+    summary: 'Menguasai baca-tulis bilangan cacah tiga angka, nilai tempat, bentuk panjang, membandingkan (<, >, =), mengurutkan, dan ganjil-genap.',
     keyPoints: [
       'Angka 0 di tengah (puluhan) tidak dibaca (805 = delapan ratus lima); nilai tempat dari kanan: satuan (1), puluhan (10), ratusan (100).',
-      'Bandingkan mulai ratusan -> puluhan -> satuan; tanda ">" lebih besar, "<" lebih kecil.',
+      'Bandingkan mulai ratusan -> puluhan -> satuan; tanda ">" lebih besar, "<" lebih kecil; genap habis dibagi 2.',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Bab 1: Bilangan Cacah sampai 1.000',
-        headers: ['Materi', 'Rumus & Aturan Baku (Hafalan 1 Tarikan Napas)', 'Contoh Baku'],
+        headers: ['Materi', 'Pengertian, Aturan & Perbedaan', 'Contoh Baku'],
         rows: [
-          ['Membaca & Menulis', 'Angka 0 di puluhan tidak dibaca; susun ratusan–puluhan–satuan.', '805 = delapan ratus lima | 621'],
-          ['Nilai Tempat & Nilai Angka', 'Kanan ke kiri: Satuan (×1), Puluhan (×10), Ratusan (×100).', '752 -> 7 ratusan (700), 5 puluhan (50)'],
-          ['Bentuk Panjang', 'Menguraikan bilangan menjadi jumlah nilai angka tiap tempatnya.', '634 = 600 + 30 + 4'],
-          ['Membandingkan (<, >, =)', 'Bandingkan mulai nilai tempat terbesar (ratusan lebih dulu).', '456 > 389 | 278 < 312'],
-          ['Mengurutkan Bilangan', 'Urutkan nilai ratusan terkecil ke terbesar atau sebaliknya.', '125, 280, 340, 510'],
+          [
+            'Membaca & Menulis Bilangan',
+            'Aturan Baca-Tulis:\n1. Susun berurutan: Ratusan – Puluhan – Satuan.\n2. Angka 0 pada puluhan atau satuan tidak dibaca.',
+            '• 805 = delapan ratus lima\n• Enam ratus dua puluh satu = 621',
+          ],
+          [
+            'Nilai Tempat & Bentuk Panjang',
+            'Perbedaan:\n1. Nilai Tempat: posisi angka (Ratusan, Puluhan, Satuan).\n2. Nilai Angka: besar nilainya (×100, ×10, ×1).\n3. Bentuk Panjang: penjumlahan nilai tiap angkanya.',
+            '• 752 -> 5 puluhan (50), 7 ratusan (700)\n• 634 = 600 + 30 + 4',
+          ],
+          [
+            'Bandingkan, Urutkan & Ganjil-Genap',
+            'Aturan Banding (<, >, =):\n• Bandingkan mulai nilai tempat terbesar (ratusan).\n• ">" lebih besar | "<" lebih kecil | "=" sama dengan.\n\nBilangan Genap vs Ganjil:\n• Genap: satuan 0, 2, 4, 6, 8 | Ganjil: satuan 1, 3, 5, 7, 9.',
+            '• 456 > 389 | 278 < 312\n• Urutan kecil-besar:\n125, 280, 340, 510',
+          ],
         ],
       },
     ],
@@ -49,22 +59,32 @@ export const CHAPTERS_MATEMATIKA: SubjectChapter[] = [
   {
     id: 'mtk-bab-2',
     number: 2,
-    title: 'Operasi Hitung Bilangan Cacah (+, -, ×, :) & Soal Cerita',
-    summary: 'Menguasai penjumlahan menyimpan, pengurangan meminjam, perkalian penjumlahan berulang, pembagian pengurangan berulang, dan soal cerita.',
+    title: 'Operasi Hitung Bilangan Cacah (+, -, ×, :), Soal Cerita & Pecahan',
+    summary: 'Menguasai penjumlahan menyimpan, pengurangan meminjam, perkalian berulang, pembagian berulang, soal cerita, dan pecahan sederhana.',
     keyPoints: [
-      'Perkalian = penjumlahan berulang (7+7+7+7+7 = 5 × 7 = 35; 7 × 8 = 56); Pembagian = pengurangan berulang hingga 0 (56 : 7 = 8).',
-      'Kata kunci soal cerita: mendapat/kiriman berarti (+), terjual/diberikan berarti (-).',
+      'Perkalian = penjumlahan berulang (7+7+7+7+7 = 5 × 7 = 35; sifat komutatif a×b = b×a); Pembagian = pengurangan berulang hingga 0.',
+      'Kiriman/dapat lagi (+), terjual/diberikan (-); Pecahan sederhana = pembilang (atas) / penyebut (bawah) bagian sama besar.',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Bab 2: Operasi Hitung (+, -, ×, :)',
-        headers: ['Operasi', 'Konsep & Cara Hitung (Hafalan 1 Tarikan Napas)', 'Contoh Baku'],
+        title: 'Tabel Hafalan Inti Bab 2: Operasi Hitung & Pecahan Sederhana',
+        headers: ['Operasi', 'Pengertian, Cara Hitung & Sifat', 'Contoh Baku'],
         rows: [
-          ['Penjumlahan Menyimpan', 'Hitung dari satuan; simpan 1 ke kolom kiri bila jumlah >= 10.', '345 + 278 = 623'],
-          ['Pengurangan Meminjam', 'Pinjam 1 (= 10) dari kolom kiri bila angka atas lebih kecil.', '87 - 39 = 48 | 30 - 12 = 18'],
-          ['Perkalian (×)', 'Penjumlahan berulang suku sama: banyak wadah × isi per wadah.', '7+7+7+7+7 = 5 × 7 = 35 | 7 × 8 = 56'],
-          ['Pembagian (:)', 'Kebalikan perkalian / pengurangan berulang hingga habis menjadi 0.', '56 : 7 = 8 (dikurangi 7 sebanyak 8 kali)'],
-          ['Soal Cerita (+ / -)', 'Kiriman/dapat lagi (+), terjual/diberikan kepada adik (-).', '425 + 180 = 605 -> 605 - 95 = 510'],
+          [
+            'Penjumlahan & Pengurangan',
+            'Aturan Hitung Bersusun:\n1. Hitung dari kolom satuan paling kanan.\n2. Menyimpan: bawa 1 ke kiri jika jumlah >= 10.\n3. Meminjam: pinjam 1 (= 10) jika angka atas lebih kecil.',
+            '• 345 + 278 = 623\n• 87 - 39 = 48\n• 30 - 12 = 18',
+          ],
+          [
+            'Perkalian (×) & Pembagian (:)',
+            'Perbedaan Konsep:\n1. Perkalian: penjumlahan berulang suku yang sama (banyak kelompok × isi); berlaku komutatif (a × b = b × a).\n2. Pembagian: pengurangan berulang hingga habis 0 (kebalikan perkalian).',
+            '• 7+7+7+7+7 = 5 × 7 = 35\n• 7 × 8 = 56\n• 56 : 7 = 8',
+          ],
+          [
+            'Soal Cerita & Pecahan Sederhana',
+            'Kata Kunci Soal Cerita:\n• Bertambah (+): kiriman, mendapat lagi, membeli.\n• Berkurang (-): terjual, diberikan, rusak.\n\nPecahan Sederhana (CP Fase B):\n• Pembilang (di atas) / Penyebut (di bawah jumlah seluruh bagian sama besar).',
+            '• 425 + 180 = 605 -> 605 - 95 = 510\n• 1/2 (setengah), 1/3, 1/4',
+          ],
         ],
       },
     ],
@@ -82,12 +102,28 @@ export const CHAPTERS_MATEMATIKA: SubjectChapter[] = [
     tables: [
       {
         title: 'Tabel Hafalan Inti Bab 3: Rumus Kalimat Matematika Rumpang',
-        headers: ['Bentuk Kalimat', 'Rumus Cepat (Hafalan 1 Tarikan Napas)', 'Contoh & Pembuktian'],
+        headers: ['Bentuk Kalimat', 'Aturan & Rumus Cepat', 'Contoh & Pembuktian'],
         rows: [
-          ['... + A = B', 'Nilai awal (...) = Hasil B - A', '... + 15 = 40 -> 40 - 15 = 25 kotak'],
-          ['A + ... = B', 'Nilai tambah (...) = Hasil B - A', '28 + ... = 50 -> 50 - 28 = 22 penghapus'],
-          ['... - A = B', 'Nilai awal (...) = Hasil B + A (karena dikurangi)', '... - 12 = 30 -> 30 + 12 = 42'],
-          ['A - ... = B', 'Nilai pengurang (...) = A - Hasil B', '65 - ... = 40 -> 65 - 40 = 25 penggaris'],
+          [
+            '... + A = B',
+            'Rumus:\n• Nilai awal (...) = Hasil B - A',
+            '... + 15 = 40\n-> 40 - 15 = 25 kotak pensil',
+          ],
+          [
+            'A + ... = B',
+            'Rumus:\n• Nilai penambah (...) = Hasil B - A',
+            '28 + ... = 50\n-> 50 - 28 = 22 penghapus',
+          ],
+          [
+            '... - A = B',
+            'Rumus:\n• Nilai awal (...) = Hasil B + A (karena dikurangi A)',
+            '... - 12 = 30\n-> 30 + 12 = 42',
+          ],
+          [
+            'A - ... = B',
+            'Rumus:\n• Nilai pengurang (...) = A - Hasil B',
+            '65 - ... = 40\n-> 65 - 40 = 25 penggaris',
+          ],
         ],
       },
     ],
@@ -96,22 +132,37 @@ export const CHAPTERS_MATEMATIKA: SubjectChapter[] = [
   {
     id: 'mtk-bab-4',
     number: 4,
-    title: 'Pengukuran Panjang & Berat Baku serta Konversi Satuan',
-    summary: 'Mengenal alat ukur baku panjang-berat serta menghafal tangga konversi satuan panjang (km–mm) dan berat (ton–gram).',
+    title: 'Pengukuran Panjang-Berat, Unsur Bangun Datar & Penyajian Data Tabel',
+    summary: 'Menguasai alat ukur & konversi panjang-berat, unsur bangun datar (sisi, sudut, garis), serta membaca-membandingkan data tabel.',
     keyPoints: [
-      'Alat ukur panjang: penggaris (cm/mm), meteran pita (kain), meteran rol (ruang); 1 km = 1.000 m, 1 m = 100 cm, 1 cm = 10 mm.',
-      'Berat: 1 ton = 1.000 kg, 1 kuintal = 100 kg, 1 kg = 10 ons = 1.000 g; samakan satuan dulu sebelum menjumlahkan.',
+      'Panjang: 1 km = 1.000 m, 1 m = 100 cm, 1 cm = 10 mm | Berat: 1 ton = 1.000 kg, 1 kuintal = 100 kg, 1 kg = 10 ons = 1.000 g.',
+      'Bangun datar: sisi (ruas garis tepi), sudut (siku-siku 90°, lancip <90°, tumpul >90°), garis sejajar vs tegak lurus; tabel data membandingkan selisih.',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Bab 4: Alat Ukur & Konversi Satuan Baku',
-        headers: ['Materi', 'Rumus & Kegunaan Baku (Hafalan 1 Tarikan Napas)', 'Contoh Konversi'],
+        title: 'Tabel Hafalan Inti Bab 4: Pengukuran, Bangun Datar & Data Tabel',
+        headers: ['Materi', 'Rumus, Ciri-Ciri & Perbedaan', 'Contoh Baku'],
         rows: [
-          ['Alat Ukur Panjang', 'Penggaris (benda pendek cm), Meteran pita (kain), Rol (lapangan).', 'Mengukur pensil/buku pakai penggaris'],
-          ['Konversi Panjang', '1 km = 1.000 m | 1 m = 100 cm | 1 cm = 10 mm | 100 cm = 1 m.', '3 m = 300 cm | 400 cm = 4 m | 2 km = 2.000 m'],
-          ['Alat Ukur Berat', 'Timbangan meja/duduk (bahan masakan kg/g), Timbangan badan (kg).', 'Menimbang beras 2 kg = 2.000 g'],
-          ['Konversi Berat', '1 ton = 1.000 kg | 1 kuintal = 100 kg | 1 kg = 10 ons = 1.000 g.', '1 ons = 100 g | 1 kg = 10 ons'],
-          ['Hitung Beda Satuan', 'Samakan semua ke satuan tujuan terlebih dahulu sebelum dihitung.', '5 kg + 2.000 g = 5 kg + 2 kg = 7 kg'],
+          [
+            'Alat & Konversi Panjang',
+            'Alat Ukur:\n• Penggaris (benda pendek cm), Meteran pita (kain), Rol (lapangan).\n\nTangga Konversi:\n1. 1 km = 1.000 m\n2. 1 m = 100 cm | 100 cm = 1 m\n3. 1 cm = 10 mm',
+            '• 3 m = 300 cm\n• 400 cm = 4 m\n• 2 km = 2.000 m',
+          ],
+          [
+            'Alat & Konversi Berat',
+            'Tangga Konversi Berat:\n1. 1 ton = 1.000 kg\n2. 1 kuintal = 100 kg\n3. 1 kg = 10 ons (hg) = 1.000 gram\n\nAturan Hitung Beda Satuan:\n• Samakan semua ke satuan tujuan lebih dulu.',
+            '• 2 kg = 2.000 g\n• 5 kg + 2.000 g\n= 5 kg + 2 kg = 7 kg',
+          ],
+          [
+            'Unsur Bangun Datar (Bab 4 Buku)',
+            'Unsur Utama:\n• Sisi: ruas garis pembatas bangun | Titik Sudut: pertemuan 2 sisi.\n\n3 Jenis Sudut:\n1. Siku-siku (tepat 90°) | 2. Lancip (< 90°) | 3. Tumpul (> 90°).\n\nPerbedaan Garis:\n• Sejajar: tidak pernah berpotongan | Tegak lurus: sudut 90°.',
+            '• Persegi: 4 sisi & 4 sudut siku-siku\n• Segitiga: 3 sisi & 3 titik sudut',
+          ],
+          [
+            'Penyajian Data Tabel (Bab 5 Buku)',
+            'Langkah Membaca Data:\n1. Catat jumlah tiap kategori dengan turus (||||).\n2. Urutkan dari terbanyak atau tersedikit.\n3. Hitung selisih dengan mengurangkan data terbesar - terkecil.',
+            'Tabel stok toko buku atau data buah kesukaan kelas',
+          ],
         ],
       },
     ],
@@ -189,25 +240,37 @@ export const META_MATEMATIKA = mapChapter(
   }
 );
 
-// 6. PAI & BUDI PEKERTI (Buku Paket PAI Kelas 3 SD Kemendikbudristek 2022 + Prediksi SAS)
+// 6. PAI & BUDI PEKERTI (Buku Paket PAI Kelas 3 SD Moh. Ghozali & Erwin Wasti 2022 + CP/ATP Fase B Sem 1)
 export const CHAPTERS_PAI: SubjectChapter[] = [
   {
     id: 'pai-bab-1',
     number: 1,
     title: "Asyiknya Belajar Surah Al-'Alaq & Tajwid Qalqalah",
-    summary: "Mengenal Surah Al-'Alaq ayat 1–5 sebagai wahyu pertama di Gua Hira lewat Malaikat Jibril serta hukum bacaan memantul Qalqalah.",
+    summary: "Memahami wahyu pertama Surah Al-'Alaq ayat 1–5 melalui Malaikat Jibril di Gua Hira serta perbedaan hukum bacaan Qalqalah Sugra & Kubra.",
     keyPoints: [
-      "Surah Al-'Alaq (19 ayat) turun pertama kali ayat 1–5 di Gua Hira via Malaikat Jibril: Iqra (bacalah), segumpal darah ('alaq), pena.",
-      'Qalqalah (memantul) saat 5 huruf ق ط ب ج د (baju di toko) berharakat sukun: Sugra (tengah) dan Kubra (akhir/waqaf).',
+      "Al-'Alaq (19 ayat) turun ayat 1–5 di Gua Hira: Iqra (bacalah), 'alaq (segumpal darah), qalam (pena = perintah belajar).",
+      'Qalqalah (memantul) huruf ق ط ب ج د berharakat sukun: Sugra (tengah kata) vs Kubra (akhir kalimat/waqaf lebih tebal).',
     ],
     tables: [
       {
         title: "Tabel Hafalan Inti Bab 1: Surah Al-'Alaq & Tajwid Qalqalah",
-        headers: ['Materi', 'Pengertian & Rincian Baku (Hafalan 1 Tarikan Napas)', 'Kunci / Contoh'],
+        headers: ['Materi', 'Pengertian, Rincian & Perbedaan', 'Kunci / Contoh'],
         rows: [
-          ['Wahyu Pertama', "Surah Al-'Alaq ayat 1–5 (dari 19 ayat) turun di Gua Hira via Malaikat Jibril.", 'Perintah menuntut ilmu'],
-          ['Kandungan Ayat 1, 2, 4', "Ayat 1 Iqra (bacalah) | Ayat 2 segumpal darah ('alaq) | Ayat 4 ajar pena.", "Alladzi 'allama bil-qalam"],
-          ['Tajwid Qalqalah', 'Bacaan memantul huruf ق ط ب ج د (baju di toko) berharakat sukun.', 'Sugra (tengah), Kubra (akhir/waqaf)'],
+          [
+            "Wahyu Pertama Al-'Alaq",
+            "Fakta Turunnya Wahyu:\n1. Surah Al-'Alaq terdiri dari 19 ayat (diturunkan di Mekah).\n2. Ayat 1–5 turun pertama kali di Gua Hira melalui Malaikat Jibril.",
+            'Kewajiban membaca & menuntut ilmu',
+          ],
+          [
+            'Kandungan Ayat 1, 2 & 4',
+            'Arti Kata Pokok:\n1. Ayat 1 (Iqra): Bacalah!\n2. Ayat 2 (\'Alaq): Manusia diciptakan dari segumpal darah.\n3. Ayat 4 (Bil-qalam): Allah mengajar manusia dengan pena.',
+            "Alladzi 'allama bil-qalam",
+          ],
+          [
+            'Tajwid Qalqalah (Sugra vs Kubra)',
+            'Pengertian & Huruf:\n• Bacaan memantul pada 5 huruf sukun: ق ط ب ج د (ba-ju-di-to-ko).\n\nPerbedaan:\n1. Sugra (kecil): sukun asli di tengah kata, pantulan ringan.\n2. Kubra (besar): sukun karena berhenti (waqaf) di akhir ayat, pantulan kuat.',
+            '• Sugra: يَطْمَعُ\n• Kubra: اَحَدْ (waqaf)',
+          ],
         ],
       },
     ],
@@ -217,20 +280,26 @@ export const CHAPTERS_PAI: SubjectChapter[] = [
     id: 'pai-bab-2',
     number: 2,
     title: 'Ayo Mengenal Tuhan Kita (Sifat Allah & Asmaulhusna)',
-    summary: 'Memahami 20 sifat wajib, sifat mustahil (lawan sifat wajib), sifat jaiz Allah Swt., serta Asmaulhusna Al-Wahhab, Al-Kabir, dan Al-Ahad.',
+    summary: 'Memahami sifat wajib (20), sifat mustahil (lawannya), sifat jaiz Allah Swt., serta 5 Asmaulhusna penting beserta keteladanannya.',
     keyPoints: [
-      'Sifat wajib pasti dimiliki Allah (20 sifat: Wujud, Qidam, Baqa); sifat mustahil tidak mungkin ada pada Allah (Adam=Tiada, Fana=Binasa).',
-      'Al-Wahhab (Maha Pemberi -> gemar berbagi), Al-Kabir (Maha Besar -> rendah hati), Al-Ahad (Maha Esa).',
+      'Sifat wajib pasti ada pada Allah (Wujud, Qidam, Baqa); sifat mustahil tidak mungkin ada (Adam, Fana, Ajzun); sifat jaiz = bebas berkehendak.',
+      'Al-Wahhab (Maha Pemberi), Al-Kabir (Maha Besar -> rendah hati), Al-Ahad (Maha Esa), Al-\'Alim (Maha Mengetahui), As-Sami\' (Maha Mendengar).',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Bab 2: Sifat-Sifat Allah & Asmaulhusna',
-        headers: ['Konsep Akidah', 'Pengertian & Lawannya (Hafalan 1 Tarikan Napas)', 'Contoh & Teladan'],
+        headers: ['Konsep Akidah', 'Pengertian, Ciri-Ciri & Perbedaan', 'Contoh & Teladan'],
         rows: [
-          ['Sifat Wajib (20 Sifat)', 'Sifat yang pasti ada dan dimiliki oleh Allah Swt.', 'Wujud (Ada), Qidam (Terdahulu), Baqa (Kekal)'],
-          ['Sifat Mustahil (20)', 'Sifat tidak mungkin ada pada Allah (kebalikan sifat wajib).', 'Adam (Tiada), Fana (Binasa), Ajzun (Lemah)'],
-          ['Sifat Jaiz Allah', 'Kebebasan Allah berbuat sesuatu atau meninggalkannya sesuai kehendak-Nya.', 'Menciptakan alam semesta'],
-          ['Asmaulhusna', 'Al-Wahhab (Maha Pemberi), Al-Kabir (Maha Besar), Al-Ahad (Maha Esa).', 'Gemar berbagi & bersikap rendah hati'],
+          [
+            'Sifat Wajib, Mustahil & Jaiz',
+            'Perbedaan 3 Sifat Allah:\n1. Sifat Wajib (20 sifat): pasti ada dan dimiliki Allah Swt.\n2. Sifat Mustahil (20 sifat): tidak mungkin ada (lawan sifat wajib).\n3. Sifat Jaiz: Allah bebas berbuat atau meninggalkan sesuai kehendak-Nya.',
+            '• Wajib: Wujud (Ada), Qidam (Terdahulu), Baqa (Kekal)\n• Mustahil: Adam (Tiada), Fana (Binasa)',
+          ],
+          [
+            '5 Asmaulhusna Semester 1',
+            'Arti Nama Indah Allah:\n1. Al-Wahhab: Maha Pemberi karunia.\n2. Al-Kabir: Maha Besar.\n3. Al-Ahad: Maha Esa | 4. Al-\'Alim: Maha Mengetahui | 5. As-Sami\': Maha Mendengar.',
+            '• Gemar berbagi (Al-Wahhab)\n• Rendah hati & tidak sombong (Al-Kabir)',
+          ],
         ],
       },
     ],
@@ -240,19 +309,31 @@ export const CHAPTERS_PAI: SubjectChapter[] = [
     id: 'pai-bab-3',
     number: 3,
     title: 'Perilaku Terpuji (Berbakti, Amanah, Menepati Janji & Husnuzan)',
-    summary: 'Membiasakan berbakti kepada orang tua dan guru, bersikap amanah dan menepati janji, serta husnuzan.',
+    summary: 'Membiasakan berbakti kepada orang tua dan guru, bersikap amanah dan menepati janji, serta membedakan husnuzan vs su\'uzan.',
     keyPoints: [
-      'Berbakti orang tua/guru (santun, patuh nasihat baik, mendoakan); Amanah (dipercaya jaga titipan & menepati janji).',
-      "Husnuzan = berprasangka baik kepada Allah, diri sendiri, & sesama; lawannya Su'uzan (prasangka buruk tanpa bukti).",
+      'Berbakti orang tua/guru (santun, patuh nasihat, mendoakan); Amanah (dipercaya jaga titipan & menepati janji).',
+      "Husnuzan = berprasangka baik kepada Allah & sesama; Su'uzan = berprasangka buruk tanpa bukti.",
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Bab 3: Akhlak Terpuji Anak Muslim',
-        headers: ['Akhlak Terpuji', 'Pengertian & Ciri Baku (Hafalan 1 Tarikan Napas)', 'Contoh Nyata'],
+        headers: ['Akhlak Terpuji', 'Pengertian, Ciri-Ciri & Perbedaan', 'Contoh Nyata'],
         rows: [
-          ['Berbakti Ortu & Guru', 'Berkata santun, mendengarkan nasihat kebaikan, & mendoakannya.', 'Menjalankan bimbingan guru & orang tua'],
-          ['Amanah & Tepat Janji', 'Dapat dipercaya memegang barang titipan dan menepati janji.', 'Menjaga barang titipan teman dengan baik'],
-          ["Husnuzan vs Su'uzan", "Husnuzan = prasangka baik | Su'uzan = prasangka buruk tanpa bukti.", 'Yakin ketetapan Allah terbaik & optimis'],
+          [
+            'Berbakti kepada Ortu & Guru',
+            'Ciri-ciri Anak Berbakti:\n1. Berbicara lembut, sopan, dan tidak membantah.\n2. Mendengarkan nasihat kebaikan dan rajin mendoakannya.',
+            'Membantu orang tua & menyimak penjelasan guru',
+          ],
+          [
+            'Amanah & Menepati Janji',
+            'Pengertian:\n• Amanah: sikap dapat dipercaya menjaga titipan atau tugas.\n• Menepati Janji: menunaikan ucapan yang telah dijanjikan.',
+            'Menjaga barang titipan teman dengan baik',
+          ],
+          [
+            "Husnuzan vs Su'uzan",
+            "Perbedaan:\n1. Husnuzan: berprasangka baik kepada Allah Swt., diri, & sesama.\n2. Su'uzan: berprasangka buruk tanpa bukti yang jelas.",
+            'Yakin Allah selalu memberi ketetapan terbaik',
+          ],
         ],
       },
     ],
@@ -261,21 +342,32 @@ export const CHAPTERS_PAI: SubjectChapter[] = [
   {
     id: 'pai-bab-4',
     number: 4,
-    title: 'Aku Bangga Mampu Berpuasa Ramadan',
-    summary: 'Memahami pengertian, syarat wajib, rukun, amalan sunah, pembatal, rukhsah (keringanan), dan hikmah puasa Ramadan.',
+    title: 'Aku Bangga Mampu Berpuasa (Ketentuan Fikih & Macam Puasa)',
+    summary: 'Memahami pengertian, syarat wajib, rukun, amalan sunah, pembatal, rukhsah, jenis puasa wajib-sunah, dan hikmah puasa.',
     keyPoints: [
-      'Puasa = menahan diri dari Subuh hingga Magrib; Syarat wajib (Islam, berakal, baligh, mampu); Rukun (niat malam & imsak/menahan diri).',
-      'Sunah (sahur & segerakan berbuka); Batal (makan/minum sengaja); Rukhsah (musafir & sakit qadha); Hikmah (sabar & empati).',
+      'Puasa = menahan diri dari fajar hingga Magrib; Syarat wajib (Islam, berakal, baligh, mampu); Rukun (niat & imsak/menahan diri).',
+      'Sunah (sahur & segerakan buka); Batal (makan/minum sengaja); Rukhsah (musafir & sakit qadha); Wajib vs Sunah.',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Bab 4: Ketentuan Fikih Puasa Ramadan',
-        headers: ['Ketentuan Fikih', 'Rincian Baku (Hafalan 1 Tarikan Napas)', 'Keterangan'],
+        headers: ['Ketentuan Fikih', 'Rincian & Perbedaan Aturan', 'Keterangan'],
         rows: [
-          ['Pengertian & Waktu', 'Menahan diri dari makan, minum, & pembatal dari fajar hingga Magrib.', 'Dilaksanakan penuh semangat di Ramadan'],
-          ['Syarat Wajib & Rukun', 'Syarat: Islam, berakal, baligh, mampu | Rukun: niat & menahan diri.', 'Niat malam hari & imsak hingga Magrib'],
-          ['Sunah & Pembatal', 'Sunah: makan sahur & segerakan berbuka | Batal: makan/minum sengaja.', 'Lupa makan lalu berhenti tidak membatalkan'],
-          ['Rukhsah & Hikmah', 'Keringanan qadha bagi musafir & orang sakit; melatih sabar & empati.', 'Wajib mengganti (qadha) di hari lain'],
+          [
+            'Pengertian, Syarat & Rukun',
+            'Pengertian:\n• Menahan diri dari makan, minum, & pembatal sejak Subuh hingga Magrib.\n\nSyarat Wajib (4): Islam, berakal sehat, baligh, mampu.\nRukun Puasa (2): Niat malam hari & menahan diri (imsak).',
+            'Dilaksanakan penuh kesadaran dan ikhlas',
+          ],
+          [
+            'Sunah & Pembatal Puasa',
+            'Amalan Sunah:\n1. Makan sahur menjelang Subuh & mengakhirkannya.\n2. Menyegerakan berbuka ketika waktu Magrib tiba.\n\nHal Membatalkan:\n• Makan dan minum dengan sengaja di siang hari.',
+            'Lupa makan lalu langsung berhenti tidak membatalkan',
+          ],
+          [
+            'Rukhsah, Jenis Puasa & Hikmah',
+            'Rukhsah (Keringanan):\n• Musafir & orang sakit boleh tidak puasa lalu mengganti (qadha).\n\nMacam Puasa:\n• Wajib: Ramadan, Qadha, Nazar | Sunah: Senin-Kamis, Syawal.\n\nHikmah:\n• Melatih sabar, disiplin, dan empati kepada fakir miskin.',
+            'Wajib mengganti (qadha) di hari lain',
+          ],
         ],
       },
     ],
@@ -285,20 +377,31 @@ export const CHAPTERS_PAI: SubjectChapter[] = [
     id: 'pai-bab-5',
     number: 5,
     title: 'Sejarah Arab Pra-Islam, Nabi Muhammad saw. & Budaya Islami',
-    summary: 'Mengenal kondisi Arab masa Jahiliah, kelahiran Nabi Muhammad saw. dari Abdullah dan Aminah, gelar Al-Amin, serta shalawat, qasidah, syair.',
+    summary: 'Mengenal kondisi Arab masa Jahiliah, kelahiran Nabi Muhammad saw., 4 sifat teladan & Al-Amin, serta shalawat, qasidah, syair.',
     keyPoints: [
-      'Arab pra-Islam (masa Jahiliah): padang pasir panas, menyembah berhala; Nabi lahir 12 Rabiul Awal Tahun Gajah (Ayah: Abdullah, Ibu: Aminah).',
-      'Diasuh kakek Abdul Muthalib lalu paman Abu Thalib; jujur bergelar Al-Amin (terpercaya); Shalawat (doa/pujian Nabi), Qasidah, Syair.',
+      'Arab pra-Islam (Jahiliah): padang pasir panas, sembah berhala; Nabi lahir 12 Rabiul Awal Tahun Gajah (Abdullah & Aminah).',
+      'Pengasuh (Abdul Muthalib -> Abu Thalib); 4 sifat teladan (Siddiq, Amanah/Al-Amin, Tablig, Fatanah); Shalawat, Qasidah, Syair (a-a-a-a).',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Bab 5: Sejarah Nabi & Budaya Islami',
-        headers: ['Pokok Sejarah', 'Fakta & Pengertian Baku (Hafalan 1 Tarikan Napas)', 'Keterangan'],
+        headers: ['Pokok Sejarah', 'Fakta, Ciri & Perbedaan', 'Keterangan'],
         rows: [
-          ['Arab Masa Jahiliah', 'Padang pasir beriklim panas; mayoritas penduduk menyembah berhala.', 'Patung batu & kayu sebelum Islam'],
-          ['Kelahiran & Orang Tua', 'Lahir di Mekah, Senin 12 Rabiul Awal Tahun Gajah (Abdullah & Aminah).', 'Ayah wafat sebelum Nabi lahir'],
-          ['Pengasuh & Al-Amin', 'Diasuh kakek Abdul Muthalib lalu paman Abu Thalib; jujur -> Al-Amin.', 'Al-Amin = yang paling terpercaya'],
-          ['Shalawat, Qasidah, Syair', 'Shalawat = doa/pujian Nabi | Qasidah = lagu Islami | Syair = puisi a-a-a-a.', 'Seni islami berisi nasihat & pujian'],
+          [
+            'Arab Masa Jahiliah & Kelahiran Nabi',
+            'Ciri Arab Pra-Islam:\n1. Wilayah berupa padang pasir luas beriklim panas.\n2. Mayoritas penduduk menyembah berhala (masa Jahiliah).\n\nKelahiran & Pengasuh:\n• Lahir di Mekah, Senin 12 Rabiul Awal Tahun Gajah.\n• Ayah: Abdullah | Ibu: Aminah | Pengasuh: Kakek Abdul Muthalib lalu Paman Abu Thalib.',
+            'Ayah wafat sebelum Nabi Muhammad saw. lahir',
+          ],
+          [
+            '4 Sifat Teladan & Gelar Al-Amin',
+            'Sifat Wajib Rasul:\n1. Siddiq (jujur) | 2. Amanah (terpercaya -> gelar Al-Amin).\n3. Tablig (menyampaikan) | 4. Fatanah (cerdas).\n\nMasa Remaja:\n• Menggembala kambing (sabar) & berdagang jujur.',
+            'Gelar Al-Amin: orang yang paling terpercaya',
+          ],
+          [
+            'Shalawat, Qasidah & Syair',
+            'Perbedaan Budaya Islami:\n1. Shalawat: ungkapan doa serta pujian bagi Nabi Muhammad saw.\n2. Qasidah: seni nyanyian/lagu religius bernapas Islam.\n3. Syair: puisi lama bersajak a-a-a-a berisi nasihat kebaikan.',
+            'Kesenian Islami penumbuh cinta Rasul',
+          ],
         ],
       },
     ],
@@ -366,26 +469,37 @@ export const META_PAI = mapChapter(
   }
 );
 
-// 7. PENDIDIKAN PANCASILA / PKN (Kemendikbudristek 2023 + Modul Sidoarjo)
+// 7. PENDIDIKAN PANCASILA / PKN (Kemendikbudristek 2023 Bab 1-2 Semester 1 + CP/ATP Fase B)
 export const CHAPTERS_PKN: SubjectChapter[] = [
   {
     id: 'pkn-bab-1',
     number: 1,
-    title: 'Identitas Diri, Keragaman & Bhinneka Tunggal Ika (Bab 1)',
-    summary: 'Mengenal identitas diri, menghargai keragaman hobi-suku-agama, serta mengamalkan semboyan Bhinneka Tunggal Ika.',
+    title: 'Identitas Diri, Keragaman Budaya & Bhinneka Tunggal Ika (Bab 1)',
+    summary: 'Mengenal identitas diri, menghargai keragaman budaya Nusantara, toleransi beragama, serta semboyan Bhinneka Tunggal Ika.',
     keyPoints: [
       'Identitas diri (nama, jenis kelamin laki-laki/perempuan, usia, alamat, hobi); perbedaan adalah anugerah Tuhan untuk saling melengkapi.',
-      'Semboyan Bhinneka Tunggal Ika (berbeda-beda tetap satu jua); hormati teman berbeda agama dan jaga tenang saat beribadah.',
+      'Bhinneka Tunggal Ika (Kitab Sutasoma karya Mpu Tantular) = berbeda-beda tetap satu jua; hormati keragaman suku & ibadah.',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Bab 1: Identitas Diri & Keragaman Bangsa',
-        headers: ['Materi', 'Pengertian & Sikap Baku (Hafalan 1 Tarikan Napas)', 'Contoh Nyata'],
+        title: 'Tabel Hafalan Inti Bab 1: Identitas Diri & Keragaman Nusantara',
+        headers: ['Materi', 'Pengertian, Ciri-Ciri & Perbedaan', 'Contoh Nyata'],
         rows: [
-          ['Identitas Diri', 'Ciri khas pembeda diri: nama, jenis kelamin (lk/pr), usia, alamat, hobi.', 'Hobi = kegemaran di waktu luang'],
-          ['Keragaman Suku & Hobi', 'Perbedaan anugerah Tuhan untuk saling melengkapi dan mempererat persatuan.', 'Bagas (bola) & Lani (gambar) rukun'],
-          ['Bhinneka Tunggal Ika', 'Semboyan pemersatu bangsa: berbeda-beda tetapi tetap satu jua.', 'Cinta budaya suku Nusantara'],
-          ['Toleransi Beragama', 'Menghormati teman beda agama, menjaga tenang, tidak mengganggu ibadah.', 'Tenang saat teman beribadah'],
+          [
+            'Identitas Diri & Hobi',
+            'Unsur Identitas Diri:\n1. Nama lengkap, jenis kelamin (laki-laki/perempuan).\n2. Usia, alamat rumah, suku, agama, & hobi.\n\nPengertian Hobi:\n• Kegemaran positif untuk mengisi waktu luang.',
+            'Bagas (sepak bola) dan Lani (menggambar) tetap rukun',
+          ],
+          [
+            'Keragaman Budaya & Toleransi',
+            'Wujud Keragaman Indonesia:\n• Suku bangsa, bahasa daerah, rumah adat, tarian, makanan khas.\n\nSikap Toleransi Beragama:\n1. Menghormati teman yang berbeda agama.\n2. Menjaga ketenangan dan tidak mengganggu ibadah.',
+            '• Jawa Timur: Rumah Joglo, Tari Remo, Lontong Balap\n• Hormat saat teman beribadah',
+          ],
+          [
+            'Bhinneka Tunggal Ika',
+            'Pengertian & Asal:\n• Diambil dari Kitab Sutasoma karya Mpu Tantular.\n• Artinya: berbeda-beda tetapi tetap satu jua.\n\nTujuan:\n• Menjadikan perbedaan sebagai anugerah pemersatu bangsa.',
+            'Menggunakan bahasa Indonesia sebagai pemersatu',
+          ],
         ],
       },
     ],
@@ -394,22 +508,32 @@ export const CHAPTERS_PKN: SubjectChapter[] = [
   {
     id: 'pkn-bab-2',
     number: 2,
-    title: '5 Sila Pancasila, Lambang Garuda, Susunan NKRI & Denah',
-    summary: 'Memahami 5 sila Pancasila beserta lambang perisai Garuda, susunan wilayah tempat tinggal NKRI, dan arah mata angin denah.',
+    title: '5 Sila Pancasila, Lambang Garuda, Wilayah NKRI & Denah',
+    summary: 'Memahami makna Garuda Pancasila, 5 sila beserta lambang & pengamalannya, susunan wilayah NKRI, dan arah mata angin denah.',
     keyPoints: [
-      'Lambang 5 Sila: 1 Bintang Emas, 2 Rantai Emas, 3 Pohon Beringin (persatuan/tempat berteduh), 4 Kepala Banteng, 5 Padi & Kapas.',
-      'Susunan NKRI terkecil ke besar: Rumah -> RT/RW -> Desa/Kelurahan -> Kecamatan -> Kabupaten/Kota; Denah: Utara atas, Timur kanan.',
+      'Garuda Pancasila (17 sayap, 8 ekor, 45 leher = 17-8-1945); 5 Lambang: Bintang, Rantai, Pohon Beringin, Kepala Banteng, Padi-Kapas.',
+      'Wilayah NKRI: Rumah -> RT/RW -> Desa/Kel -> Kec -> Kab/Kota; Kompas: Utara atas, Selatan bawah, Timur kanan, Barat kiri.',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Bab 2: Pancasila, Susunan NKRI & Mata Angin',
-        headers: ['Materi', 'Lambang / Urutan Baku (Hafalan 1 Tarikan Napas)', 'Contoh Pengamalan'],
+        title: 'Tabel Hafalan Inti Bab 2: Pancasila, NKRI & Arah Mata Angin',
+        headers: ['Materi', 'Rincian Lambang, Arti & Urutan', 'Contoh Pengamalan'],
         rows: [
-          ['Sila 1 & Sila 2 Pancasila', 'Sila 1 Bintang Emas (Ketuhanan) | Sila 2 Rantai Emas (Kemanusiaan).', 'Rajin ibadah & tolong-menolong'],
-          ['Sila 3 (Persatuan)', 'Lambang Pohon Beringin = tempat berteduh & persatuan seluruh bangsa.', 'Rukun antarsuku & bela negara'],
-          ['Sila 4 & Sila 5 Pancasila', 'Sila 4 Kepala Banteng (Musyawarah) | Sila 5 Padi-Kapas (Keadilan).', 'Musyawarah mufakat & bersikap adil'],
-          ['Susunan Wilayah NKRI', 'Terkecil->besar: Rumah -> RT/RW -> Desa/Kel -> Kecamatan -> Kab/Kota.', 'Kabupaten Sidoarjo -> Jawa Timur -> NKRI'],
-          ['Arah Mata Angin & Warga', 'Kompas denah: Utara (atas), Selatan (bawah), Timur (kanan), Barat (kiri).', 'Sapa tetangga & kerja bakti'],
+          [
+            'Lambang Garuda & Sila 1–5',
+            'Garuda Pancasila:\n• Bulu melambangkan hari merdeka (17 sayap, 8 ekor, 45 leher).\n\n5 Lambang & Sila Perisai:\n1. Bintang Emas: Ketuhanan Yang Maha Esa.\n2. Rantai Emas: Kemanusiaan yang Adil dan Beradab.\n3. Pohon Beringin: Persatuan Indonesia (tempat berteduh).\n4. Kepala Banteng: Kerakyatan / Musyawarah mufakat.\n5. Padi & Kapas: Keadilan Sosial (sandang & pangan).',
+            '• Sila 1: Berdoa & ibadah\n• Sila 2: Tolong teman\n• Sila 3: Rukun antarsuku\n• Sila 4: Musyawarah kelas\n• Sila 5: Bersikap adil',
+          ],
+          [
+            'Susunan Wilayah NKRI',
+            'Urutan Lingkungan Terkecil -> Besar:\n1. Rumah -> 2. RT/RW -> 3. Desa/Kelurahan -> 4. Kecamatan -> 5. Kabupaten/Kota -> 6. Provinsi -> NKRI.',
+            'Desa/Kelurahan -> Kab. Sidoarjo -> Jawa Timur -> NKRI',
+          ],
+          [
+            'Mata Angin & Kerukunan Warga',
+            'Arah Kompas Denah:\n• Utara (atas) | Selatan (bawah) | Timur (kanan) | Barat (kiri).\n\nSikap Bertetangga:\n• Saling menyapa tetangga & ikut kerja bakti lingkungan.',
+            'Dari Rumah Dina (tengah), Sekolah Dasar di Timur (kanan)',
+          ],
         ],
       },
     ],
@@ -418,21 +542,32 @@ export const CHAPTERS_PKN: SubjectChapter[] = [
   {
     id: 'pkn-bab-3',
     number: 3,
-    title: 'Aku Patuh Aturan Sekolah & Kesepakatan Kelas (Bab 2)',
-    summary: 'Memahami manfaat aturan sekolah, kedisiplinan, musyawarah kesepakatan kelas, serta sanksi ringan mendidik.',
+    title: 'Aku Patuh Aturan (Tertulis vs Tidak Tertulis & Kesepakatan Kelas)',
+    summary: 'Memahami aturan tertulis & tidak tertulis, manfaat aturan sekolah, kesepakatan kelas via musyawarah, dan sanksi mendidik.',
     keyPoints: [
-      'Aturan menjaga sekolah tertib, aman, nyaman, dan membentuk pribadi berakhlak baik, disiplin, serta dihormati.',
-      'Kesepakatan kelas dibuat via musyawarah lalu ditempel di dinding; pelanggar diberi sanksi mendidik (teguran sopan/minta maaf).',
+      'Aturan tertulis (tata tertib sekolah tertulis) vs tidak tertulis (kebiasaan sopan santun); menjaga tertib, aman, nyaman, berakhlak baik.',
+      'Kesepakatan kelas dirumuskan musyawarah lalu ditempel di dinding; sanksi mendidik tanpa kekerasan (teguran sopan/minta maaf).',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Bab 3: Aturan Sekolah & Kesepakatan Kelas',
-        headers: ['Materi', 'Aturan & Tujuan Baku (Hafalan 1 Tarikan Napas)', 'Contoh Penerapan'],
+        title: 'Tabel Hafalan Inti Bab 3: Aturan & Kesepakatan Kelas',
+        headers: ['Materi', 'Pengertian, Perbedaan & Tahapan', 'Contoh Penerapan'],
         rows: [
-          ['Manfaat Aturan Sekolah', 'Mewujudkan kelas tertib, aman, nyaman; melatih akhlak baik & disiplin.', 'Anak disiplin dihormati sesama'],
-          ['Contoh Patuh Aturan', 'Datang sebelum bel, seragam rapi, buang sampah di tempat, simak guru.', 'Angkat tangan sebelum berbicara'],
-          ['Kesepakatan Kelas', 'Dirumuskan bersama lewat musyawarah lalu ditempel di dinding kelas.', 'Disetujui dan ditaati seluruh kelas'],
-          ['Sanksi Ringan Mendidik', 'Menyadarkan tanggung jawab tanpa kekerasan fisik atau ejekan teman.', 'Teguran sopan, merapikan, minta maaf'],
+          [
+            'Aturan Tertulis vs Tak Tertulis',
+            'Pengertian & Manfaat:\n• Pedoman perilaku agar tertib, aman, nyaman, & berakhlak baik.\n\nPerbedaan:\n1. Tertulis: aturan resmi tercetak beserta sanksi jelas.\n2. Tidak Tertulis: norma kebiasaan sopan santun lisan.',
+            '• Tertulis: Tata tertib sekolah & rambu lalu lintas\n• Tak tertulis: Ucap salam & antre rapi',
+          ],
+          [
+            'Kepatuhan Aturan Sekolah',
+            'Ciri-ciri Siswa Disiplin:\n1. Datang sebelum bel berbunyi dan berseragam rapi.\n2. Buang sampah di tempat dan simak saat guru mengajar.',
+            'Angkat tangan sebelum berbicara & jaga ketenangan',
+          ],
+          [
+            'Kesepakatan Kelas & Sanksi',
+            'Tahapan Kesepakatan:\n1. Dirumuskan bersama lewat musyawarah kelas.\n2. Ditempel di dinding agar diingat dan ditaati bersama.\n\nCiri Sanksi Mendidik:\n• Menyadarkan tanggung jawab tanpa kekerasan fisik/ejekan.',
+            'Teguran sopan, merapikan, atau meminta maaf tulus',
+          ],
         ],
       },
     ],
@@ -450,11 +585,23 @@ export const CHAPTERS_PKN: SubjectChapter[] = [
     tables: [
       {
         title: 'Tabel Hafalan Inti Bab 4: Hak dan Kewajiban Anak',
-        headers: ['Lingkungan', 'Hak Anak (Yang Diterima) — 1 Tarikan Napas', 'Kewajiban Anak (Yang Dilakukan)'],
+        headers: ['Lingkungan', 'Perbedaan Hak & Kewajiban', 'Contoh Keseimbangan'],
         rows: [
-          ['Konsep Hak & Kewajiban', 'Hak = layak diterima | Kewajiban = wajib dikerjakan seimbang & adil.', 'Kewajiban dilaksanakan bertanggung jawab'],
-          ['Di Rumah', 'Mendapat kasih sayang, makanan bergizi, pakaian bersih, & rasa aman.', 'Menyapu teras, rapikan mainan, belajar'],
-          ['Di Sekolah', 'Menerima pelajaran guru, pakai fasilitas sekolah, & bermain nyaman.', 'Menjaga kebersihan, hormat guru, taat aturan'],
+          [
+            'Pengertian & Keseimbangan',
+            'Perbedaan:\n1. Hak: sesuatu yang layak kita terima.\n2. Kewajiban: tugas yang wajib dikerjakan dengan tanggung jawab.\n\nPrinsip Utama:\n• Hak dan kewajiban harus dilaksanakan secara seimbang.',
+            'Kerjakan kewajiban lebih dulu sebelum menuntut hak',
+          ],
+          [
+            'Di Lingkungan Rumah',
+            'Hak Anak:\n1. Mendapat kasih sayang, makanan bergizi, pakaian, rasa aman.\n\nKewajiban Anak:\n1. Membantu menyapu, merapikan mainan, & belajar giat.',
+            'Bermain di rumah setelah tugas belajar selesai',
+          ],
+          [
+            'Di Lingkungan Sekolah',
+            'Hak Siswa:\n1. Menerima pelajaran guru, memakai fasilitas, bermain nyaman.\n\nKewajiban Siswa:\n1. Menjaga kebersihan, hormat guru, & menaati aturan bermain.',
+            'Taat aturan main agar semua teman aman nyaman',
+          ],
         ],
       },
     ],
@@ -543,26 +690,37 @@ export const META_PKN = mapChapter(
   }
 );
 
-// 8. SENI RUPA (Buku Paket Seni Rupa Kelas 3 SD Kemendikbudristek 2022 + Modul Sidoarjo)
+// 8. SENI RUPA (Buku Paket Seni Rupa Kelas 3 SD Kemendikbudristek 2022 + CP Fase B Masa Bagan)
 export const CHAPTERS_SENI_RUPA: SubjectChapter[] = [
   {
     id: 'seni-bab-1',
     number: 1,
-    title: 'Garis, Bentuk (Geometris & Organik) serta Karya 2D vs 3D',
-    summary: 'Mengenal jenis dan ekspresi garis, perbedaan bentuk geometris dengan bentuk organik, serta karya seni rupa 2D vs 3D.',
+    title: 'Garis, Bentuk (Geometris & Organik), Garis Pijak & Karya 2D vs 3D',
+    summary: 'Mengenal jenis dan ekspresi garis, perbedaan bentuk geometris vs organik, garis pijak (base line), serta karya 2D vs 3D.',
     keyPoints: [
-      'Garis lurus, lengkung, putus-putus, zig-zag, dan spiral; bentuk geometris teratur (lingkaran/persegi) vs organik alami (daun/awan).',
-      'Karya 2D hanya panjang & lebar (lukisan); karya 3D punya panjang, lebar, tinggi/volume sehingga dinikmati dari segala arah (patung).',
+      'Garis (lurus, lengkung, putus-putus, zig-zag, spiral); bentuk geometris (teratur) vs organik (alami); garis pijak agar objek menapak.',
+      'Karya 2D (panjang & lebar: lukisan) vs karya 3D (panjang, lebar, tinggi/volume dari segala arah: patung, vas keramik).',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Unit 1: Garis, Bentuk & Dimensi Karya',
-        headers: ['Unsur Rupa', 'Pengertian & Ciri Baku (Hafalan 1 Tarikan Napas)', 'Contoh Nyata'],
+        title: 'Tabel Hafalan Inti Unit 1: Garis, Bentuk, Garis Pijak & 2D–3D',
+        headers: ['Unsur Rupa', 'Pengertian, Ciri-Ciri & Perbedaan', 'Contoh Nyata'],
         rows: [
-          ['Unsur & Jenis Garis', 'Goresan antar titik: lurus, lengkung, putus-putus, zig-zag, spiral.', 'Tepi meja, ombak, cangkang siput'],
-          ['Bentuk Geometris', 'Bentuk yang teratur dan terukur secara matematis.', 'Lingkaran, segitiga, persegi, oval'],
-          ['Bentuk Organik', 'Bentuk alami bebas dan tidak beraturan seperti alam sekitar.', 'Daun pohon, gumpalan awan, batu'],
-          ['Karya 2D vs 3D', '2D = panjang & lebar (depan) | 3D = panjang, lebar, tinggi (volume segala arah).', 'Lukisan (2D) vs Patung & vas keramik (3D)'],
+          [
+            'Jenis Garis & Ekspresi',
+            'Pengertian:\n• Goresan penghubung antar titik sebagai pembentuk bidang.\n\nJenis & Kesan Garis:\n1. Lurus horizontal (tenang) & vertikal (kokoh/tegak).\n2. Lengkung (luwes/lembut), Zig-zag (semangat/tajam), Spiral, Putus-putus.',
+            'Tepi meja, ombak laut, petir, cangkang siput',
+          ],
+          [
+            'Bentuk Geometris vs Organik',
+            'Perbedaan Bentuk:\n1. Geometris: teratur dan terukur secara matematis.\n2. Organik: alami, bebas, dan tidak beraturan seperti alam.',
+            '• Geometris: lingkaran, segitiga, persegi, oval\n• Organik: daun, awan, batu',
+          ],
+          [
+            'Garis Pijak (Base Line) & 2D vs 3D',
+            'Garis Pijak (Masa Bagan):\n• Garis dasar tanah/lantai tempat benda berpijak agar tidak melayang.\n\nPerbedaan Karya 2D dan 3D:\n1. Karya 2D: punya panjang & lebar, dilihat dari depan.\n2. Karya 3D: punya panjang, lebar, & tinggi (volume), dilihat segala arah.',
+            '• 2D: lukisan, gambar cerita\n• 3D: patung, vas keramik, bentuk plastisin',
+          ],
         ],
       },
     ],
@@ -571,21 +729,32 @@ export const CHAPTERS_SENI_RUPA: SubjectChapter[] = [
   {
     id: 'seni-bab-2',
     number: 2,
-    title: 'Warna Primer, Sekunder, Warna Panas-Dingin & Alat Gambar',
-    summary: 'Menguasai tiga warna primer, campuran warna sekunder, perbedaan warna panas vs dingin, kontras, serta alat kering vs basah.',
+    title: 'Warna Primer, Sekunder, Tersier, Netral, Panas-Dingin & Alat',
+    summary: 'Menguasai warna primer, campuran sekunder, warna tersier & netral, perbedaan warna panas vs dingin, kontras, dan alat pewarna.',
     keyPoints: [
-      'Warna primer (Merah, Kuning, Biru); Warna sekunder (M+K=Oranye, B+K=Hijau, M+B=Ungu).',
-      'Warna panas (merah-kuning-oranye: semangat) vs Warna dingin (biru-hijau-ungu: sejuk/damai); alat kering (krayon) vs basah (cat air).',
+      'Primer (Merah, Kuning, Biru); Sekunder (M+K=Oranye, B+K=Hijau, M+B=Ungu); Tersier (primer+sekunder); Netral (hitam & putih).',
+      'Warna panas (merah, kuning, oranye: hangat/semangat) vs dingin (biru, hijau, ungu: sejuk/damai); alat kering (krayon) vs basah (cat air).',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Unit 2: Warna & Teknik Pewarnaan',
-        headers: ['Materi Warna', 'Kombinasi & Kesan Baku (Hafalan 1 Tarikan Napas)', 'Contoh Penerapan'],
+        headers: ['Materi Warna', 'Pengertian, Campuran & Perbedaan', 'Contoh Penerapan'],
         rows: [
-          ['Warna & 3 Warna Primer', 'Pantulan cahaya pada mata; 3 warna dasar: Merah, Kuning, Biru.', 'Pembentuk warna campuran lainnya'],
-          ['3 Warna Sekunder', 'Merah+Kuning = Oranye | Biru+Kuning = Hijau | Merah+Biru = Ungu.', 'Campuran dua warna primer berbeda'],
-          ['Warna Panas vs Dingin', 'Panas: merah, kuning, oranye (ceria) | Dingin: biru, hijau, ungu (sejuk/damai).', 'Pemandangan laut pakai warna dingin'],
-          ['Pengulangan, Kontras, Alat', 'Pengulangan (selaras), Kontras (menonjol); Kering (krayon) vs Basah (cat air).', 'Krayon/pensil warna tanpa air'],
+          [
+            'Warna Primer, Sekunder & Tersier',
+            'Pengertian Warna:\n• Kesan pantulan cahaya yang ditangkap oleh mata.\n\nTingkatan Warna:\n1. Primer (3 dasar): Merah, Kuning, Biru.\n2. Sekunder (campuran 2 primer):\n• Merah + Kuning = Oranye (jingga)\n• Biru + Kuning = Hijau\n• Merah + Biru = Ungu\n3. Tersier (primer+sekunder) & Netral (hitam-putih).',
+            'Campuran dua warna dasar menghasilkan warna baru',
+          ],
+          [
+            'Warna Panas vs Warna Dingin',
+            'Perbedaan Kesan Suasana:\n1. Warna Panas: merah, kuning, oranye -> kesan hangat, ceria, semangat.\n2. Warna Dingin: biru, hijau, ungu -> kesan sejuk, tenang, damai.',
+            '• Panas: matahari, api\n• Dingin: laut, pegunungan',
+          ],
+          [
+            'Pengulangan, Kontras & Alat',
+            'Prinsip & Alat Mewarnai:\n1. Pengulangan: ulang warna teratur agar selaras.\n2. Kontras: paduan warna berlawanan agar objek menonjol.\n3. Alat Kering (krayon, pensil warna) vs Alat Basah (cat air + kuas).',
+            'Krayon cocok untuk mewarnai gambar di kertas gambar',
+          ],
         ],
       },
     ],
@@ -598,16 +767,23 @@ export const CHAPTERS_SENI_RUPA: SubjectChapter[] = [
     summary: 'Menyiapkan alat-bahan gambar cerita, memahami struktur dan unsur cerita, serta langkah menggambar dari sketsa tipis hingga pewarnaan.',
     keyPoints: [
       'Struktur cerita (awal, tengah, akhir) dengan unsur tokoh, latar, alur, & amanat.',
-      'Tahap menggambar: siapkan alat & ide -> sketsa tipis pakai pensil (mudah dihapus) -> tebalkan garis -> warnai rapi.',
+      'Tahap menggambar: siapkan alat & ide -> sketsa tipis pensil (mudah dihapus) -> tebalkan garis -> warnai rapi.',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Unit 3: Menggambar Cerita Runtut',
-        headers: ['Materi', 'Aturan & Langkah Baku (Hafalan 1 Tarikan Napas)', 'Contoh Penerapan'],
+        headers: ['Materi', 'Rincian Unsur & Langkah Baku', 'Contoh Penerapan'],
         rows: [
-          ['Alat & Bahan Gambar', 'Kertas gambar, pensil, penghapus, serta krayon atau pensil warna.', 'Disiapkan sebelum mulai menggambar'],
-          ['Struktur & Unsur Cerita', 'Struktur: awal, tengah, akhir | Unsur: tokoh, latar, alur, & amanat.', 'Gambar cerita suasana taman pagi'],
-          ['Tahapan Berkarya Rapi', 'Ide & alat -> sketsa tipis pensil -> tebalkan garis utama -> warnai rapi.', 'Sketsa tipis mudah dikoreksi'],
+          [
+            'Alat, Struktur & Unsur Cerita',
+            'Alat Gambar:\n• Kertas gambar, pensil, penghapus, krayon / pensil warna.\n\nStruktur & Unsur:\n1. Struktur cerita: bagian awal, tengah, dan akhir.\n2. Unsur cerita: tokoh, latar, alur, dan amanat.',
+            'Menggambar suasana taman pagi hari yang cerah',
+          ],
+          [
+            'Tahapan Menggambar Runtut',
+            'Urutan Langkah:\n1. Tentukan ide cerita dan siapkan alat gambar.\n2. Buat sketsa tipis memakai pensil agar mudah dikoreksi.\n3. Tebalkan garis utama yang sudah tepat.\n4. Warnai gambar dengan rapi dan bersih.',
+            'Sketsa tipis dahulu mencegah bekas coretan kotor',
+          ],
         ],
       },
     ],
@@ -617,20 +793,31 @@ export const CHAPTERS_SENI_RUPA: SubjectChapter[] = [
     id: 'seni-bab-4',
     number: 4,
     title: 'Prinsip Komposisi, Kesan Ruang & Tekstur Nyata vs Semu',
-    summary: 'Memahami prinsip komposisi (kesatuan, keseimbangan, irama, simetris, sentral), kesan ruang berjarak, dan tekstur nyata vs semu.',
+    summary: 'Memahami prinsip komposisi (kesatuan, keseimbangan, irama, simetris, sentral), kesan ruang berjarak, dan perbedaan tekstur nyata vs semu.',
     keyPoints: [
-      'Kesatuan (menyatu selaras), Keseimbangan (bobot kiri-kanan), Irama (ulang teratur), Simetris (cermin), Sentral (di tengah).',
-      'Kesan ruang: depan besar, jauh kecil/samar; Tekstur nyata (kasar/halus diraba: pasir/kayu) vs Tekstur semu (tampak berpola di kertas).',
+      'Kesatuan (menyatu), Keseimbangan (bobot kiri-kanan seimbang), Irama (ulang teratur), Simetris (cermin), Sentral (pusat tengah).',
+      'Kesan ruang: depan besar-jelas, jauh kecil-samar; Tekstur nyata (terasa diraba: pasir/kayu) vs Tekstur semu (rata di kertas).',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Unit 4–5: Komposisi, Ruang & Tekstur',
-        headers: ['Konsep Seni Rupa', 'Pengertian & Ciri Baku (Hafalan 1 Tarikan Napas)', 'Contoh Karya'],
+        headers: ['Konsep Seni Rupa', 'Pengertian, Ciri-Ciri & Perbedaan', 'Contoh Karya'],
         rows: [
-          ['Kesatuan & Keseimbangan', 'Kesatuan (unity) = menyatu | Keseimbangan = bobot kiri-kanan seimbang.', 'Penataan objek harmonis'],
-          ['Simetris, Sentral, Irama', 'Simetris (cermin kiri-kanan), Sentral (pusat tengah), Irama (ulang teratur).', 'Hiasan kupu-kupu simetris'],
-          ['Kesan Ruang Berjarak', 'Objek dekat digambar lebih besar & jelas; jauh lebih kecil & samar.', 'Pohon depan besar, belakang kecil'],
-          ['Tekstur Nyata vs Semu', 'Nyata = terasa diraba (pasir, daun kering) | Semu = rata diraba di kertas.', 'Kolase pasir vs Gambar dinding bata'],
+          [
+            'Prinsip Komposisi Karya',
+            '5 Prinsip Penataan:\n1. Kesatuan (Unity): semua objek menyatu dan mendukung.\n2. Keseimbangan (Balance): bobot visual kiri-kanan seimbang.\n3. Irama (Rhythm): pengulangan unsur secara teratur.\n4. Simetris: kiri & kanan sama persis seperti cermin.\n5. Sentral: objek utama dipusatkan tepat di tengah.',
+            'Hiasan sayap kupu-kupu simetris atau motif batik berirama',
+          ],
+          [
+            'Kesan Ruang (Kedalaman)',
+            'Aturan Menggambar Jarak:\n1. Objek dekat (depan) digambar lebih besar, utuh, & jelas.\n2. Objek jauh (belakang) digambar lebih kecil & warna samar.',
+            'Pohon depan besar, gunung belakang kecil samar',
+          ],
+          [
+            'Tekstur Nyata vs Tekstur Semu',
+            'Perbedaan Sifat Permukaan:\n1. Tekstur Nyata: terasa kasar atau halus ketika diraba langsung.\n2. Tekstur Semu: tampak kasar di mata, tetapi rata saat diraba.',
+            '• Nyata: kolase pasir, daun kering, kulit kayu\n• Semu: gambar batu bata di kertas',
+          ],
         ],
       },
     ],

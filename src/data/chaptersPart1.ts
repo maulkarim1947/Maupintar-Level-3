@@ -26,30 +26,47 @@ function mapChapter(
   return result;
 }
 
-// 1. BAHASA INDONESIA (Buku Paket Kemendikbud "Kawan Seiring" Kelas 3 SD Semester 1 + EYD V + Modul Sidoarjo)
+// 1. BAHASA INDONESIA (Buku Paket Kemendikbud "Kawan Seiring" Kelas 3 SD Semester 1 + CP/ATP Fase B + EYD V + Ruangguru/Zenius)
 export const CHAPTERS_BAHASA_INDONESIA: SubjectChapter[] = [
   {
     id: 'bi-bab-1',
     number: 1,
-    title: 'Ayo, Main! (Ide Pokok, Kata Sifat, Denah vs Peta & EYD V)',
-    summary: 'Menguasai gagasan paragraf, kata sifat (sinonim-antonim), perbedaan denah-peta, serta ejaan kapital dan tanda baca EYD V.',
+    title: 'Ayo, Main! (Ide Pokok, Membaca Nyaring, Kata Sifat, Denah-Peta & EYD V)',
+    summary: 'Menguasai gagasan paragraf, membaca nyaring & aturan main aman, kata sifat (sinonim-antonim), perbedaan denah-peta, dan ejaan EYD V.',
     keyPoints: [
-      'Ide pokok inti paragraf ada pada kalimat utama (awal/akhir); kata sifat menerangkan keadaan (sinonim = sama, antonim >< lawan).',
-      'Denah menggambarkan letak ruang sempit, peta menggambarkan wilayah luas berskala; gunakan huruf kapital & tanda baca (. ? ! ,) sesuai EYD V.',
+      'Ide pokok ada pada kalimat utama; baca nyaring perhatikan lafal-intonasi-jeda; bermain di tempat aman dengan jujur.',
+      'Sinonim = persamaan makna, antonim = lawan kata; denah area sempit vs peta wilayah luas berskala; kapital & tanda baca (. ? ! ,) sesuai EYD V.',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Bab 1: Gagasan, Kosakata, Denah & EYD V',
-        headers: ['Materi', 'Pengertian & Aturan (Hafalan 1 Tarikan Napas)', 'Contoh Baku'],
+        headers: ['Materi', 'Pengertian, Ciri-Ciri & Perbedaan', 'Contoh Baku'],
         rows: [
-          ['Ide Pokok', 'Gagasan inti pembahas seluruh paragraf (termuat di kalimat utama).', 'Raka & adik bermain lompat tali.'],
-          ['Kalimat Utama', 'Kalimat berisi topik pokok paragraf (umumnya di awal paragraf).', 'Kalimat pertama pada bacaan 1.'],
-          ['Kata Sifat', 'Kata yang menerangkan keadaan, sifat, atau perasaan tokoh.', 'gembira, cepat, rajin, ramah'],
-          ['Sinonim & Antonim', 'Sinonim = persamaan makna (=) | Antonim = lawan kata (><).', 'gembira = senang | rajin >< malas'],
-          ['Permainan Tradisional', 'Permainan ketangkasan & kerja sama yang dimainkan secara aman.', 'Engklek (1 kaki), lompat tali, Pulau Kursi'],
-          ['Denah vs Peta', 'Denah = gambar letak area sempit | Peta = wilayah luas berskala.', 'Denah ruang kelas vs Peta Pulau Jawa'],
-          ['Huruf Kapital (EYD V)', 'Dipakai di awal kalimat, nama orang, nama kota, nama hari/bulan.', 'Dino pergi ke Surabaya hari Senin.'],
-          ['Tanda Baca (. ? ! ,)', 'Berita (.), tanya (?), perintah/seru (!), rincian (,).', '"Ambilkan buku cerita di meja itu!"'],
+          [
+            'Ide Pokok & Kalimat Utama',
+            'Pengertian:\n• Ide Pokok: gagasan inti pembahas seluruh paragraf.\n• Kalimat Utama: kalimat pembawa ide pokok.\n\nCiri-ciri Kalimat Utama:\n1. Bersifat umum dan merangkum isi bacaan.\n2. Berada di awal (deduktif) atau akhir paragraf.',
+            'Ide pokok:\nRaka dan adik bermain lompat tali.',
+          ],
+          [
+            'Membaca Nyaring & Bermain Aman',
+            'Aturan Membaca Nyaring:\n1. Lafal jelas dan suara terdengar baik.\n2. Intonasi tepat dan jeda sesuai tanda baca.\n\nAturan Bermain Aman:\n1. Pilih halaman/taman, jauhi jalan raya.\n2. Sportif, jujur, dan ucapkan kata ajaib.',
+            'Permainan:\n• Engklek (1 kaki)\n• Lompat tali\n• Pulau Kursi',
+          ],
+          [
+            'Kata Sifat, Sinonim & Antonim',
+            'Pengertian:\n• Kata Sifat: menerangkan keadaan atau watak tokoh.\n\nPerbedaan:\n1. Sinonim: persamaan makna kata (=).\n2. Antonim: lawan makna kata (><).',
+            'Kata sifat: gembira, cepat\n• Sinonim: gembira = senang\n• Antonim: rajin >< malas',
+          ],
+          [
+            'Denah dan Peta',
+            'Pengertian:\n• Denah: gambar petunjuk letak ruang sederhana.\n• Peta: gambar wilayah bumi pada bidang datar.\n\nPerbedaan:\n1. Denah: area sempit (kelas), tanpa skala rinci.\n2. Peta: wilayah luas (kota/pulau), memakai skala & kompas.',
+            '• Denah: denah ruang kelas 3\n• Peta: peta Pulau Jawa & Sidoarjo',
+          ],
+          [
+            'Huruf Kapital & Tanda Baca (EYD V)',
+            'Aturan Huruf Kapital:\n1. Awal kalimat dan huruf awal petikan langsung.\n2. Nama orang, nama kota/daerah, nama hari & bulan.\n\nFungsi Tanda Baca:\n• Titik (.): kalimat berita | Tanya (?): kalimat tanya.\n• Seru (!): perintah/seruan | Koma (,): rincian.',
+            '• Dino pergi ke Surabaya hari Senin.\n• "Ambilkan buku cerita itu!"',
+          ],
         ],
       },
     ],
@@ -58,23 +75,42 @@ export const CHAPTERS_BAHASA_INDONESIA: SubjectChapter[] = [
   {
     id: 'bi-bab-2',
     number: 2,
-    title: 'Kawan Seiring (Puisi, Cerita Naratif & Kalimat Tunggal)',
-    summary: 'Memahami teknik baca puisi, unsur cerita naratif (tokoh, latar, alur, konflik), kalimat tunggal S-P-O-K, dan tegak bersambung.',
+    title: 'Kawan Seiring (Puisi, Cerita Naratif, Kalimat Tunggal, Imbuhan & Bersambung)',
+    summary: 'Memahami pembacaan puisi, unsur & alur cerita naratif, perbedaan kalimat tunggal-majemuk, kata berimbuhan, dan tegak bersambung.',
     keyPoints: [
-      'Baca puisi dengan lafal, intonasi, jeda, irama, dan ekspresi; cerita naratif memiliki tokoh, latar, alur maju (awal-tengah-akhir), dan konflik.',
-      'Kalimat tunggal hanya punya 1 klausa (1 Subjek + 1 Predikat + O/K) tanpa konjungsi gabung dua peristiwa.',
+      'Baca puisi memakai lafal, intonasi, jeda, irama, ekspresi; cerita naratif punya tokoh, latar, alur maju (awal-tengah-akhir), konflik, amanat.',
+      'Kalimat tunggal = 1 klausa (S-P-O-K); awalan me-/ber- aktif vs di- pasif; tegak bersambung konsisten untuk kartu ucapan.',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Bab 2: Puisi, Teks Naratif & Struktur Kalimat',
-        headers: ['Materi', 'Pengertian & Ciri Utama (Hafalan 1 Tarikan Napas)', 'Contoh Baku'],
+        title: 'Tabel Hafalan Inti Bab 2: Puisi, Naratif, Struktur Kalimat & Imbuhan',
+        headers: ['Materi', 'Pengertian, Ciri-Ciri & Perbedaan', 'Contoh Baku'],
         rows: [
-          ['Membaca Puisi', 'Perhatikan lafal jelas, intonasi, jeda, irama, dan ekspresi wajah.', 'Puisi "Lagu Istimewa" (Eugenia Rakhma)'],
-          ['Teks Naratif', 'Cerita berurutan berisi tokoh, watak, latar tempat-waktu, & amanat.', 'Cerpen persahabatan "Istana Kue"'],
-          ['Alur Maju & Konflik', 'Alur maju: awal – tengah – akhir | Konflik: masalah penggerak cerita.', 'Kue hampir rusak lalu dibuat bersama'],
-          ['Kalimat Tunggal', '1 klausa (1 Subjek + 1 Predikat, boleh + Objek/Keterangan).', 'Siti membaca buku cerita di ruang tamu.'],
-          ['Kalimat Majemuk', '2 klausa digabung kata hubung (dan, sambil, karena).', 'Ibu memasak sayur dan kakak menyapu.'],
-          ['Tegak Bersambung', 'Huruf bersambung rapi dengan ukuran konsisten dan spasi jelas.', 'Menulis rapi di buku tulis bergaris'],
+          [
+            'Membaca & Memahami Puisi',
+            'Pengertian:\n• Karya sastra berbait dengan bahasa indah dan irama.\n\nHal yang Diperhatikan saat Membaca:\n1. Lafal (ucapan jelas) & Intonasi (naik-turun nada).\n2. Jeda (henti sebentar), Irama, & Ekspresi wajah.',
+            'Puisi "Lagu Istimewa"\n(Eugenia Rakhma)',
+          ],
+          [
+            'Teks Naratif & Alur Cerita',
+            'Ciri-ciri Struktur Alur Maju:\n1. Awal: pengenalan tokoh dan latar tempat-waktu.\n2. Tengah: munculnya konflik (masalah cerita).\n3. Akhir: penyelesaian masalah dan amanat.\n\nUnsur Cerita:\n• Tokoh, watak, latar, alur, konflik, amanat.',
+            'Cerpen "Istana Kue"\n(kerja sama sahabat)',
+          ],
+          [
+            'Kalimat Tunggal vs Majemuk',
+            'Perbedaan:\n1. Kalimat Tunggal: 1 klausa (1 Subjek + 1 Predikat + O/K), tanpa kata hubung.\n2. Kalimat Majemuk: 2 klausa atau lebih yang digabung kata hubung.',
+            '• Tunggal: Siti membaca buku di ruang tamu.\n• Majemuk: Ibu memasak dan kakak menyapu.',
+          ],
+          [
+            'Imbuhan Awalan & Konjungsi',
+            'Fungsi Awalan Baku:\n1. me- / ber-: melakukan tindakan aktif.\n2. di-: dikenai tindakan (pasif).\n3. ter-: tidak sengaja atau paling.\n\nKata Hubung:\n• dan (gabung), tetapi (lawan), karena (sebab), lalu (urutan).',
+            '• menulis, bermain\n• dibaca, ditulis\n• terjatuh, terbaik',
+          ],
+          [
+            'Tegak Bersambung & Kartu Ucapan',
+            'Ciri Tulisan Tegak Bersambung:\n1. Huruf bersambung halus tanpa putus di kata.\n2. Tinggi-rendah huruf seragam dan spasi jelas.\n\nFungsi Kartu Ucapan:\n• Mengungkapkan terima kasih kepada teman.',
+            'Kartu ucapan:\n"Terima kasih sudah menolongku."',
+          ],
         ],
       },
     ],
@@ -83,25 +119,42 @@ export const CHAPTERS_BAHASA_INDONESIA: SubjectChapter[] = [
   {
     id: 'bi-bab-3',
     number: 3,
-    title: 'Pengobar Semangat (ADiKSiMBa, Wawancara, Fakta-Fiksi & Pasif)',
-    summary: 'Menguasai kata tanya ADiKSiMBa, wawancara, fakta vs fiksi, teks prosedur, tanda kutip, majas hiperbola, dan kalimat pasif.',
+    title: 'Pengobar Semangat (ADiKSiMBa, Wawancara, Fakta-Fiksi, Majas & Pasif)',
+    summary: 'Menguasai kalimat pendukung, kata tanya ADiKSiMBa, wawancara, fakta vs fiksi, teks prosedur, tanda kutip, majas hiperbola, dan pasif.',
     keyPoints: [
-      'ADiKSiMBa (Apa, Di mana, Kapan, Siapa, Mengapa = sebab, Bagaimana); wawancara = pewawancara + narasumber + 4 kata ajaib.',
-      'Fakta = nyata | Fiksi = khayalan; tanda kutip ("...") apit ucapan langsung; kalimat aktif (me-) berubah jadi pasif (di-).',
+      'ADiKSiMBa (Apa, Di mana, Kapan, Siapa, Mengapa=sebab, Bagaimana=cara); wawancara butuh pewawancara, narasumber, dan 4 kata ajaib.',
+      'Fakta = nyata terbukti vs Fiksi = khayalan; tanda kutip apit ucapan langsung; kalimat aktif (me-) -> pasif (di-).',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Bab 3: ADiKSiMBa, Fakta-Fiksi, Majas & Pasif',
-        headers: ['Materi', 'Pengertian & Aturan (Hafalan 1 Tarikan Napas)', 'Contoh Baku'],
+        title: 'Tabel Hafalan Inti Bab 3: ADiKSiMBa, Wawancara, Fakta-Fiksi & Pasif',
+        headers: ['Materi', 'Pengertian, Ciri-Ciri & Perbedaan', 'Contoh Baku'],
         rows: [
-          ['Kalimat Pendukung', 'Kalimat penjelas yang memerinci gagasan ide pokok paragraf.', 'Menjelaskan cara Raka mengayun tali'],
-          ['Kata Tanya ADiKSiMBa', 'Apa, Di mana, Kapan, Siapa, Mengapa (sebab), Bagaimana (cara).', 'Mengapa tanaman harus disiram tiap hari?'],
-          ['Wawancara & Kata Ajaib', 'Pewawancara (penanya) vs Narasumber (pemberi info) + santun.', 'Tolong, maaf, permisi, terima kasih'],
-          ['Fakta vs Fiksi', 'Fakta = kenyataan terbukti | Fiksi = kisah khayalan pengarang.', 'Nelayan mendayung (fakta) vs Semut kapten'],
-          ['Teks Prosedur', 'Teks berisi urutan langkah kegiatan dari awal sampai selesai.', 'Cara mencuci tangan memakai sabun'],
-          ['Tanda Kutip ("...")', 'Mengapit ucapan langsung tokoh setelah pengiring bertanda koma.', 'Ayah berkata, "Ayo segera sarapan."'],
-          ['Majas Hiperbola', 'Gaya bahasa melebih-lebihkan kenyataan agar terdengar kuat.', '"Suaranya menggelegar membelah angkasa."'],
-          ['Aktif (me-) -> Pasif (di-)', 'Objek jadi subjek dan predikat berimbuhan me- berubah menjadi di-.', 'Buku cerita dibaca oleh Dina.'],
+          [
+            'Kalimat Pendukung & ADiKSiMBa',
+            'Kalimat Pendukung:\n• Kalimat penjelas yang memerinci ide pokok.\n\nFungsi 6 Kata Tanya ADiKSiMBa:\n1. Apa (benda/hal) | 2. Di mana (tempat) | 3. Kapan (waktu).\n4. Siapa (orang) | 5. Mengapa (sebab) | 6. Bagaimana (cara).',
+            'Tanya sebab:\n"Mengapa tanaman harus disiram?"',
+          ],
+          [
+            'Wawancara & 4 Kata Ajaib',
+            'Perbedaan Peran:\n1. Pewawancara: orang yang mengajukan pertanyaan.\n2. Narasumber: orang yang memberi informasi.\n\nEtika Bicara Sopan:\n• Biasakan 4 kata ajaib: tolong, maaf, permisi, terima kasih.',
+            '"Permisi Bu, bolehkah saya bertanya?"',
+          ],
+          [
+            'Fakta vs Fiksi & Teks Prosedur',
+            'Perbedaan Fakta dan Fiksi:\n1. Fakta: peristiwa nyata sesuai kenyataan.\n2. Fiksi: kisah khayalan/imajinasi pengarang.\n\nCiri Teks Prosedur:\n• Berisi urutan langkah kegiatan dari awal sampai akhir.',
+            '• Fakta: Nelayan mendayung perahu.\n• Fiksi: Semut menjadi kapten.\n• Prosedur: Cara cuci tangan.',
+          ],
+          [
+            'Tanda Kutip & Majas Hiperbola',
+            'Aturan Tanda Kutip ("..."):\n• Mengapit ucapan langsung tokoh setelah koma.\n\nPengertian Majas Hiperbola:\n• Gaya bahasa yang melebih-lebihkan kenyataan.',
+            '• Ayah berkata, "Ayo segera sarapan."\n• "Suaranya menggelegar membelah angkasa."',
+          ],
+          [
+            'Kalimat Aktif vs Kalimat Pasif',
+            'Perbedaan:\n1. Aktif: Subjek melakukan perbuatan (predikat me-).\n2. Pasif: Subjek dikenai tindakan (predikat di-).\n\nCara Mengubah:\n• Tukar Objek jadi Subjek dan ubah me- menjadi di-.',
+            '• Aktif: Dina membaca buku cerita.\n• Pasif: Buku cerita dibaca oleh Dina.',
+          ],
         ],
       },
     ],
@@ -110,21 +163,37 @@ export const CHAPTERS_BAHASA_INDONESIA: SubjectChapter[] = [
   {
     id: 'bi-bab-4',
     number: 4,
-    title: 'Senyum di Sekitarku (Bahri Nelayan Cilik, Peta Pikiran & Poster)',
-    summary: 'Memahami kosakata bahari "Bahri Nelayan Cilik", menyusun peta pikiran dan kerangka tulisan, serta mengapresiasi poster.',
+    title: 'Senyum di Sekitarku (Bahri Nelayan Cilik, Kalimat Perintah & Poster)',
+    summary: 'Memahami kosakata bahari, perbedaan kalimat perintah-ajakan-larangan, peta pikiran & kerangka tulisan, serta apresiasi poster.',
     keyPoints: [
-      'Nakhoda berarti pemimpin/kapten kapal, dayung berarti alat pengayuh perahu; peta pikiran & kerangka menjaga karangan runtut.',
-      'Apresiasi poster dilakukan dengan bahasa santun sambil mencermati pesan ajakan, gambar, warna, dan informasi singkat.',
+      'Nakhoda = pemimpin/kapten kapal, dayung = alat pengayuh; kalimat perintah (-lah/!), ajakan (Ayo/Mari), larangan (Jangan).',
+      'Peta pikiran (bagan bercabang) & kerangka tulisan menjaga karangan runtut; apresiasi poster pakai bahasa santun & objektif.',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Bab 4: Kosakata Bahari, Rancangan Teks & Poster',
-        headers: ['Materi', 'Pengertian & Fungsi Utama (Hafalan 1 Tarikan Napas)', 'Contoh / Penerapan'],
+        title: 'Tabel Hafalan Inti Bab 4: Kosakata Bahari, Kalimat Perintah & Poster',
+        headers: ['Materi', 'Pengertian, Ciri-Ciri & Perbedaan', 'Contoh Baku'],
         rows: [
-          ['Kosakata Bahari', 'Nakhoda = pemimpin/kapten kapal | Dayung = pengayuh perahu.', 'Bacaan "Bahri Nelayan Cilik"'],
-          ['Peta Pikiran (Mind Map)', 'Bagan bercabang dengan ide utama di tengah untuk rencana karangan.', 'Menentukan topik dan cabang subtopik'],
-          ['Kerangka Tulisan', 'Rancangan urutan isi paragraf agar tulisan runtut dan terarah.', 'Menjaga pembuka, isi, dan penutup padu'],
-          ['Poster & Apresiasi', 'Cermati pesan ajakan, gambar, warna; beri pujian santun & objektif.', '"Poster ini menarik dan pesannya jelas."'],
+          [
+            'Kosakata Bahari (Nelayan Cilik)',
+            'Arti Istilah Laut:\n1. Nakhoda: pemimpin atau kapten kapal di laut.\n2. Dayung: alat pengayuh perahu di atas air.',
+            'Bacaan "Bahri Nelayan Cilik"\n(Kawan Seiring)',
+          ],
+          [
+            'Kalimat Perintah, Ajakan & Larangan',
+            'Perbedaan Jenis Kalimat:\n1. Perintah: menyuruh bertindak, akhiran -lah & (!).\n2. Ajakan: mengajak bersama (Ayo..., Mari...).\n3. Larangan: melarang perbuatan buruk (Jangan...).',
+            '• Perintah: Rapikan bukumu!\n• Ajakan: Ayo jaga kebersihan!\n• Larangan: Jangan buang sampah!',
+          ],
+          [
+            'Peta Pikiran & Kerangka Tulisan',
+            'Perbedaan Fungsi:\n1. Peta Pikiran: bagan bercabang dengan ide inti di tengah.\n2. Kerangka Tulisan: urutan poin pembuka–isi–penutup agar karangan runtut dan terarah.',
+            'Merancang paragraf sebelum menulis karangan',
+          ],
+          [
+            'Poster & Apresiasi Santun',
+            'Ciri-ciri Poster yang Baik:\n1. Kalimat singkat, jelas, dan bersifat mengajak.\n2. Gambar menarik, warna serasi, dan mudah dibaca.\n\nCara Mengapresiasi:\n• Beri pujian sopan sesuai pesan dan tampilan.',
+            '"Poster ini menarik dan pesannya sangat jelas."',
+          ],
         ],
       },
     ],
@@ -210,28 +279,37 @@ export const META_BAHASA_INDONESIA = mapChapter(
   }
 );
 
-// 2. BAHASA INGGRIS (Buku Paket Kemendikbud "My Next Words Grade 3" Semester 1 + Modul Guru Sidoarjo)
+// 2. BAHASA INGGRIS (Buku Paket Kemendikbud "My Next Words Grade 3" Units 1-6 + CP/ATP Fase B Sem 1)
 export const CHAPTERS_BAHASA_INGGRIS: SubjectChapter[] = [
   {
     id: 'eng-unit-1',
     number: 1,
-    title: 'Greetings, Introductions & Partings',
-    summary: 'Menguasai sapaan sesuai waktu, menanyakan kabar, memperkenalkan nama diri, dan salam perpisahan santun.',
+    title: 'Greetings, Introductions & Partings (Sapaan & Perkenalan)',
+    summary: 'Menguasai sapaan sesuai waktu, menanyakan kabar, memperkenalkan nama-usia-alamat, dan salam perpisahan santun.',
     keyPoints: [
-      'Good morning (pagi), Good afternoon (siang/sore), Good evening (malam sapa), Good night (pamit tidur).',
-      '"How are you?" -> "I\'m fine, thank you."; "Nice to meet you." -> "Nice to meet you, too."; "See you tomorrow" (sampai jumpa besok).',
+      'Good morning (pagi), Good afternoon (siang/sore), Good evening (sapa malam), Good night (pamit tidur).',
+      '"How are you?" -> "I\'m fine, thank you."; "Nice to meet you." -> "Nice to meet you, too."; "See you tomorrow."',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Unit 1: Greetings, Introductions & Partings',
-        headers: ['Expression', 'Meaning & Usage (Hafalan 1 Tarikan Napas)', 'Response / Example'],
+        headers: ['Expression', 'Meaning & Usage Rules', 'Response / Example'],
         rows: [
-          ['Good morning / afternoon', 'Sapaan pagi hari (morning) & siang/sore (afternoon).', 'Good morning, Teacher!'],
-          ['Good evening / night', 'Evening = sapa malam | Night = berpisah hendak tidur.', 'Good night, Mom. (mau tidur)'],
-          ['How are you?', 'Menanyakan kabar seseorang dengan sopan.', '"I\'m fine, thank you."'],
-          ['My name is ...', 'Memperkenalkan nama diri kepada teman baru.', 'Hello! My name is Nisa.'],
-          ['Nice to meet you.', 'Ungkapan senang bertemu atau berkenalan.', '"Nice to meet you, too."'],
-          ['See you tomorrow.', 'Salam berpisah untuk bertemu lagi keesokan hari.', 'Goodbye! See you tomorrow.'],
+          [
+            'Time Greetings',
+            'Penggunaan Sapaan Waktu:\n1. Good morning: pagi hari (05.00–11.59).\n2. Good afternoon: siang/sore (12.00–17.59).\n3. Good evening: sapa saat bertemu malam hari.\n4. Good night: pamit berpisah atau hendak tidur.',
+            '• Good morning, Teacher!\n• Good night, Mom.',
+          ],
+          [
+            'Condition & Partings',
+            'Menanyakan Kabar:\n• How are you?: menanyakan kabar dengan sopan.\n\nSalam Berpisah:\n• See you tomorrow: sampai jumpa besok.',
+            '• "I\'m fine, thank you."\n• "Goodbye! See you tomorrow."',
+          ],
+          [
+            'Self-Introduction',
+            'Informasi Perkenalan Diri:\n1. Name: My name is ... / I am ...\n2. Age: I am nine years old.\n3. Address: I live in Sidoarjo.\n4. Polite closing: Nice to meet you.',
+            '• Hello! My name is Nisa.\n• "Nice to meet you, too."',
+          ],
         ],
       },
     ],
@@ -240,70 +318,115 @@ export const CHAPTERS_BAHASA_INGGRIS: SubjectChapter[] = [
   {
     id: 'eng-unit-2',
     number: 2,
-    title: 'Food, Drinks, Like/Likes, Do/Does, Hobbies & Days (My Next Words 1–5)',
-    summary: 'Menguasai kosakata makanan-minuman, aturan like/likes & Do/Does, waktu makan, hobi, dan 7 nama hari.',
+    title: 'Food, Drinks, Like/Don\'t Like, Do/Does & Mealtimes (My Next Words 1–3)',
+    summary: 'Menguasai kosakata makanan-minuman, kalimat positif-negatif like/likes, kalimat tanya Do/Does, serta 3 waktu makan.',
     keyPoints: [
-      'I/You/They/We pakai "like"; He/She/Nama orang pakai "likes"; tanya "Does Aisyah like...?" dijawab "Yes, she does."',
-      'Breakfast (sarapan), lunch (siang), dinner (malam); urutan 7 hari: Sunday–Saturday.',
+      'I/You/They/We + like / don\'t like | He/She/Nama + likes / doesn\'t like; tanya Do/Does dijawab "Yes, she does."',
+      'Mealtimes: breakfast (pagi), lunch (siang), dinner (malam).',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Unit 2: My Next Words Units 1–5',
-        headers: ['Topic', 'Grammar Rule / Vocabulary (Hafalan 1 Tarikan Napas)', 'Example'],
+        title: 'Tabel Hafalan Inti Unit 2: My Next Words Units 1–3',
+        headers: ['Topic', 'Vocabulary & Grammar Rules', 'Example'],
         rows: [
-          ['Food & Drinks', 'Mi Aceh, fried rice, satay (sate), meatballs (bakso), milk, tea.', 'Made likes Mi Aceh very much.'],
-          ['Like vs Likes', 'I/You/They/We + like | He/She/Nama tunggal + likes (+s).', 'Aisyah likes fried rice.'],
-          ['Do / Does Question', 'Do you..? -> Yes, I do | Does he/she..? -> Yes, he/she does.', 'Does Aisyah like meatballs? Yes, she does.'],
-          ['Mealtimes (Unit 3)', 'Breakfast (pagi), lunch (siang), dinner (malam).', 'Fried chicken & milk for breakfast.'],
-          ['Hobbies (Unit 4)', 'Swimming, riding a bike, play football, reading, cooking.', 'I ride a bicycle after school.'],
-          ['7 Days of Week', 'Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday.', 'After Sunday is Monday.'],
+          [
+            'Food & Drinks',
+            'Food (Makanan):\n• Mi Aceh, fried rice, fried chicken, satay, meatballs.\n\nDrinks (Minuman):\n• milk, warm tea, water, coffee, juice.',
+            'Made likes Mi Aceh very much.',
+          ],
+          [
+            'Like / Likes & Don\'t / Doesn\'t',
+            'Aturan Kalimat Positif (+):\n1. I / You / They / We + like\n2. He / She / Nama tunggal + likes (tambah -s)\n\nAturan Kalimat Negatif (-):\n1. I / You / They / We + don\'t like\n2. He / She / Nama tunggal + doesn\'t like',
+            '• Aisyah likes fried rice.\n• He doesn\'t like spicy food.',
+          ],
+          [
+            'Do / Does Questions',
+            'Perbedaan Kata Tanya:\n1. Do + you/they..? -> Yes, I do. / No, I don\'t.\n2. Does + he/she/nama..? -> Yes, he/she does. / No, she doesn\'t.',
+            'Does Aisyah like meatballs?\n-> Yes, she does.',
+          ],
+          [
+            'Mealtimes (Waktu Makan)',
+            '3 Waktu Makan Utama:\n1. Breakfast: sarapan pagi (morning).\n2. Lunch: makan siang (afternoon).\n3. Dinner: makan malam (evening).',
+            'Aisyah has fried chicken and milk for breakfast.',
+          ],
         ],
       },
     ],
-    questionNumbers: [9, 10, 15, 16, 17, 24, 26, 28],
+    questionNumbers: [15, 16, 24, 26],
   },
   {
     id: 'eng-unit-3',
     number: 3,
-    title: 'My Family & Pronouns',
-    summary: 'Menguasai kosakata anggota keluarga inti-besar serta kata ganti he, she, dan they dengan tepat.',
+    title: 'Hobbies, Days, Family Members & Pronouns (My Next Words Unit 4)',
+    summary: 'Menguasai kosakata hobi, urutan 7 hari, silsilah anggota keluarga inti dan besar, serta kata ganti he/she/they.',
     keyPoints: [
-      'Grandmother (nenek = mother of father/mother), uncle (paman = brother of father/mother), aunt (bibi), cousin (sepupu).',
-      'She = 1 perempuan (aunt/mother), He = 1 laki-laki (uncle/father), They = jamak (grandparents).',
+      'Hobbies: swimming, riding a bike, playing football, reading, cooking; Days: Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday.',
+      'Grandmother (nenek), uncle (paman), aunt (bibi), cousin (sepupu); She (1 pr), He (1 lk), They (jamak).',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Unit 3: Family Members & Pronouns',
-        headers: ['English Word', 'Arti & Hubungan Keluarga (Hafalan 1 Tarikan Napas)', 'Pronoun & Sentence'],
+        title: 'Tabel Hafalan Inti Unit 3: Hobbies, Days & Family',
+        headers: ['Topic', 'Meaning & Grammar Rules', 'Example / Sentence'],
         rows: [
-          ['Nuclear Family', 'Father (ayah), mother (ibu), brother (sdr lk), sister (sdr pr).', 'I live with my parents.'],
-          ['Grandmother / -father', 'Nenek (ibu ayah/ibu) & Kakek | Jamak: Grandparents.', 'They are my grandparents.'],
-          ['Uncle & Aunt', 'Uncle = paman (sdr lk orang tua) | Aunt = bibi (sdr pr).', 'She is my aunt.'],
-          ['Cousin', 'Anak dari paman atau bibi (sepupu).', 'He is my cousin from Sidoarjo.'],
+          [
+            'Hobbies (Kegemaran)',
+            'Kosakata Aktivitas Hobi:\n• swimming (berenang), riding a bicycle (bersepeda).\n• playing football (sepak bola), reading, cooking.',
+            'I ride a bicycle after school.',
+          ],
+          [
+            '7 Days of the Week',
+            'Urutan Hari:\n1. Sunday (Minggu) | 2. Monday (Senin) | 3. Tuesday (Selasa).\n4. Wednesday (Rabu) | 5. Thursday (Kamis).\n6. Friday (Jumat) | 7. Saturday (Sabtu).',
+            'After Sunday is Monday.',
+          ],
+          [
+            'Nuclear & Extended Family',
+            'Arti Anggota Keluarga:\n• Parents: father (ayah) & mother (ibu).\n• Grandparents: grandfather (kakek) & grandmother (nenek).\n• Uncle (paman), Aunt (bibi), Cousin (sepupu).',
+            '• Mother\'s brother is uncle.\n• Father\'s mother is grandmother.',
+          ],
+          [
+            'Subject Pronouns',
+            'Perbedaan Kata Ganti:\n1. He: 1 orang laki-laki (father, uncle).\n2. She: 1 orang perempuan (mother, aunt).\n3. They: lebih dari satu orang (grandparents).',
+            '• She is my aunt.\n• They are my grandparents.',
+          ],
         ],
       },
     ],
-    questionNumbers: [11, 12, 13, 14, 27],
+    questionNumbers: [9, 10, 11, 12, 13, 14, 17, 27, 28],
   },
   {
     id: 'eng-unit-4',
     number: 4,
-    title: 'Rooms in My House & Present Continuous Activities',
-    summary: 'Mengenal nama ruangan rumah beserta fungsinya serta kalimat aktivitas yang sedang berlangsung (am/is + V-ing).',
+    title: 'House Rooms, School Places, Prepositions & Verb-ing (Units 4–6)',
+    summary: 'Mengenal ruangan rumah dan sekolah, kata depan letak benda (on/in/under), angka 1–100, serta kalimat sedang berlangsung (V-ing).',
     keyPoints: [
-      'Living room (ruang tamu), bedroom (tidur), dining room (makan bersama), kitchen (dapur), bathroom, garage (mobil), garden.',
-      'Present Continuous ("What are you doing?"): I am / She is + Verb-ing (reading, cooking, sweeping, watering).',
+      'Rumah: living room, bedroom, dining room, kitchen, garage, garden; Sekolah: classroom, canteen, library, prayer room, restroom.',
+      'Preposition: on (atas), in (dalam), under (bawah); Present Continuous: S + am/is/are + Verb-ing.',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Unit 4: House Rooms & Activities (V-ing)',
-        headers: ['Room / Grammar', 'Meaning & Function (Hafalan 1 Tarikan Napas)', 'Example Activity'],
+        title: 'Tabel Hafalan Inti Unit 4: House, School, Prepositions & V-ing',
+        headers: ['Topic', 'Vocabulary & Rules', 'Example'],
         rows: [
-          ['Living Room & Bedroom', 'Ruang tamu/keluarga (nonton TV) & Kamar tidur (beristirahat).', 'Father is watching TV in living room.'],
-          ['Dining Room & Kitchen', 'Ruang makan (makan bersama) & Dapur (memasak/cuci piring).', 'Mother is cooking soup in kitchen.'],
-          ['Bathroom, Garage, Garden', 'Kamar mandi, Garasi (parkir mobil), Taman/halaman rumah.', 'We park the car in the garage.'],
-          ['Present Continuous', 'Sedang dilakukan sekarang: Subject + am/is/are + Verb-ing.', '"I am reading a book."'],
-          ['Daily Chores', 'Sweeping the floor (sapu lantai), watering plants (siram tanaman).', 'Washing the dishes (cuci piring).'],
+          [
+            'Rooms in My House',
+            'Nama & Fungsi Ruangan:\n• Living room: ruang tamu/keluarga (nonton TV).\n• Bedroom: kamar tidur | Dining room: ruang makan.\n• Kitchen: dapur (memasak) | Garage: parkir mobil.',
+            '• Mother cooks in the kitchen.\n• We park the car in the garage.',
+          ],
+          [
+            'School Places & Numbers (Unit 5–6)',
+            'Ruangan Sekolah:\n• Classroom (kelas), Canteen (kantin), Library (perpus).\n• Prayer room (musala), Restroom (toilet), Schoolyard.\n\nNumbers 1–100:\n• twenty (20), fifty (50), seventy-two (72), one hundred (100).',
+            'Is it the canteen?\n-> Yes, it is.',
+          ],
+          [
+            'Prepositions of Place',
+            'Arti Kata Depan Letak:\n1. on: di atas menempel permukaan.\n2. in: di dalam | 3. under: di bawah.\n4. beside: di samping | 5. behind: di belakang.',
+            'Where is my pencil?\n-> It is on the table.',
+          ],
+          [
+            'Present Continuous (V-ing)',
+            'Rumus Kegiatan Sedang Berlangsung:\n• Subject + am / is / are + Verb-ing.\n\nKosakata Kegiatan Rumah:\n• reading (membaca), eating (makan), sweeping the floor (menyapu), watering plants (menyiram).',
+            '• I am reading a book.\n• What are you eating? I am eating bread.',
+          ],
         ],
       },
     ],
@@ -390,28 +513,42 @@ export const META_BAHASA_INGGRIS = mapChapter(
   }
 );
 
-// 3. BASA JAWA (Tantri Basa Klas 3 Jatim & Modul Kurikulum Merdeka Jawa Timur / Sidoarjo)
+// 3. BASA JAWA (Tantri Basa Klas 3 Jatim Wulangan 1-4 + CP Mulok Bahasa Daerah Jatim)
 export const CHAPTERS_BASA_JAWA: SubjectChapter[] = [
   {
     id: 'jawa-bab-1',
     number: 1,
     title: 'Welas Asih & Jinise Dongeng (Tantri Basa Wulangan 1)',
-    summary: 'Nyinaoni sikap welas asih marang kewan-tanduran, pangerten dongeng fiktif, 4 jinise dongeng, unsur crita, lan intonasi maca.',
+    summary: 'Nyinaoni sikap welas asih marang kewan-tanduran, pangerten & titikan dongeng, 4 jinise dongeng, unsur crita, lan intonasi.',
     keyPoints: [
-      'Dongeng = crita lisan turun-temurun asipat fiktif (rekaan): Fabel (kewan), Legenda (asal papan), Mite (gaib/dewa), Sage (sejarah rekaan).',
-      'Unsur crita: paraga, watak, latar (wektu, papan, swasana), pitutur luhur; maca dongeng nganggo intonasi trep.',
+      'Dongeng = crita lisan fiktif: Fabel (kewan), Legenda (asal papan), Mite (gaib), Sage (sejarah rekaan).',
+      'Unsur crita: paraga, watak, latar (papan, wektu, swasana), alur, pitutur luhur; maca nganggo intonasi trep.',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Wulangan 1: Welas Asih & Jinise Dongeng',
-        headers: ['Materi', 'Tegese & Titikan Baku (Apalan 1 Tarikan Napas)', 'Tuladha'],
+        title: 'Tabel Hafalan Inti Wulangan 1: Welas Asih & Dongeng',
+        headers: ['Materi', 'Tegese, Titikan & Bedane', 'Tuladha'],
         rows: [
-          ['Welas Asih', 'Tresna lan ngopeni kewan/tanduran (pakan teratur & resik kandhang).', 'Ngingu kucing anggora (Wulangan 1)'],
-          ['Dongeng (Titikan)', 'Crita rakyat lisan turun-temurun kang asipat fiktif (ora nyata).', 'Maca nganggo intonasi (lagu swara)'],
-          ['Fabel', 'Dongeng kang paragane kewan bisa guneman kaya manungsa.', 'Kancil lan Baya'],
-          ['Legenda', 'Dongeng nyritakake asal-usul sawijining papan utawa alam.', 'Asal-usul Rawa Pening'],
-          ['Mite & Sage', 'Mite = alam gaib/dewa | Sage = sejarah campur rekaan rakyat.', 'Dewi Sri (mite) | Jaka Tingkir (sage)'],
-          ['Latar & Intonasi', 'Latar = papan, wektu, swasana | Intonasi = munggah-mudhun swara.', 'Swasana kali ing esuk hari'],
+          [
+            'Welas Asih Kewan & Tanduran',
+            'Tegese:\n• Sikap tresna lan tanggung jawab ngopeni makhluk urip.\n\nCarane:\n1. Menehi pakan lan ngombe kanthi teratur.\n2. Ngresiki kandhang lan nyirami tanduran.',
+            'Ngingu kucing anggora\n(Tantri Basa Wulangan 1)',
+          ],
+          [
+            'Pangerten & Titikan Dongeng',
+            'Tegese:\n• Crita rakyat kang diwarisake turun-temurun.\n\nTitikan (Ciri-ciri):\n1. Disampekake kanthi lisan (lesan).\n2. Asipat fiktif (rekaan/khayalan, ora nyata).',
+            'Maca dongeng nganggo intonasi (munggah-mudhune swara)',
+          ],
+          [
+            '4 Jinise Dongeng',
+            'Bedane Jenis Dongeng:\n1. Fabel: paragane kewan bisa guneman kaya manungsa.\n2. Legenda: nyritakake asal-usul sawijining papan.\n3. Mite: nyritakake alam gaib utawa dewa-dewi.\n4. Sage: crita sejarah dicampur rekaan rakyat.',
+            '• Fabel: Kancil lan Baya\n• Legenda: Rawa Pening\n• Mite: Dewi Sri | Sage: Jaka Tingkir',
+          ],
+          [
+            'Unsur Intrinsik Crita',
+            'Perangan Baku Crita:\n1. Paraga & Watak: tokoh lan sipate ing crita.\n2. Latar (Setting): papan, wektu, lan swasana.\n3. Pitutur Luhur: amanat/piwulang becik crita.',
+            '• Latar: pinggir kali esuk\n• Pitutur: aja seneng ngapusi',
+          ],
         ],
       },
     ],
@@ -420,23 +557,37 @@ export const CHAPTERS_BASA_JAWA: SubjectChapter[] = [
   {
     id: 'jawa-bab-2',
     number: 2,
-    title: 'Jinise Tembung & Pola Ukara J–W–L–K (Tantri Basa Wulangan 2)',
-    summary: 'Nyinaoni 5 jinise tembung baku (aran, kriya, kahanan, wilangan, sesulih) lan pola ukara Jejer–Wasesa–Lesan–Katrangan.',
+    title: 'Jinise Tembung, Ukara J–W–L–K, Swara & Pengalaman (Wulangan 2)',
+    summary: 'Nyinaoni 5 jinise tembung, pola ukara J–W–L–K, swara jejeg-miring, kosok balen-podo tegese, lan crita pengalaman.',
     keyPoints: [
-      'Tembung aran (benda), kriya (pakaryan), kahanan (sipat), wilangan (cacah), sesulih (kata ganti wong: aku, kowe, dheweke).',
-      'Pola ukara baku: Jejer (pelaku) – Wasesa (pakaryan) – Lesan (objek tanpa preposisi) – Katrangan (papan/wektu/cara).',
+      '5 Tembung: Aran (benda), Kriya (pakaryan), Kahanan (sipat), Wilangan (cacah), Sesulih (kata ganti).',
+      'Pola J–W–L–K (Lesan tanpa tembung ancer-ancer); Swara Jejeg (sapa, siti, buku) vs Swara Miring (bapak, pitik, sarung).',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Wulangan 2: Jinise Tembung & Ukara J–W–L–K',
-        headers: ['Materi', 'Tegese & Ciri Baku (Apalan 1 Tarikan Napas)', 'Tuladha'],
+        title: 'Tabel Hafalan Inti Wulangan 2: Tembung, Ukara & Swara',
+        headers: ['Materi', 'Tegese, Ciri & Bedane', 'Tuladha'],
         rows: [
-          ['Tembung Aran', 'Tembung kang nyebutake jeneng barang, papan, kewan, utawa wong.', 'buku, Ibu, latar, kucing'],
-          ['Tembung Kriya', 'Tembung kang nuduhake pakaryan utawa tumindak.', 'mlaku, mangan, nulis, nyapu'],
-          ['Tembung Kahanan', 'Tembung kang nerangake sipat, watak, utawa kahanan barang.', 'gedhe, apik, sregep, adhem'],
-          ['Tembung Wilangan', 'Tembung kang nuduhake jumlah utawa cacahing barang.', 'siji, loro, telu, sepuluh'],
-          ['Tembung Sesulih', 'Tembung minangka kata ganti wong ing ukara.', 'aku, kowe, dheweke'],
-          ['Pola J–W–L–K', 'Jejer (pelaku), Wasesa (pakaryan), Lesan (objek), Katrangan (papan).', 'Ibu (J) masak (W) sayur (L) ing pawon (K)'],
+          [
+            '5 Jinise Tembung Baku',
+            'Jinise Tembung:\n1. Aran (Kata Benda): jeneng barang/papan/wong.\n2. Kriya (Kata Kerja): pakaryan utawa tumindak.\n3. Kahanan (Kata Sifat): watak utawa kahanan.\n4. Wilangan (Bilangan): jumlah utawa cacah.\n5. Sesulih (Kata Ganti): gantine jeneng wong.',
+            '• Aran: buku, Ibu, latar\n• Kriya: mlaku, mangan, nyapu\n• Kahanan: gedhe, apik, sregep\n• Wilangan: siji | Sesulih: aku, kowe',
+          ],
+          [
+            'Pola Ukara J–W–L–K',
+            'Perangan Ukara:\n1. Jejer (J): pelaku pakaryan.\n2. Wasesa (W): pakaryan kang ditindakake.\n3. Lesan (L): objek langsung (tanpa tembung "ing").\n4. Katrangan (K): nerangake papan, wektu, utawa cara.',
+            'Ibu (J) masak (W) sayur (L) ing pawon (K).\nAdhik (J) nyapu (W) latar (L).',
+          ],
+          [
+            'Swara Jejeg vs Swara Miring',
+            'Bedane Pangucapane:\n1. Swara Jejeg: swara vokal diucapake sampurna.\n2. Swara Miring: swara vokal owah saka asline.',
+            '• Jejeg: sapa (a), siti (i), buku (u)\n• Miring: bapak (a), pitik (i), sarung (u)',
+          ],
+          [
+            'Podo Tegese, Kosok Balen & Pengalaman',
+            'Bedane Tembung:\n• Podo Tegese (Sinonim): artine padha.\n• Kosok Balen (Antonim): artine lelawanan.\n\nPengalaman Nyenengake:\n• Crita wisata kanthi runtut (sapa, kapan, papan).',
+            '• Podo tegese: seneng = bungah\n• Kosok balen: gedhe >< cilik',
+          ],
         ],
       },
     ],
@@ -445,21 +596,32 @@ export const CHAPTERS_BASA_JAWA: SubjectChapter[] = [
   {
     id: 'jawa-bab-3',
     number: 3,
-    title: 'Mangsa, Eksposisi, Prosedur & Geguritan (Tantri Basa Wulangan 3–4)',
-    summary: 'Mbedakake mangsa ketiga-rendheng, teks eksposisi-teks prosedur, lan ngenal geguritan sarta tata cara macane (4W).',
+    title: 'Mangsa, Teks Eksposisi, Prosedur & Geguritan (Wulangan 3–4)',
+    summary: 'Mbedakake mangsa ketiga-rendheng, teks eksposisi-teks prosedur, lan ngenal geguritan sarta 4W tata cara macane.',
     keyPoints: [
-      'Mangsa ketiga (kemarau panas) vs mangsa rendheng (udan deres adhem); Teks eksposisi (Pambuka–Isi–Panutup) vs Prosedur (urutan).',
-      'Geguritan = puisi Jawa modern bebas tanpa guru gatra/wilangan/lagu; maca nggatekake 4W (wirama, wirasa, wicara, wiraga).',
+      'Mangsa ketiga (panas garing) vs mangsa rendheng (udan deres adhem); Teks eksposisi (Pambuka-Isi-Panutup) vs Prosedur (urutan).',
+      'Geguritan = puisi Jawa bebas (tanpa guru gatra/wilangan/lagu); maca nganggo 4W (wirama, wirasa, wicara, wiraga).',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Wulangan 3: Mangsa, Jenis Teks & Geguritan',
-        headers: ['Materi', 'Tegese & Struktur Baku (Apalan 1 Tarikan Napas)', 'Tuladha'],
+        headers: ['Materi', 'Tegese, Ciri & Bedane', 'Tuladha'],
         rows: [
-          ['Mangsa Ketiga-Rendheng', 'Ketiga = panas, arang udan | Rendheng = kerep udan deres, adhem.', 'Nganggo payung ing mangsa rendheng'],
-          ['Teks Eksposisi', 'Menehi informasi/fakta kanthi struktur Pambuka – Isi – Panutup.', 'Teks manfaat ngirit energi listrik'],
-          ['Teks Prosedur', 'Urutan langkah tumindak nganggo tembung panuduh urutan.', 'pisanan, banjur, pungkasan'],
-          ['Geguritan & 4W', 'Puisi Jawa bebas (tanpa guru gatra/wilangan/lagu); wirama-wirasa-wicara-wiraga.', 'Geguritan tema endahing alam'],
+          [
+            'Mangsa Ketiga vs Rendheng',
+            'Bedane Mangsa ing Indonesia:\n1. Mangsa Ketiga (Kemarau): panas, lemah garing, arang udan.\n2. Mangsa Rendheng (Penghujan): kerep udan deres, hawa adhem.',
+            'Nganggo payung utawa mantol ing mangsa rendheng',
+          ],
+          [
+            'Teks Eksposisi vs Prosedur',
+            'Bedane Struktur & Isi:\n1. Teks Eksposisi: menehi fakta/informasi (Pambuka – Isi – Panutup).\n2. Teks Prosedur: urutan langkah tumindak (pisanan, banjur, pungkasan).',
+            '• Eksposisi: Teks ngirit energi\n• Prosedur: Cara gawe dolanan',
+          ],
+          [
+            'Geguritan & Teknik Maca 4W',
+            'Titikan Geguritan:\n• Puisi Jawa modern kang bebas, ora kaiket guru gatra, guru wilangan, lan guru lagu.\n\n4W Tata Cara Maca:\n1. Wirama (irama) | 2. Wirasa (penghayatan).\n3. Wicara (lafal cetha) | 4. Wiraga (ekspresi/gerak).',
+            'Geguritan tema endahing alam lan kahanan donya',
+          ],
         ],
       },
     ],
@@ -471,18 +633,29 @@ export const CHAPTERS_BASA_JAWA: SubjectChapter[] = [
     title: 'Gemi Energi & 4 Ragam Unggah-Ungguh Basa Jawa',
     summary: 'Nindakake gemi (irit) listrik, banyu, lan BBM sarta nggunakake 4 ragam unggah-ungguh basa Jawa kanthi sopan.',
     keyPoints: [
-      'Gemi = irit (mateni lampu/TV ora dienggo, nutup kran banyu, mlaku/sepedhaan jarak cedhak).',
+      'Gemi listrik (mateni lampu/TV), gemi banyu (nutup kran), gemi BBM (mlaku/sepedhaan jarak cedhak).',
       '4 Ragam: Ngoko Lugu, Ngoko Alus, Krama Lugu, Krama Alus (mangan->dhahar, turu->sare, lunga->tindak, omah->dalem).',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Wulangan 4: Gemi Energi & Unggah-Ungguh',
-        headers: ['Materi', 'Aturan & Kosa Kata Baku (Apalan 1 Tarikan Napas)', 'Tuladha'],
+        headers: ['Materi', 'Aturan & Ragam Baku', 'Tuladha'],
         rows: [
-          ['Gemi Listrik & Banyu', 'Mateni lampu/TV yen ora dienggo & nutup kran banyu sawise rampung.', 'Mateni lampu kelas ing awan padhang'],
-          ['Gemi BBM (Transportasi)', 'Milih transportasi tanpa bahan bakar kanggo jarak cedhak.', 'Mlaku utawa numpak sepedha'],
-          ['4 Ragam Unggah-Ungguh', 'Ngoko Lugu, Ngoko Alus, Krama Lugu, Krama Alus (paling sopan).', 'Krama Alus marang wong tuwa/guru'],
-          ['Kamus Krama Alus', 'mangan->dhahar | turu->sare | lunga->tindak | omah->dalem | maca->maos.', '"Bapak tindak menyang kantor."'],
+          [
+            'Gemi Listrik, Banyu & BBM',
+            'Tumindak Gemi (Irit) Energi:\n1. Listrik: mateni lampu lan TV yen ora dienggo.\n2. Banyu: nutup kran banyu sawise rampung.\n3. BBM: milih transportasi tanpa bahan bakar kanggo jarak cedhak.',
+            '• Mateni lampu kelas ing awan padhang\n• Mlaku utawa numpak sepedha menyang sekolah',
+          ],
+          [
+            '4 Ragam Unggah-Ungguh',
+            'Jinise Basa:\n1. Ngoko Lugu: kanggo kanca raket/sapadha.\n2. Ngoko Alus: ngoko kecampur krama inggil.\n3. Krama Lugu: alus kanggo wong lagi kenal.\n4. Krama Alus: paling sopan marang wong tuwa & guru.',
+            'Maturo marang Bapak/Ibu lan Guru nganggo Krama Alus',
+          ],
+          [
+            'Kamus Krama Alus Baku',
+            'Owah-owahan Ngoko -> Krama Alus:\n1. mangan -> dhahar\n2. turu -> sare\n3. lunga -> tindak\n4. omah -> dalem | maca -> maos',
+            '"Bapak tindak menyang kantor."\n"Simbah nembe sare."',
+          ],
         ],
       },
     ],
@@ -559,28 +732,42 @@ export const META_BASA_JAWA = mapChapter(
   }
 );
 
-// 4. IPAS (Buku Paket IPAS Kelas 3 SD Kemendikbudristek 2022 + Prediksi SAS Sidoarjo)
+// 4. IPAS (Buku Paket IPAS Kelas 3 SD Amalia Fitri dkk. Kemendikbudristek 2022 + CP/ATP Fase B Sem 1)
 export const CHAPTERS_IPAS: SubjectChapter[] = [
   {
     id: 'ipas-bab-1',
     number: 1,
     title: 'Mari Kenali Hewan di Sekitar Kita & Pancaindra Manusia',
-    summary: 'Mengklasifikasikan hewan (rangka, makanan, alat napas) serta mengenal bagian penting dan cara merawat 5 pancaindra.',
+    summary: 'Mengklasifikasikan hewan (rangka vertebrata-invertebrata, makanan, adaptasi, alat napas) dan 5 pancaindra beserta perawatannya.',
     keyPoints: [
-      'Vertebrata bertulang belakang vs invertebrata tanpa tulang belakang; ikan bernapas insang sedangkan paus/lumba-lumba bernapas paru-paru.',
-      '5 Pancaindra: Mata (pupil & retina), Telinga (daun telinga & koklea), Hidung (pembau), Lidah (papila 5 rasa), Kulit (saraf peraba).',
+      'Vertebrata (Pisces, Amfibi, Reptil, Aves, Mamalia) vs Invertebrata (siput, cacing, serangga); adaptasi bentuk paruh/cakar.',
+      '5 Pancaindra: Mata (pupil & retina), Telinga (daun telinga & koklea), Hidung (pembau), Lidah (papila 5 rasa), Kulit (peraba).',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Bab 1: Hewan & 5 Pancaindra Manusia',
-        headers: ['Materi', 'Pengertian & Bagian Penting (Hafalan 1 Tarikan Napas)', 'Contoh / Fungsi'],
+        headers: ['Materi', 'Pengertian, Ciri-Ciri & Perbedaan', 'Contoh / Fungsi'],
         rows: [
-          ['Vertebrata vs Invertebrata', 'Vertebrata = bertulang belakang | Invertebrata = tanpa tulang.', 'Kucing, ikan vs Siput, cacing, kupu-kupu'],
-          ['Kelompok Makanan Hewan', 'Herbivora (tumbuhan), Karnivora (daging), Omnivora (keduanya).', 'Sapi | Elang, harimau | Ayam'],
-          ['Alat Pernapasan Hewan', 'Ikan (insang), Paus/Kucing (paru-paru), Burung (pundi hawa).', 'Serangga trakea; Katak paru-paru & kulit'],
-          ['Mata (Indra Penglihat)', 'Pupil (atur masuk cahaya), Lensa (fokus), Retina (tangkap gambar).', 'Baca tempat terang & jaga jarak'],
-          ['Telinga (Indra Dengar)', 'Daun telinga (corong tangkap suara), Gendang & Koklea (rumah siput).', 'Hindari suara terlalu bising'],
-          ['Hidung, Lidah & Kulit', 'Hidung (pembau), Lidah (papila 5 rasa), Kulit (saraf peraba).', 'Rasa manis-gurih & peka panas-kasar'],
+          [
+            'Vertebrata vs Invertebrata',
+            'Perbedaan Rangka Hewan:\n1. Vertebrata (bertulang belakang): Pisces (ikan), Amfibi (katak), Reptil (ular/kadal), Aves (burung), Mamalia (kucing, paus).\n2. Invertebrata (tanpa tulang belakang): bertubuh lunak atau beruas.',
+            '• Vertebrata: ikan, katak, kucing\n• Invertebrata: siput, cacing, ubur-ubur, kupu-kupu',
+          ],
+          [
+            'Makanan & Adaptasi Tubuh',
+            'Pengelompokan Makanan:\n1. Herbivora: pemakan tumbuhan (gigi geraham lebar).\n2. Karnivora: pemakan daging (gigi taring tajam).\n3. Omnivora: pemakan tumbuhan & daging.\n\nAdaptasi Bentuk Tubuh:\n• Bentuk paruh burung & cakar sesuai jenis makanan.',
+            '• Herbivora: sapi, kambing\n• Karnivora: elang, harimau\n• Omnivora: ayam, tikus',
+          ],
+          [
+            'Alat Pernapasan Hewan',
+            'Perbedaan Alat Napas:\n1. Insang: ikan air.\n2. Paru-paru: mamalia darat & laut (paus, lumba-lumba).\n3. Pundi-pundi hawa: burung saat terbang.\n4. Trakea: serangga | Paru-paru & kulit: katak.',
+            '• Paus bernapas paru-paru\n• Ikan bernapas insang',
+          ],
+          [
+            '5 Pancaindra & Perawatan',
+            'Fungsi Utama:\n1. Mata (penglihat): pupil atur cahaya, retina tangkap bayangan.\n2. Telinga (pendengar): daun telinga corong suara, koklea teruskan getaran.\n3. Hidung: pembau aroma | 4. Lidah: papila 5 rasa | 5. Kulit: peraba panas-kasar.\n\nPerawatan:\n• Baca tempat terang jaga jarak; hindari suara bising.',
+            '• Rasa lidah: manis, asin, asam, pahit, gurih (umami)',
+          ],
         ],
       },
     ],
@@ -590,22 +777,36 @@ export const CHAPTERS_IPAS: SubjectChapter[] = [
     id: 'ipas-bab-2',
     number: 2,
     title: 'Ayo, Mengenal Siklus pada Makhluk Hidup',
-    summary: 'Memahami tahapan siklus hidup manusia, metamorfosis sempurna-tidak sempurna-amfibi, hewan tanpa metamorfosis, dan tumbuhan berbiji.',
+    summary: 'Memahami siklus hidup manusia, perbedaan metamorfosis sempurna-tidak sempurna, siklus katak, tanpa metamorfosis, dan tumbuhan berbiji.',
     keyPoints: [
-      'Metamorfosis sempurna (4 tahap via pupa/kepompong: kupu-kupu, nyamuk) vs tidak sempurna (3 tahap via nimfa: belalang, kecoak).',
-      'Katak: telur -> berudu (insang) -> katak muda -> dewasa; kucing/ayam tidak bermetamorfosis; tumbuhan dimulai dari biji.',
+      'Metamorfosis sempurna (4 tahap via pupa/kepompong) vs tidak sempurna (3 tahap via nimfa tanpa pupa).',
+      'Katak: telur -> berudu (insang) -> katak muda -> dewasa; kucing/ayam tanpa metamorfosis; tumbuhan dimulai dari biji.',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Bab 2: Siklus Hidup Makhluk Hidup',
-        headers: ['Makhluk Hidup', 'Jenis Siklus & Urutan Tahapan (Hafalan 1 Tarikan Napas)', 'Ciri Khusus'],
+        headers: ['Makhluk Hidup', 'Tahapan, Ciri-Ciri & Perbedaan', 'Contoh / Keterangan'],
         rows: [
-          ['Manusia', 'Bayi -> Anak-anak -> Remaja -> Dewasa -> Lanjut Usia (Lansia).', 'Siswa SD pada tahap anak-anak'],
-          ['Metamorfosis Sempurna', 'Telur -> Ulat (Larva) -> Kepompong (Pupa) -> Dewasa (4 tahap).', 'Ada fase kepompong (kupu-kupu, nyamuk)'],
-          ['Metamorfosis Tak Sempurna', 'Telur -> Nimfa (muda tanpa sayap) -> Imago/Dewasa (3 tahap).', 'Tanpa kepompong (belalang, kecoak)'],
-          ['Metamorfosis Katak', 'Telur -> Berudu (insang) -> Katak muda -> Dewasa (paru-paru).', 'Hidup di air lalu darat (amfibi)'],
-          ['Tanpa Metamorfosis', 'Anak saat lahir atau menetas bentuknya sudah mirip induk.', 'Kucing, ayam, sapi, kambing'],
-          ['Tumbuhan Berbiji', 'Biji -> Kecambah -> Tumbuhan muda -> Dewasa berbunga/berbuah.', 'Kacang hijau, jagung, mangga'],
+          [
+            'Siklus Hidup Manusia',
+            'Urutan Tahapan:\n1. Bayi -> 2. Anak-anak -> 3. Remaja -> 4. Dewasa -> 5. Lansia.\n\nCiri Pertumbuhan:\n• Bertambah tinggi, berat badan, dan kemampuan gerak.',
+            'Siswa kelas 3 SD berada pada tahap anak-anak',
+          ],
+          [
+            'Metamorfosis Sempurna vs Tak Sempurna',
+            'Perbedaan Utama:\n1. Sempurna (4 tahap + ada fase kepompong):\nTelur -> Larva (Ulat) -> Pupa (Kepompong) -> Imago (Dewasa).\n2. Tak Sempurna (3 tahap tanpa kepompong):\nTelur -> Nimfa (hewan muda tanpa sayap) -> Dewasa.',
+            '• Sempurna: kupu-kupu, nyamuk\n• Tak Sempurna: belalang, kecoak',
+          ],
+          [
+            'Siklus Katak & Tanpa Metamorfosis',
+            'Siklus Katak (Amfibi):\n• Telur -> Berudu/kecebong (insang) -> Katak muda -> Katak dewasa (paru-paru & kulit).\n\nHewan Tanpa Metamorfosis:\n• Bentuk anak saat lahir/menetas sudah mirip induknya.',
+            'Tanpa metamorfosis:\nkucing, ayam, sapi, kambing',
+          ],
+          [
+            'Siklus Tumbuhan Berbiji',
+            'Urutan Tahapan:\n1. Biji ditanam -> 2. Kecambah -> 3. Tumbuhan muda -> 4. Tumbuhan dewasa berbunga & berbuah.',
+            'Kacang hijau, jagung, mangga',
+          ],
         ],
       },
     ],
@@ -614,22 +815,37 @@ export const CHAPTERS_IPAS: SubjectChapter[] = [
   {
     id: 'ipas-bab-3',
     number: 3,
-    title: 'Hidup Bersama Alam (Ekosistem, Habitat & Simbiosis)',
-    summary: 'Memahami hubungan timbal balik komponen biotik dan abiotik dalam ekosistem, simbiosis, serta kerukunan keluarga.',
+    title: 'Hidup Bersama Alam (Ekosistem, Rantai Makanan & Simbiosis)',
+    summary: 'Memahami komponen biotik-abiotik ekosistem, peran produsen-konsumen-pengurai, pelestarian alam, 3 jenis simbiosis, dan interaksi keluarga.',
     keyPoints: [
-      'Ekosistem = interaksi makhluk hidup (biotik: padi, katak) dan benda tak hidup (abiotik: air, batu, cahaya matahari, udara).',
-      'Simbiosis mutualisme = hubungan dua makhluk saling untung (kupu-kupu menghisap nektar & membantu penyerbukan bunga).',
+      'Biotik (makhluk hidup) vs Abiotik (benda tak hidup); peran rantai makanan: Produsen (tumbuhan), Konsumen (hewan), Pengurai (jamur/bakteri).',
+      'Simbiosis: Mutualisme (saling untung), Komensalisme (netral), Parasitisme (merugikan); jaga kelestarian alam & kerukunan keluarga.',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Bab 3: Ekosistem, Simbiosis & Keluarga',
-        headers: ['Materi', 'Pengertian & Ciri Baku (Hafalan 1 Tarikan Napas)', 'Contoh Nyata'],
+        title: 'Tabel Hafalan Inti Bab 3: Ekosistem, Rantai Makanan & Simbiosis',
+        headers: ['Materi', 'Pengertian, Ciri-Ciri & Perbedaan', 'Contoh Nyata'],
         rows: [
-          ['Ekosistem & Habitat', 'Ekosistem = timbal balik alam | Habitat = tempat tinggal alami.', 'Sawah, kolam sekolah, hutan'],
-          ['Komponen Biotik', 'Semua komponen berupa makhluk hidup dalam ekosistem.', 'Tanaman padi, ikan, katak, belalang'],
-          ['Komponen Abiotik', 'Semua komponen benda tak hidup pendukung kehidupan.', 'Air, tanah, batu, udara, cahaya'],
-          ['3 Jenis Simbiosis', 'Mutualisme (saling untung), Komensalisme (netral), Parasitisme (rugi).', 'Kupu-kupu & bunga (mutualisme)'],
-          ['Interaksi Keluarga', 'Saling menyapa, makan bersama, & membantu pekerjaan ringan rumah.', 'Menjaga kerukunan di rumah'],
+          [
+            'Ekosistem, Biotik & Abiotik',
+            'Pengertian:\n• Ekosistem: interaksi makhluk hidup & lingkungannya.\n• Habitat: tempat tinggal alami makhluk hidup.\n\nPerbedaan Komponen:\n1. Biotik: komponen makhluk hidup.\n2. Abiotik: komponen benda tak hidup.',
+            '• Biotik: padi, ikan, katak\n• Abiotik: air, batu, tanah, cahaya matahari, udara',
+          ],
+          [
+            'Rantai Makanan & Pelestarian',
+            'Peran Makhluk Hidup:\n1. Produsen: pembuat makanan sendiri (fotosintesis).\n2. Konsumen: pemakan tumbuhan atau hewan lain.\n3. Pengurai (Dekomposer): pengurai sisa makhluk mati.\n\nPelestarian Alam:\n• Reboisasi (tanam pohon), jaga air bersih, cegah perburuan.',
+            '• Produsen: tumbuhan hijau\n• Pengurai: jamur & bakteri',
+          ],
+          [
+            '3 Jenis Simbiosis',
+            'Perbedaan Hubungan Erat:\n1. Mutualisme: kedua makhluk saling untung.\n2. Komensalisme: satu untung, satu tidak dirugikan.\n3. Parasitisme: satu untung, satu dirugikan.',
+            'Mutualisme:\nKupu-kupu isap nektar & bantu penyerbukan bunga',
+          ],
+          [
+            'Interaksi Sosial Keluarga',
+            'Ciri Keluarga Harmonis:\n1. Saling menyapa sopan dan makan bersama.\n2. Membantu pekerjaan ringan di rumah.',
+            'Menjaga kerukunan di lingkungan rumah',
+          ],
         ],
       },
     ],
@@ -638,23 +854,37 @@ export const CHAPTERS_IPAS: SubjectChapter[] = [
   {
     id: 'ipas-bab-4',
     number: 4,
-    title: 'Energi, Wujud Benda, Perubahannya & Perubahan Sosial',
-    summary: 'Mengenal sumber & perubahan energi, sifat 3 wujud benda, 6 perubahan wujud (serap vs lepas kalor), dan adaptasi sosial.',
+    title: 'Berkenalan dengan Energi, Wujud Benda & Perubahan Sosial',
+    summary: 'Mengenal sumber, macam bentuk & perubahan energi, sifat 3 wujud benda, 6 perubahan wujud (serap vs lepas kalor), dan adaptasi sosial.',
     keyPoints: [
-      'Matahari (fotosintesis), makanan (kimia tubuh), air (PLTA memutar turbin), kipas angin (listrik->gerak); 3 wujud: padat, cair, gas.',
-      'Serap panas: mencair, menguap, menyublim | Lepas panas: membeku, mengembun (titik air di luar gelas es), mengkristal.',
+      'Sumber: Matahari (fotosintesis), Makanan (kimia), Air (PLTA); bentuk energi berubah (kipas: listrik->gerak, setrika: listrik->panas).',
+      'Padat (tetap), Cair (volume tetap, bentuk ikut wadah), Gas (isi ruang); serap kalor (mencair, menguap, menyublim) vs lepas kalor (membeku, mengembun, mengkristal).',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Bab 4: Energi, Wujud Zat & Sosial',
-        headers: ['Materi', 'Sifat & Proses Baku (Hafalan 1 Tarikan Napas)', 'Contoh Nyata'],
+        headers: ['Materi', 'Pengertian, Ciri-Ciri & Perbedaan', 'Contoh Nyata'],
         rows: [
-          ['Sumber Energi Utama', 'Matahari (fotosintesis), Makanan (energi kimia), Air (PLTA).', 'Turbin PLTA & energi tubuh'],
-          ['Perubahan Energi', 'Listrik berubah menjadi gerak, cahaya, panas, atau bunyi.', 'Kipas angin (listrik->gerak), Lampu'],
-          ['3 Wujud Benda', 'Padat (tetap), Cair (volume tetap, bentuk ikut wadah), Gas (isi ruang).', 'Kayu (padat), Air (cair), Udara (gas)'],
-          ['Serap Kalor (Panas)', 'Mencair (padat->cair), Menguap (cair->gas), Menyublim (padat->gas).', 'Es meleleh, jemuran kering, kamper'],
-          ['Lepas Kalor (Dingin)', 'Membeku (cair->padat), Mengembun (gas->cair), Mengkristal.', 'Air jadi es, embun luar gelas es'],
-          ['Perubahan Sosial', 'Teknologi transportasi & komunikasi makin cepat; sikapi beretika.', 'Surat kertas -> pesan gawai'],
+          [
+            'Sumber & Bentuk Energi',
+            'Sumber Utama:\n• Matahari (panas-cahaya fotosintesis), Makanan (kimia), Air (PLTA memutar turbin), Angin.\n\nSifat Energi:\n• Tidak bisa diciptakan/dimusnahkan, hanya berubah bentuk (panas, cahaya, gerak, bunyi, listrik, kimia).',
+            '• Kipas angin: listrik -> gerak\n• Setrika: listrik -> panas\n• Lampu: listrik -> cahaya',
+          ],
+          [
+            'Ciri-Ciri 3 Wujud Benda',
+            'Perbedaan Sifat Wujud:\n1. Padat: bentuk & volume selalu tetap, tidak ikut wadah.\n2. Cair: volume tetap, bentuk selalu mengikuti wadah.\n3. Gas: bentuk & volume berubah memenuhi ruang.',
+            '• Padat: kayu, batu, buku\n• Cair: air minum, minyak\n• Gas: udara, uap air',
+          ],
+          [
+            '6 Perubahan Wujud Benda',
+            'Menyerap Kalor (Panas):\n1. Mencair (padat->cair) | 2. Menguap (cair->gas) | 3. Menyublim (padat->gas).\n\nMelepas Kalor (Dingin):\n1. Membeku (cair->padat) | 2. Mengembun (gas->cair) | 3. Mengkristal (gas->padat).',
+            '• Mencair: es meleleh\n• Mengembun: titik air di luar gelas berisi es batu\n• Menyublim: kapur barus habis',
+          ],
+          [
+            'Perubahan Sosial & Etika',
+            'Bentuk Perubahan:\n• Transportasi & komunikasi makin cepat (surat kertas -> pesan gawai).\n\nSikap Bijak:\n• Adaptasi positif, santun bermedia, & hemat energi.',
+            'Menggunakan gawai seperlunya dan sopan',
+          ],
         ],
       },
     ],

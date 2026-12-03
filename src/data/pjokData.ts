@@ -5,7 +5,7 @@ export const CHAPTERS_PJOK: SubjectChapter[] = [
     id: 'pjok-bab-1',
     number: 1,
     title: 'Aktivitas Pola Gerak Dasar Lokomotor (Berpindah Tempat)',
-    summary: 'Memahami pola gerak dasar berpindah tempat (jalan, lari zig-zag, melompat 1 kaki vs meloncat 2 kaki) serta pendaratan aman.',
+    summary: 'Memahami ciri & variasi gerak dasar berpindah tempat (jalan tegak, jalan jinjit, lari zig-zag, shuttle run, melompat vs meloncat).',
     keyPoints: [
       'Gerak lokomotor selalu memindahkan posisi tubuh (jalan tegak/jinjit, lari zig-zag/shuttle run untuk kelincahan).',
       'Melompat bertolak 1 kaki (engklek), meloncat bertolak 2 kaki bersamaan, dan mendarat dengan kedua lutut menekuk mengeper.',
@@ -13,12 +13,23 @@ export const CHAPTERS_PJOK: SubjectChapter[] = [
     tables: [
       {
         title: 'Tabel Hafalan Inti Bab 1: Pola Gerak Dasar Lokomotor',
-        headers: ['Gerak Lokomotor', 'Cara Melakukan Baku (Hafalan 1 Tarikan Napas)', 'Komponen / Contoh'],
+        headers: ['Gerak Lokomotor', 'Pengertian, Ciri-Ciri & Perbedaan', 'Contoh & Manfaat'],
         rows: [
-          ['Ciri Gerak Lokomotor', 'Gerakan seluruh tubuh berpindah posisi dari satu titik ke titik lain.', 'Jalan, lari, lompat, loncat'],
-          ['Berjalan & Jalan Jinjit', 'Badan tegak pandangan ke depan; jalan jinjit bertumpu ujung kaki.', 'Keseimbangan & otot betis'],
-          ['Lari Zig-Zag & Shuttle Run', 'Lari berkelok melewati kerucut kun atau lari bolak-balik cepat.', 'Melatih kelincahan ubah arah'],
-          ['Melompat vs Meloncat', 'Melompat = 1 kaki (engklek) | Meloncat = 2 kaki; mendarat mengeper.', 'Meredam benturan & jaga lutut'],
+          [
+            'Ciri Gerak Lokomotor & Berjalan',
+            'Ciri Utama:\n• Seluruh tubuh berpindah tempat dari titik asal ke titik lain.\n\nAturan Berjalan & Jinjit:\n1. Jalan biasa: badan tegak lurus, pandangan ke depan.\n2. Jalan jinjit: bertumpu pada ujung telapak kaki.',
+            '• Jalan jinjit melatih keseimbangan & otot betis',
+          ],
+          [
+            'Variasi Lari & Kombinasi',
+            'Macam Latihan Lari:\n1. Lari zig-zag: berlari berkelok-kelok melewati kerucut kun.\n2. Lari bolak-balik (shuttle run): melatih kelincahan ubah arah.',
+            'Kombinasi jalan -> lari -> lompat engklek',
+          ],
+          [
+            'Melompat vs Meloncat & Mendarat',
+            'Perbedaan Tumpuan:\n1. Melompat: tolakan dengan 1 kaki bergantian.\n2. Meloncat: tolakan dengan 2 kaki secara bersamaan.\n\nTeknik Mendarat Aman:\n• Mendarat dengan kedua ujung kaki lalu lutut menekuk mengeper.',
+            '• Melompat: engklek\n• Mendarat mengeper mencegah cedera lutut',
+          ],
         ],
       },
     ],
@@ -28,20 +39,31 @@ export const CHAPTERS_PJOK: SubjectChapter[] = [
     id: 'pjok-bab-2',
     number: 2,
     title: 'Aktivitas Pola Gerak Dasar Nonlokomotor (Tanpa Berpindah Tempat)',
-    summary: 'Memahami gerak dasar pada poros tetap di tempat tanpa memindahkan kaki untuk kelenturan sendi dan keseimbangan statis.',
+    summary: 'Memahami ciri gerak dasar di tempat tanpa memindahkan kaki untuk kelenturan sendi, keseimbangan statis, dan kekuatan otot.',
     keyPoints: [
       'Gerak nonlokomotor dilakukan di tempat tanpa memindahkan kaki (memutar bahu, mengayun lengan, menekuk lutut, membungkuk, meliuk).',
-      'Membungkuk mencium lutut kaki lurus & meliuk melatih kelenturan pinggang; tarik-menarik berpasangan di tempat melatih kekuatan otot.',
+      'Membungkuk raih ujung kaki (lutut lurus) & meliuk melatih kelenturan; tarik-menarik berpasangan di tempat melatih kekuatan lengan.',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Bab 2: Pola Gerak Dasar Nonlokomotor',
-        headers: ['Gerak Nonlokomotor', 'Teknik & Manfaat Baku (Hafalan 1 Tarikan Napas)', 'Bagian yang Dilatih'],
+        headers: ['Gerak Nonlokomotor', 'Pengertian, Ciri-Ciri & Teknik', 'Bagian yang Dilatih'],
         rows: [
-          ['Ciri Nonlokomotor', 'Gerakan anggota tubuh di tempat tanpa memindahkan posisi kaki.', 'Ayun lengan berdiri diam'],
-          ['Memutar & Menekuk Lutut', 'Putar lengan pelan ke depan-belakang; tekuk 1 lutut berdiri tegak.', 'Sendi bahu & seimbang statis'],
-          ['Meliuk & Membungkuk', 'Meliuk ke kiri-kanan & membungkuk raih ujung kaki (lutut lurus).', 'Kelenturan pinggang & punggung'],
-          ['Tarik-Menarik di Tempat', 'Permainan berpasangan saling tarik tanpa menggeser telapak kaki.', 'Kekuatan otot lengan & bahu'],
+          [
+            'Ciri Nonlokomotor & Memutar',
+            'Ciri Utama:\n• Gerakan anggota tubuh pada poros tetap tanpa memindahkan posisi kaki.\n\nMemutar & Menekuk Lutut:\n1. Putar lengan pelan ke depan-belakang.\n2. Tekuk 1 lutut sambil berdiri tegak.',
+            '• Memutar lengan: lemaskan sendi bahu\n• Tekuk 1 lutut: seimbang statis',
+          ],
+          [
+            'Meliuk & Membungkuk',
+            'Teknik Gerakan:\n1. Meliuk: badan digerakkan ke samping kiri-kanan di tempat.\n2. Membungkuk: raih ujung kaki dengan kedua lutut tetap lurus.',
+            'Melatih kelenturan otot pinggang & punggung',
+          ],
+          [
+            'Tarik-Menarik & Kombinasi',
+            'Aturan Tarik-Menarik Berpasangan:\n• Saling memegang tangan lalu tarik-menarik tanpa menggeser telapak kaki dari garis.',
+            'Melatih kekuatan otot lengan dan bahu',
+          ],
         ],
       },
     ],
@@ -51,20 +73,31 @@ export const CHAPTERS_PJOK: SubjectChapter[] = [
     id: 'pjok-bab-3',
     number: 3,
     title: 'Aktivitas Pola Gerak Dasar Manipulatif (Menggunakan Bola)',
-    summary: 'Menguasai keterampilan mengolah dan mengontrol bola (melempar, menangkap, menendang, dan menggiring/memantulkan bola).',
+    summary: 'Menguasai ciri gerak manipulatif serta teknik melempar (3 arah), menangkap, menendang, dan menggiring/memantulkan bola.',
     keyPoints: [
-      'Lemparan melambung (jarak jauh), mendatar (sejajar dada jarak sedang), menyusur tanah; tangkap dengan dua tangan membentuk mangkuk.',
+      'Lemparan melambung (jarak jauh), mendatar (sejajar dada jarak sedang), menyusur tanah; tangkap kedua tangan membentuk mangkuk.',
       'Tendang kaki bagian dalam (umpan akurat), punggung kaki (keras ke gawang); dribbling memantul bola basket; mata fokus bola & arah.',
     ],
     tables: [
       {
         title: 'Tabel Hafalan Inti Bab 3: Pola Gerak Dasar Manipulatif',
-        headers: ['Gerak Manipulatif', 'Teknik Baku (Hafalan 1 Tarikan Napas)', 'Kegunaan di Permainan'],
+        headers: ['Gerak Manipulatif', 'Pengertian, Teknik & Perbedaan', 'Kegunaan di Permainan'],
         rows: [
-          ['Ciri Gerak Manipulatif', 'Gerakan mengolah, mengarahkan, atau menguasai alat seperti bola.', 'Lempar, tangkap, tendang, dribble'],
-          ['3 Jenis Lemparan', 'Melambung (jarak jauh), Mendatar (sejajar dada), Menyusur tanah.', 'Operan cepat sejajar dada'],
-          ['Menangkap Bola', 'Kedua tangan membuka seperti mangkuk menghadap arah bola datang.', 'Meredam laju agar tak terlepas'],
-          ['Menendang & Dribbling', 'Kaki dalam (umpan terarah), punggung kaki (keras); dribbling pantul.', 'Mata lihat bola & rintangan'],
+          [
+            'Ciri Gerak Manipulatif',
+            'Pengertian:\n• Semua gerakan mengolah, mengarahkan, atau mengontrol alat/objek seperti bola.',
+            'Melempar, menangkap, menendang, dribbling',
+          ],
+          [
+            '3 Jenis Lemparan & Menangkap',
+            'Perbedaan Lintasan Lemparan:\n1. Melambung: melengkung tinggi untuk sasaran jauh.\n2. Mendatar: lurus sejajar dada untuk operan jarak sedang.\n3. Menyusur tanah: menggelinding rata di tanah.\n\nTeknik Menangkap:\n• Kedua telapak tangan membuka seperti mangkuk menghadap arah bola.',
+            'Meraih dan meredam laju bola agar tidak terlepas',
+          ],
+          [
+            'Menendang & Menggiring Bola',
+            'Perbedaan Bagian Kaki (Sepak Bola):\n1. Kaki bagian dalam: menghasilkan umpan terarah dan akurat.\n2. Punggung kaki: menghasilkan tendangan keras ke gawang.\n\nDribbling & Fokus Mata:\n• Basket: pantulkan bola 1 tangan | Mata lihat bola & rintangan.',
+            'Menjaga bola tetap terkontrol melewati kun',
+          ],
         ],
       },
     ],
@@ -73,21 +106,32 @@ export const CHAPTERS_PJOK: SubjectChapter[] = [
   {
     id: 'pjok-bab-4',
     number: 4,
-    title: 'Senam Irama, Keseimbangan, Kebugaran Jasmani & Pola Hidup Sehat',
-    summary: 'Memahami keserasian gerak senam irama, keseimbangan sikap kapal terbang, latihan kekuatan-daya tahan, serta pola hidup sehat.',
+    title: 'Senam, Kebugaran, Keselamatan Air & Pola Hidup Sehat',
+    summary: 'Memahami senam irama, gerak dominan senam lantai & kapal terbang, kebugaran jasmani, keselamatan di air, serta hidup sehat.',
     keyPoints: [
       'Senam irama memadukan langkah dan ayunan sesuai ketukan/musik dengan simpai; sikap kapal terbang (1 kaki) melatih keseimbangan statis.',
-      'Push-up/gerobak dorong (otot lengan-bahu), sit-up (otot perut), joging (jantung-paru); pemanasan -> inti -> pendinginan; tidur 8–10 jam.',
+      'Push-up/gerobak dorong (lengan-bahu), sit-up (perut), joging (jantung-paru); pemanasan -> inti -> pendinginan; tidur 8–10 jam.',
     ],
     tables: [
       {
-        title: 'Tabel Hafalan Inti Bab 4: Senam, Kebugaran & Hidup Sehat',
-        headers: ['Materi / Aktivitas', 'Teknik & Manfaat Baku (Hafalan 1 Tarikan Napas)', 'Contoh / Aturan Sehat'],
+        title: 'Tabel Hafalan Inti Bab 4: Senam, Kebugaran, Air & Hidup Sehat',
+        headers: ['Materi / Aktivitas', 'Pengertian, Teknik & Aturan Baku', 'Contoh / Manfaat'],
         rows: [
-          ['Senam Irama & Simpai', 'Menyerasikan langkah kaki & ayunan lengan mengikuti hitungan/musik.', 'Senam kesegaran memakai simpai'],
-          ['Senam Lantai & Kapal Terbang', 'Bertumpu, bergantung, keseimbangan 1 kaki, mendarat mengeper.', 'Kapal terbang 10 detik di matras'],
-          ['Latihan Kebugaran Jasmani', 'Push-up & gerobak dorong (lengan/bahu), Sit-up (perut), Joging (jantung).', 'Daya tahan kardiorespirasi'],
-          ['Urutan Aman & Hidup Sehat', 'Pemanasan -> Inti -> Pendinginan; tidur 8–10 jam & ganti baju basah.', 'Gizi seimbang Isi Piringku & air'],
+          [
+            'Senam Irama & Senam Lantai',
+            'Senam Irama:\n• Keserasian gerak langkah & ayunan mengikuti hitungan/musik (memakai simpai/pita).\n\nGerak Dominan Senam Lantai:\n1. Bertumpu, bergantung, keseimbangan (sikap kapal terbang 1 kaki), tolakan, mendarat.',
+            'Kapal terbang 10 detik di matras melatih keseimbangan statis',
+          ],
+          [
+            'Latihan Kebugaran & Urutan Aman',
+            'Sasaran Latihan Kebugaran:\n1. Push-up lutut & gerobak dorong: kekuatan otot lengan & bahu.\n2. Sit-up: otot perut | 3. Joging: daya tahan jantung & paru-paru.\n\nUrutan Olahraga Aman:\n• Pemanasan (cegah cedera) -> Inti -> Pendinginan (normalkan detak jantung).',
+            'Pendinginan dilakukan perlahan setelah latihan inti',
+          ],
+          [
+            'Keselamatan Air & Hidup Sehat',
+            'Aturan Keselamatan di Kolam Renang:\n1. Latihan di kolam dangkal didampingi guru/pelampung.\n2. Dilarang berlari di pinggir kolam yang licin.\n\nPola Hidup Sehat:\n• Ganti baju berkeringat, gizi Isi Piringku, & tidur 8–10 jam.',
+            'Mencegah iritasi kulit & menjaga tumbuh kembang',
+          ],
         ],
       },
     ],
