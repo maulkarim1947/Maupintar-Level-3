@@ -9,7 +9,8 @@ export type SubjectId =
   | 'pai'
   | 'pkn'
   | 'pjok'
-  | 'seni-rupa';
+  | 'seni-rupa'
+  | 'btq';
 
 export type QuestionVisual =
   | {

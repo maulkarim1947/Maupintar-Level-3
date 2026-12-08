@@ -24,6 +24,7 @@ import {
   QUESTIONS_SENI_RUPA,
 } from './questionsPart2';
 import { CHAPTERS_PJOK, QUESTIONS_PJOK } from './pjokData';
+import { CHAPTERS_BTQ, QUESTIONS_BTQ } from './btqData';
 
 export const SUBJECTS: SubjectInfo[] = [
   {
@@ -162,5 +163,20 @@ export const SUBJECTS: SubjectInfo[] = [
     ],
     chapters: CHAPTERS_SENI_RUPA,
     questions: QUESTIONS_SENI_RUPA,
+  },
+  {
+    id: 'btq',
+    name: 'Baca Tulis Al-Qur\'an (BTQ)',
+    shortName: 'BTQ',
+    biomeName: 'Serambi Madinah Suci',
+    accentHex: '#0d9488',
+    blockIcon: 'book',
+    description: 'Huruf hijaiyah bersambung, harakat, tanwin, sukun, tasydid, Mad Thobi\'i, adab & surat pendek.',
+    officialSources: [
+      'Pedoman Pembelajaran Baca Tulis Al-Qur\'an (BTQ) Madrasah Ibtidaiyah & Sekolah Dasar Islam Kemenag RI',
+      'Modul Muatan Lokal Keagamaan & Prediksi Soal SAS BTQ Kelas 3 SD Kab. Sidoarjo',
+    ],
+    chapters: CHAPTERS_BTQ,
+    questions: QUESTIONS_BTQ,
   },
 ];
